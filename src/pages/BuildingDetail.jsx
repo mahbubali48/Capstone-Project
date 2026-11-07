@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import EmissionsTrendChart from '../components/EmissionsTrendChart'
 import { getBuilding } from '../services/buildingService'
 
 function BuildingDetail() {
@@ -123,10 +124,6 @@ function BuildingDetail() {
     building.projected2030Status === 'Compliant'
       ? 'bg-green-100 text-green-800'
       : 'bg-red-100 text-red-800'
-
-  const maxHistoricalEmissions = Math.max(
-    ...building.historicalEmissions.map((item) => item.emissions),
-  )
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -373,57 +370,16 @@ function BuildingDetail() {
             </div>
           </div>
 
-          <div className="mt-8 border border-gray-300 p-5 sm:mt-10 sm:p-6">
-            <p className="text-sm font-bold uppercase tracking-wide text-[#0068A8]">
-              Emissions Trend
-            </p>
-
-            <h2 className="mt-2 text-xl font-bold sm:text-2xl">
-              Historical Emissions
-            </h2>
-
-            <p className="mt-3 text-sm leading-6 text-gray-600">
+          <div className="mt-8 sm:mt-10">
+            <EmissionsTrendChart
+              title="Historical Emissions"
+              data={building.historicalEmissions}
+              limit={building.limit}
+            />
+            <p className="mt-3 text-xs leading-5 text-gray-500">
               Historical emissions data is currently shown using prototype
               values until benchmarking data is connected.
             </p>
-
-            <div className="mt-6 w-full border border-dashed border-gray-400 bg-[#F7F8F6] p-3 sm:p-6">
-              <div className="flex h-52 w-full items-end border-b border-l border-gray-400 px-2 pb-4 sm:h-56 sm:px-4">
-                <div className="flex h-full w-full items-end justify-between gap-2">
-                  {building.historicalEmissions.map((record) => {
-                    const height =
-                      (record.emissions / maxHistoricalEmissions) * 85
-
-                    return (
-                      <div
-                        key={record.year}
-                        className="flex h-full min-w-0 flex-1 flex-col items-center justify-end"
-                      >
-                        <div
-                          className="w-5 max-w-10 bg-gray-300 sm:w-10"
-                          style={{ height: `${height}%` }}
-                        />
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-
-              <div className="mt-3 flex w-full justify-between px-1 text-[10px] text-gray-500 sm:px-4 sm:text-xs">
-                {building.historicalEmissions.map((record) => (
-                  <span
-                    key={record.year}
-                    className="flex-1 text-center"
-                  >
-                    {record.year}
-                  </span>
-                ))}
-              </div>
-
-              <p className="mt-4 text-center text-xs leading-5 text-gray-500">
-                Prototype visualization — not real emissions data
-              </p>
-            </div>
           </div>
 
           <div className="mt-8 border border-gray-300 p-5 sm:mt-10 sm:p-6">
