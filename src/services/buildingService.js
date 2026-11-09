@@ -3,16 +3,35 @@ import {
   getBuildingById as getMockBuildingById,
 } from '../data/mockBuildings'
 
-// Temporary frontend service layer.
-//
-// Right now these functions return local mock data.
-// When the backend API is ready, we can replace the logic inside these
-// functions with fetch() calls without changing the pages that use them.
+import {
+  API_BASE_URL,
+  USE_MOCK_DATA,
+} from '../config/api'
+
+async function request(endpoint) {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`)
+
+  if (!response.ok) {
+    throw new Error(
+      `Request failed with status ${response.status}`,
+    )
+  }
+
+  return response.json()
+}
 
 export async function getBuildings() {
-  return mockBuildings
+  if (USE_MOCK_DATA) {
+    return mockBuildings
+  }
+
+  return request('/buildings')
 }
 
 export async function getBuilding(id) {
-  return getMockBuildingById(id)
+  if (USE_MOCK_DATA) {
+    return getMockBuildingById(id)
+  }
+
+  return request(`/buildings/${id}`)
 }

@@ -1,11 +1,23 @@
-import { useEffect, useMemo, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
+
 import { Link } from 'react-router-dom'
+
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import { getBuildings } from '../services/buildingService'
+import StatusBadge from '../components/StatusBadge'
+
+import {
+  getBuildings,
+} from '../services/buildingService'
 
 function Buildings() {
   const [buildings, setBuildings] = useState([])
+
   const [search, setSearch] = useState('')
   const [borough, setBorough] = useState('All')
   const [status, setStatus] = useState('All')
@@ -13,54 +25,68 @@ function Buildings() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  useEffect(() => {
-    async function loadBuildings() {
-      try {
-        setLoading(true)
-        setError('')
+  const loadBuildings = useCallback(async () => {
+    try {
+      setLoading(true)
+      setError('')
 
-        const data = await getBuildings()
-        setBuildings(data)
-      } catch {
-        setError('Unable to load building data.')
-      } finally {
-        setLoading(false)
+      const data = await getBuildings()
+
+      if (!Array.isArray(data)) {
+        throw new Error('Building data is not in the expected format.')
       }
-    }
 
-    loadBuildings()
+      setBuildings(data)
+    } catch {
+      setBuildings([])
+      setError(
+        'Unable to load building data. Please try again.',
+      )
+    } finally {
+      setLoading(false)
+    }
   }, [])
 
+  useEffect(() => {
+    loadBuildings()
+  }, [loadBuildings])
+
   const filteredBuildings = useMemo(() => {
+    const normalizedSearch =
+      search.trim().toLowerCase()
+
     return buildings.filter((building) => {
-      const normalizedSearch = search.trim().toLowerCase()
+      const address =
+        building.address?.toLowerCase() || ''
+
+      const bin = String(building.bin || '')
+      const bbl = String(building.bbl || '')
 
       const matchesSearch =
-        building.address.toLowerCase().includes(normalizedSearch) ||
-        building.bin.includes(search.trim()) ||
-        building.bbl.includes(search.trim())
+        address.includes(normalizedSearch) ||
+        bin.includes(search.trim()) ||
+        bbl.includes(search.trim())
 
       const matchesBorough =
-        borough === 'All' || building.borough === borough
+        borough === 'All' ||
+        building.borough === borough
 
       const matchesStatus =
-        status === 'All' || building.status === status
+        status === 'All' ||
+        building.status === status
 
-      return matchesSearch && matchesBorough && matchesStatus
+      return (
+        matchesSearch &&
+        matchesBorough &&
+        matchesStatus
+      )
     })
-  }, [buildings, search, borough, status])
-
-  const getStatusStyle = (buildingStatus) => {
-    if (buildingStatus === 'Compliant') {
-      return 'bg-green-100 text-green-800'
-    }
-
-    if (buildingStatus === 'At Risk') {
-      return 'bg-red-100 text-red-800'
-    }
-
-    return 'bg-yellow-100 text-yellow-800'
-  }
+  }, [
+    buildings,
+    search,
+    borough,
+    status,
+  ])
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -91,7 +117,7 @@ function Buildings() {
               <div>
                 <label
                   htmlFor="building-search"
-                  className="mb-2 block text-sm font-bold text-black"
+                  className="mb-2 block text-sm font-bold"
                 >
                   Search Buildings
                 </label>
@@ -100,16 +126,18 @@ function Buildings() {
                   id="building-search"
                   type="text"
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  onChange={(e) =>
+                    setSearch(e.target.value)
+                  }
                   placeholder="Enter address, BIN, or BBL"
-                  className="w-full border border-gray-400 bg-white px-4 py-3 text-black outline-none focus:border-[#0068A8]"
+                  className="w-full border border-gray-400 bg-white px-4 py-3 outline-none focus:border-[#0068A8]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="borough-filter"
-                  className="mb-2 block text-sm font-bold text-black"
+                  className="mb-2 block text-sm font-bold"
                 >
                   Borough
                 </label>
@@ -117,8 +145,10 @@ function Buildings() {
                 <select
                   id="borough-filter"
                   value={borough}
-                  onChange={(e) => setBorough(e.target.value)}
-                  className="w-full border border-gray-400 bg-white px-4 py-3 text-black outline-none focus:border-[#0068A8]"
+                  onChange={(e) =>
+                    setBorough(e.target.value)
+                  }
+                  className="w-full border border-gray-400 bg-white px-4 py-3 outline-none focus:border-[#0068A8]"
                 >
                   <option>All</option>
                   <option>Manhattan</option>
@@ -132,7 +162,7 @@ function Buildings() {
               <div>
                 <label
                   htmlFor="status-filter"
-                  className="mb-2 block text-sm font-bold text-black"
+                  className="mb-2 block text-sm font-bold"
                 >
                   Compliance Status
                 </label>
@@ -140,8 +170,10 @@ function Buildings() {
                 <select
                   id="status-filter"
                   value={status}
-                  onChange={(e) => setStatus(e.target.value)}
-                  className="w-full border border-gray-400 bg-white px-4 py-3 text-black outline-none focus:border-[#0068A8]"
+                  onChange={(e) =>
+                    setStatus(e.target.value)
+                  }
+                  className="w-full border border-gray-400 bg-white px-4 py-3 outline-none focus:border-[#0068A8]"
                 >
                   <option>All</option>
                   <option>Compliant</option>
@@ -158,7 +190,7 @@ function Buildings() {
                 Results
               </p>
 
-              <h2 className="mt-1 text-2xl font-bold text-black">
+              <h2 className="mt-1 text-2xl font-bold">
                 Covered Buildings
               </h2>
             </div>
@@ -166,14 +198,20 @@ function Buildings() {
             {!loading && !error && (
               <p className="text-sm text-gray-600">
                 {filteredBuildings.length} building
-                {filteredBuildings.length !== 1 ? 's' : ''} shown
+                {filteredBuildings.length !== 1
+                  ? 's'
+                  : ''}{' '}
+                shown
               </p>
             )}
           </div>
 
           {loading && (
             <div className="mt-5 border border-gray-300 bg-[#F7F8F6] px-6 py-12 text-center">
-              <p className="font-bold text-black">Loading buildings...</p>
+              <p className="font-bold">
+                Loading buildings...
+              </p>
+
               <p className="mt-2 text-sm text-gray-600">
                 Retrieving building information.
               </p>
@@ -186,142 +224,181 @@ function Buildings() {
                 Building data could not be loaded
               </p>
 
-              <p className="mt-2 text-sm text-red-700">{error}</p>
+              <p className="mt-2 text-sm text-red-700">
+                {error}
+              </p>
+
+              <button
+                type="button"
+                onClick={loadBuildings}
+                className="mt-4 border border-red-700 px-4 py-2 text-sm font-bold text-red-700 transition hover:bg-red-700 hover:text-white"
+              >
+                Try Again
+              </button>
             </div>
           )}
 
           {!loading && !error && (
             <>
               <div className="mt-5 space-y-4 md:hidden">
-                {filteredBuildings.map((building) => (
-                  <article
-                    key={building.id}
-                    className="border border-gray-300 bg-white p-5"
-                  >
-                    <div className="flex flex-col gap-3">
-                      <div>
-                        <p className="text-lg font-bold text-black">
-                          {building.address}
-                        </p>
-
-                        <p className="mt-1 text-sm text-gray-600">
-                          {building.borough}
-                        </p>
-                      </div>
-
-                      <span
-                        className={`inline-block w-fit px-3 py-1 text-xs font-bold ${getStatusStyle(
-                          building.status,
-                        )}`}
-                      >
-                        {building.status}
-                      </span>
-                    </div>
-
-                    <dl className="mt-5 space-y-3 text-sm">
-                      <div className="flex items-start justify-between gap-4 border-b border-gray-200 pb-3">
-                        <dt className="text-gray-600">BIN</dt>
-                        <dd className="text-right font-semibold">
-                          {building.bin}
-                        </dd>
-                      </div>
-
-                      <div className="flex items-start justify-between gap-4 border-b border-gray-200 pb-3">
-                        <dt className="text-gray-600">BBL</dt>
-                        <dd className="text-right font-semibold">
-                          {building.bbl}
-                        </dd>
-                      </div>
-
-                      <div className="flex items-start justify-between gap-4">
-                        <dt className="text-gray-600">Emissions</dt>
-                        <dd className="text-right font-semibold">
-                          {building.emissions.toLocaleString()} tCO₂e
-                        </dd>
-                      </div>
-                    </dl>
-
-                    <Link
-                      to={`/buildings/${building.id}`}
-                      className="mt-5 block border border-[#0068A8] px-4 py-3 text-center text-sm font-bold text-[#0068A8] transition hover:bg-[#0068A8] hover:text-white"
+                {filteredBuildings.map(
+                  (building) => (
+                    <article
+                      key={building.id}
+                      className="border border-gray-300 bg-white p-5"
                     >
-                      View Building →
-                    </Link>
-                  </article>
-                ))}
+                      <div className="flex flex-col gap-3">
+                        <div>
+                          <p className="text-lg font-bold">
+                            {building.address}
+                          </p>
+
+                          <p className="mt-1 text-sm text-gray-600">
+                            {building.borough}
+                          </p>
+                        </div>
+
+                        <StatusBadge
+                          status={building.status}
+                        />
+                      </div>
+
+                      <dl className="mt-5 space-y-3 text-sm">
+                        <div className="flex justify-between gap-4 border-b border-gray-200 pb-3">
+                          <dt className="text-gray-600">
+                            BIN
+                          </dt>
+
+                          <dd className="font-semibold">
+                            {building.bin}
+                          </dd>
+                        </div>
+
+                        <div className="flex justify-between gap-4 border-b border-gray-200 pb-3">
+                          <dt className="text-gray-600">
+                            BBL
+                          </dt>
+
+                          <dd className="font-semibold">
+                            {building.bbl}
+                          </dd>
+                        </div>
+
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-gray-600">
+                            Emissions
+                          </dt>
+
+                          <dd className="font-semibold">
+                            {Number(
+                              building.emissions || 0,
+                            ).toLocaleString()}{' '}
+                            tCO₂e
+                          </dd>
+                        </div>
+                      </dl>
+
+                      <Link
+                        to={`/buildings/${building.id}`}
+                        className="mt-5 block border border-[#0068A8] px-4 py-3 text-center text-sm font-bold text-[#0068A8] transition hover:bg-[#0068A8] hover:text-white"
+                      >
+                        View Building →
+                      </Link>
+                    </article>
+                  ),
+                )}
               </div>
 
               <div className="mt-5 hidden overflow-x-auto border border-gray-300 md:block">
                 <table className="min-w-full border-collapse">
                   <thead className="bg-[#006B3C] text-left text-white">
                     <tr>
-                      <th className="px-5 py-4 text-sm font-bold">Address</th>
-                      <th className="px-5 py-4 text-sm font-bold">Borough</th>
-                      <th className="px-5 py-4 text-sm font-bold">BIN</th>
-                      <th className="px-5 py-4 text-sm font-bold">BBL</th>
+                      <th className="px-5 py-4 text-sm font-bold">
+                        Address
+                      </th>
+
+                      <th className="px-5 py-4 text-sm font-bold">
+                        Borough
+                      </th>
+
+                      <th className="px-5 py-4 text-sm font-bold">
+                        BIN
+                      </th>
+
+                      <th className="px-5 py-4 text-sm font-bold">
+                        BBL
+                      </th>
+
                       <th className="px-5 py-4 text-sm font-bold">
                         Emissions
                       </th>
+
                       <th className="px-5 py-4 text-sm font-bold">
                         Compliance
                       </th>
-                      <th className="px-5 py-4 text-sm font-bold"></th>
+
+                      <th className="px-5 py-4"></th>
                     </tr>
                   </thead>
 
                   <tbody>
-                    {filteredBuildings.map((building) => (
-                      <tr
-                        key={building.id}
-                        className="border-t border-gray-200 hover:bg-[#F7F8F6]"
-                      >
-                        <td className="whitespace-nowrap px-5 py-5 font-semibold text-black">
-                          {building.address}
-                        </td>
+                    {filteredBuildings.map(
+                      (building) => (
+                        <tr
+                          key={building.id}
+                          className="border-t border-gray-200 hover:bg-[#F7F8F6]"
+                        >
+                          <td className="whitespace-nowrap px-5 py-5 font-semibold">
+                            {building.address}
+                          </td>
 
-                        <td className="px-5 py-5 text-sm text-gray-700">
-                          {building.borough}
-                        </td>
+                          <td className="px-5 py-5 text-sm text-gray-700">
+                            {building.borough}
+                          </td>
 
-                        <td className="px-5 py-5 text-sm text-gray-700">
-                          {building.bin}
-                        </td>
+                          <td className="px-5 py-5 text-sm text-gray-700">
+                            {building.bin}
+                          </td>
 
-                        <td className="px-5 py-5 text-sm text-gray-700">
-                          {building.bbl}
-                        </td>
+                          <td className="px-5 py-5 text-sm text-gray-700">
+                            {building.bbl}
+                          </td>
 
-                        <td className="whitespace-nowrap px-5 py-5 text-sm text-gray-700">
-                          {building.emissions.toLocaleString()} tCO₂e
-                        </td>
+                          <td className="whitespace-nowrap px-5 py-5 text-sm text-gray-700">
+                            {Number(
+                              building.emissions || 0,
+                            ).toLocaleString()}{' '}
+                            tCO₂e
+                          </td>
 
-                        <td className="px-5 py-5">
-                          <span
-                            className={`inline-block whitespace-nowrap px-3 py-1 text-xs font-bold ${getStatusStyle(
-                              building.status,
-                            )}`}
-                          >
-                            {building.status}
-                          </span>
-                        </td>
+                          <td className="px-5 py-5">
+                            <StatusBadge
+                              status={
+                                building.status
+                              }
+                            />
+                          </td>
 
-                        <td className="whitespace-nowrap px-5 py-5 text-right">
-                          <Link
-                            to={`/buildings/${building.id}`}
-                            className="text-sm font-bold text-[#0068A8] hover:underline"
-                          >
-                            View Building →
-                          </Link>
-                        </td>
-                      </tr>
-                    ))}
+                          <td className="whitespace-nowrap px-5 py-5 text-right">
+                            <Link
+                              to={`/buildings/${building.id}`}
+                              className="text-sm font-bold text-[#0068A8] hover:underline"
+                            >
+                              View Building →
+                            </Link>
+                          </td>
+                        </tr>
+                      ),
+                    )}
                   </tbody>
                 </table>
               </div>
 
               {filteredBuildings.length === 0 && (
                 <div className="mt-5 border border-gray-300 px-6 py-12 text-center">
-                  <p className="font-bold text-black">No buildings found</p>
+                  <p className="font-bold">
+                    No buildings found
+                  </p>
 
                   <p className="mt-2 text-sm text-gray-600">
                     Try changing your search or filter options.
