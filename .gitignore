@@ -1,0 +1,11 @@
+# raw downloads (too big for GitHub; see README for sources)
+raw/*.csv
+
+# Python / Jupyter clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# editor and OS
+.vscode/
+.DS_Store
