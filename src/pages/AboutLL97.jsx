@@ -54,16 +54,16 @@ function AboutLL97() {
 
       <main>
         {/* Intro */}
-        <section className="mx-auto max-w-7xl px-6 py-14">
+        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
           <p className="text-sm font-bold uppercase tracking-wider text-[#0068A8]">
             About
           </p>
 
-          <h2 className="mt-3 max-w-4xl text-5xl font-bold leading-tight text-black">
+          <h2 className="mt-3 max-w-4xl text-3xl font-bold leading-tight text-black sm:text-4xl lg:text-5xl">
             About this project
           </h2>
 
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-gray-700">
+          <p className="mt-6 max-w-3xl text-base leading-7 text-gray-700 sm:text-lg sm:leading-8">
             The Local Law 97 Compliance Dashboard helps building owners and
             residents see how New York City&apos;s large buildings are doing
             against the city&apos;s emissions limits, and what it would take to
@@ -74,8 +74,8 @@ function AboutLL97() {
 
         {/* Law, why it matters, dashboard, data */}
         <section className="bg-[#F4F5F4]">
-          <div className="mx-auto grid max-w-7xl gap-6 px-6 py-16 md:grid-cols-2">
-            <div className="border-l-4 border-[#006B3C] bg-white p-8">
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-2">
+            <div className="border-l-4 border-[#006B3C] bg-white p-6 sm:p-8">
               <h3 className="text-xl font-bold text-[#0068A8]">
                 What the law is
               </h3>
@@ -89,7 +89,7 @@ function AboutLL97() {
               </p>
             </div>
 
-            <div className="border-l-4 border-[#006B3C] bg-white p-8">
+            <div className="border-l-4 border-[#006B3C] bg-white p-6 sm:p-8">
               <h3 className="text-xl font-bold text-[#0068A8]">
                 Why it matters
               </h3>
@@ -103,7 +103,7 @@ function AboutLL97() {
               </p>
             </div>
 
-            <div className="border-l-4 border-[#006B3C] bg-white p-8">
+            <div className="border-l-4 border-[#006B3C] bg-white p-6 sm:p-8">
               <h3 className="text-xl font-bold text-[#0068A8]">
                 What the dashboard helps with
               </h3>
@@ -117,7 +117,7 @@ function AboutLL97() {
               </p>
             </div>
 
-            <div className="border-l-4 border-[#006B3C] bg-white p-8">
+            <div className="border-l-4 border-[#006B3C] bg-white p-6 sm:p-8">
               <h3 className="text-xl font-bold text-[#0068A8]">
                 Where the data comes from
               </h3>
@@ -135,7 +135,7 @@ function AboutLL97() {
 
         {/* How it works */}
         <section className="bg-white">
-          <div className="mx-auto max-w-7xl px-6 py-16">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
             <div className="max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-wider text-[#0068A8]">
                 How it works
@@ -146,7 +146,7 @@ function AboutLL97() {
               </h2>
             </div>
 
-            <ol className="mt-10 grid gap-6 md:grid-cols-5">
+            <ol className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-5">
               {steps.map((step, i) => (
                 <li
                   key={step.title}
@@ -169,7 +169,7 @@ function AboutLL97() {
 
         {/* Team */}
         <section className="bg-[#F4F5F4]">
-          <div className="mx-auto max-w-7xl px-6 py-16">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
             <h2 className="text-3xl font-bold text-black">Our team</h2>
 
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

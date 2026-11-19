@@ -1,9 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
-// Statuses use the same labels as BuildingDetail.jsx.
 const STATUS = {
   Compliant: { color: '#006B3C' },
   'At Risk': { color: '#B3261E' },
@@ -12,12 +11,9 @@ const STATUS = {
 const BOROUGHS = ['All', 'Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island']
 const TYPES = ['All', 'Office', 'Multifamily', 'Hotel', 'Retail']
 
-// If the building detail route in App.jsx is different, change it here.
 const detailPath = (id) => `/buildings/${id}`
 
-// MOCK DATA, copied from mockBuildingData in BuildingDetail.jsx. Keep the ids in
-// sync with that file so each pin opens the matching detail page.
-// x and y are percentages of the map area, only used to place the placeholder pins.
+
 const mockBuildings = [
   {
     id: 1,
@@ -54,6 +50,17 @@ function ComplianceMap() {
   const [statuses, setStatuses] = useState({ Compliant: true, 'At Risk': true })
   const [selectedId, setSelectedId] = useState(null)
 
+  const panelRef = useRef(null)
+
+  useEffect(() => {
+    if (
+      selectedId !== null &&
+      window.matchMedia('(max-width: 1023px)').matches
+    ) {
+      panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [selectedId])
+
   const visible = mockBuildings.filter((b) => {
     const q = query.trim().toLowerCase()
     const matchesQuery = q === '' || b.address.toLowerCase().includes(q)
@@ -82,11 +89,18 @@ function ComplianceMap() {
     ? Math.round((selected.emissions / selected.limit) * 100)
     : 0
 
+  // Emissions vs. limit, for the selected building panel.
+  const difference = selected ? selected.emissions - selected.limit : 0
+  const isOverLimit = difference > 0
+  const barMax = selected ? Math.max(selected.emissions, selected.limit) : 1
+  const emissionsWidth = selected ? (selected.emissions / barMax) * 100 : 0
+  const limitPosition = selected ? (selected.limit / barMax) * 100 : 0
+
   return (
     <div className="min-h-screen bg-white text-black">
       <Navbar />
 
-      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
         <p className="text-sm font-bold uppercase tracking-wider text-[#0068A8]">
           Compliance Map
         </p>
@@ -106,84 +120,95 @@ function ComplianceMap() {
           <aside className="border-t-4 border-[#006B3C] bg-[#F7F8F6] p-5">
             <h2 className="text-lg font-bold">Search and filters</h2>
 
-            <label
-              htmlFor="map-search"
-              className="mt-4 block text-sm font-semibold"
-            >
-              Address
-            </label>
-            <input
-              id="map-search"
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Enter an address"
-              className="mt-1 w-full border border-gray-400 bg-white px-3 py-2 text-black outline-none focus:border-[#0068A8]"
-            />
-
-            <label
-              htmlFor="map-borough"
-              className="mt-4 block text-sm font-semibold"
-            >
-              Borough
-            </label>
-            <select
-              id="map-borough"
-              value={borough}
-              onChange={(e) => setBorough(e.target.value)}
-              className="mt-1 w-full border border-gray-400 bg-white px-3 py-2 text-black outline-none focus:border-[#0068A8]"
-            >
-              {BOROUGHS.map((b) => (
-                <option key={b}>{b}</option>
-              ))}
-            </select>
-
-            <label
-              htmlFor="map-type"
-              className="mt-4 block text-sm font-semibold"
-            >
-              Building type
-            </label>
-            <select
-              id="map-type"
-              value={type}
-              onChange={(e) => setType(e.target.value)}
-              className="mt-1 w-full border border-gray-400 bg-white px-3 py-2 text-black outline-none focus:border-[#0068A8]"
-            >
-              {TYPES.map((t) => (
-                <option key={t}>{t}</option>
-              ))}
-            </select>
-
-            <fieldset className="mt-4">
-              <legend className="text-sm font-semibold">
-                Compliance status
-              </legend>
-
-              {Object.entries(STATUS).map(([label, s]) => (
+            {/* One column on phones and large screens, two columns in between */}
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="sm:col-span-2 lg:col-span-1">
                 <label
-                  key={label}
-                  className="mt-2 flex items-center gap-2 text-sm"
+                  htmlFor="map-search"
+                  className="block text-sm font-semibold"
                 >
-                  <input
-                    type="checkbox"
-                    checked={statuses[label]}
-                    onChange={() => toggleStatus(label)}
-                    className="h-4 w-4"
-                  />
-                  <span
-                    className="inline-block h-3 w-3 rounded-full"
-                    style={{ backgroundColor: s.color }}
-                  />
-                  {label}
+                  Address
                 </label>
-              ))}
-            </fieldset>
+                <input
+                  id="map-search"
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Enter an address"
+                  className="mt-1 w-full border border-gray-400 bg-white px-3 py-2 text-base text-black outline-none focus:border-[#0068A8]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="map-borough"
+                  className="block text-sm font-semibold"
+                >
+                  Borough
+                </label>
+                <select
+                  id="map-borough"
+                  value={borough}
+                  onChange={(e) => setBorough(e.target.value)}
+                  className="mt-1 w-full border border-gray-400 bg-white px-3 py-2 text-base text-black outline-none focus:border-[#0068A8]"
+                >
+                  {BOROUGHS.map((b) => (
+                    <option key={b}>{b}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="map-type"
+                  className="block text-sm font-semibold"
+                >
+                  Building type
+                </label>
+                <select
+                  id="map-type"
+                  value={type}
+                  onChange={(e) => setType(e.target.value)}
+                  className="mt-1 w-full border border-gray-400 bg-white px-3 py-2 text-base text-black outline-none focus:border-[#0068A8]"
+                >
+                  {TYPES.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
+              </div>
+
+              <fieldset className="sm:col-span-2 lg:col-span-1">
+                <legend className="text-sm font-semibold">
+                  Compliance status
+                </legend>
+
+                <div className="mt-1 flex flex-wrap gap-x-6">
+                  {Object.entries(STATUS).map(([label, s]) => (
+                    <label
+                      key={label}
+                      className="flex items-center gap-2 py-1.5 text-sm"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={statuses[label]}
+                        onChange={() => toggleStatus(label)}
+                        className="h-5 w-5"
+                      />
+                      <span
+                        className="inline-block h-3 w-3 rounded-full"
+                        style={{ backgroundColor: s.color }}
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
 
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-6 w-full border border-[#006B3C] px-4 py-2 font-bold text-[#006B3C] transition hover:bg-[#006B3C] hover:text-white"
+              className="mt-5 w-full border border-[#006B3C] px-4 py-3 font-bold text-[#006B3C] transition hover:bg-[#006B3C] hover:text-white sm:py-2"
             >
               Clear filters
             </button>
@@ -192,14 +217,14 @@ function ComplianceMap() {
           {/* Map */}
           <section aria-label="Map of buildings">
             <div
-              className="relative h-[420px] border border-gray-300 bg-[#E8EEF0] lg:h-[560px]"
+              className="relative h-[320px] border border-gray-300 bg-[#E8EEF0] sm:h-[420px] lg:h-[560px]"
               style={{
                 backgroundImage:
                   'linear-gradient(#d3dde0 1px, transparent 1px), linear-gradient(90deg, #d3dde0 1px, transparent 1px)',
                 backgroundSize: '40px 40px',
               }}
             >
-              <p className="absolute left-3 top-3 bg-white/90 px-3 py-1 text-xs font-semibold text-gray-700">
+              <p className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] bg-white/90 px-3 py-1 text-xs font-semibold text-gray-700">
                 Map placeholder. The live map will load here.
               </p>
 
@@ -209,7 +234,7 @@ function ComplianceMap() {
                   type="button"
                   onClick={() => setSelectedId(b.id)}
                   aria-label={`${b.address}, ${b.status}`}
-                  className={`absolute h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0068A8] ${
+                  className={`absolute h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0068A8] sm:h-7 sm:w-7 ${
                     selectedId === b.id ? 'ring-4 ring-[#0068A8]' : ''
                   }`}
                   style={{
@@ -244,7 +269,10 @@ function ComplianceMap() {
           </section>
 
           {/* Selected building */}
-          <aside className="border-t-4 border-[#0068A8] bg-[#F7F8F6] p-5">
+          <aside
+            ref={panelRef}
+            className="scroll-mt-4 border-t-4 border-[#0068A8] bg-[#F7F8F6] p-5"
+          >
             <h2 className="text-lg font-bold">Selected building</h2>
 
             {!selected ? (
@@ -254,15 +282,55 @@ function ComplianceMap() {
               </p>
             ) : (
               <div className="mt-3">
-                <p className="text-xl font-bold">{selected.address}</p>
-                <p className="text-sm text-gray-600">{selected.borough}</p>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="break-words text-xl font-bold">
+                      {selected.address}
+                    </p>
+                    <p className="text-sm text-gray-600">{selected.borough}</p>
+                  </div>
 
-                <span
-                  className="mt-3 inline-block px-3 py-1 text-sm font-bold text-white"
-                  style={{ backgroundColor: STATUS[selected.status].color }}
-                >
-                  {selected.status}
-                </span>
+                  <span
+                    className="shrink-0 px-3 py-1 text-sm font-bold text-white"
+                    style={{ backgroundColor: STATUS[selected.status].color }}
+                  >
+                    {selected.status}
+                  </span>
+                </div>
+
+                {/* Emissions compared with the current limit */}
+                <div className="mt-5 border border-gray-300 bg-white p-4">
+                  <p
+                    className={`text-xl font-bold sm:text-2xl ${
+                      isOverLimit ? 'text-[#B3261E]' : 'text-[#006B3C]'
+                    }`}
+                  >
+                    {Math.abs(difference).toLocaleString()} tCO₂e{' '}
+                    {isOverLimit ? 'over' : 'under'} limit
+                  </p>
+
+                  <p className="mt-1 text-sm text-gray-600">
+                    {percent}% of current limit
+                  </p>
+
+                  <div className="relative mt-3 h-3 w-full bg-gray-200">
+                    <div
+                      className="h-3"
+                      style={{
+                        width: `${emissionsWidth}%`,
+                        backgroundColor: STATUS[selected.status].color,
+                      }}
+                    />
+                    <div
+                      className="absolute -top-1 h-5 w-0.5 bg-black"
+                      style={{ left: `${limitPosition}%` }}
+                    />
+                  </div>
+
+                  <p className="mt-2 text-xs text-gray-500">
+                    The black mark shows the current limit.
+                  </p>
+                </div>
 
                 <dl className="mt-5 space-y-3 text-sm">
                   <div className="flex justify-between gap-3">
@@ -299,25 +367,20 @@ function ComplianceMap() {
                   </div>
                 </dl>
 
-                <p className="mt-5 text-sm font-semibold">
-                  {percent}% of current limit
-                </p>
-                <div className="mt-1 h-3 w-full bg-gray-200">
-                  <div
-                    className="h-3"
-                    style={{
-                      width: `${Math.min(100, percent)}%`,
-                      backgroundColor: STATUS[selected.status].color,
-                    }}
-                  />
-                </div>
-
                 <Link
                   to={detailPath(selected.id)}
                   className="mt-6 block w-full bg-[#006B3C] px-6 py-3 text-center font-bold text-white transition hover:bg-[#004F2D]"
                 >
                   View building details
                 </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(null)}
+                  className="mt-3 w-full border border-gray-400 bg-white px-6 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-100"
+                >
+                  Clear selection
+                </button>
               </div>
             )}
           </aside>
