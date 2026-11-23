@@ -12,6 +12,7 @@ import {
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import StatusBadge from '../components/StatusBadge'
+import EmissionsTrendChart from '../components/EmissionsTrendChart'
 
 import {
   getBuilding,
@@ -55,10 +56,10 @@ function BuildingDetail() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white text-black">
+      <div className="flex min-h-screen flex-col bg-white text-black">
         <Navbar />
 
-        <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-16 sm:px-6">
           <p className="text-sm font-bold uppercase tracking-wider text-[#0068A8]">
             Building Overview
           </p>
@@ -79,10 +80,10 @@ function BuildingDetail() {
 
   if (error || !building) {
     return (
-      <div className="min-h-screen bg-white text-black">
+      <div className="flex min-h-screen flex-col bg-white text-black">
         <Navbar />
 
-        <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-16 sm:px-6">
           <p className="text-sm font-bold uppercase tracking-wider text-[#0068A8]">
             Building Not Found
           </p>
@@ -162,16 +163,6 @@ function BuildingDetail() {
             emissions) *
           100
         ).toFixed(1)
-      : 0
-
-  const maxHistoricalEmissions =
-    historicalEmissions.length > 0
-      ? Math.max(
-          ...historicalEmissions.map(
-            (item) =>
-              Number(item.emissions) || 0,
-          ),
-        )
       : 0
 
   return (
@@ -373,9 +364,7 @@ function BuildingDetail() {
                   </span>
 
                   <StatusBadge
-                    status={
-                      building.status
-                    }
+                    status={building.status}
                   />
                 </div>
               </div>
@@ -440,78 +429,17 @@ function BuildingDetail() {
             </div>
           </div>
 
-          <div className="mt-8 border border-gray-300 p-5 sm:mt-10 sm:p-6">
-            <p className="text-sm font-bold uppercase tracking-wide text-[#0068A8]">
-              Emissions Trend
+          <div className="mt-8 sm:mt-10">
+            <EmissionsTrendChart
+              title="Historical Emissions"
+              data={historicalEmissions}
+              limit={limit}
+            />
+
+            <p className="mt-3 text-xs leading-5 text-gray-500">
+              Historical emissions data is currently shown using prototype
+              values until benchmarking data is connected.
             </p>
-
-            <h2 className="mt-2 text-xl font-bold sm:text-2xl">
-              Historical Emissions
-            </h2>
-
-            {historicalEmissions.length > 0 &&
-            maxHistoricalEmissions > 0 ? (
-              <div className="mt-6 w-full border border-dashed border-gray-400 bg-[#F7F8F6] p-3 sm:p-6">
-                <div className="flex h-52 items-end border-b border-l border-gray-400 px-2 pb-4 sm:h-56 sm:px-4">
-                  <div className="flex h-full w-full items-end justify-between gap-2">
-                    {historicalEmissions.map(
-                      (record) => {
-                        const value =
-                          Number(
-                            record.emissions,
-                          ) || 0
-
-                        const height =
-                          (value /
-                            maxHistoricalEmissions) *
-                          85
-
-                        return (
-                          <div
-                            key={record.year}
-                            className="flex h-full min-w-0 flex-1 items-end justify-center"
-                          >
-                            <div
-                              className="w-5 bg-gray-300 sm:w-10"
-                              style={{
-                                height: `${height}%`,
-                              }}
-                            />
-                          </div>
-                        )
-                      },
-                    )}
-                  </div>
-                </div>
-
-                <div className="mt-3 flex text-[10px] text-gray-500 sm:text-xs">
-                  {historicalEmissions.map(
-                    (record) => (
-                      <span
-                        key={record.year}
-                        className="flex-1 text-center"
-                      >
-                        {record.year}
-                      </span>
-                    ),
-                  )}
-                </div>
-
-                <p className="mt-4 text-center text-xs text-gray-500">
-                  Prototype visualization — not real emissions data
-                </p>
-              </div>
-            ) : (
-              <div className="mt-6 border border-gray-300 bg-[#F7F8F6] px-6 py-10 text-center">
-                <p className="font-bold">
-                  Historical emissions unavailable
-                </p>
-
-                <p className="mt-2 text-sm text-gray-600">
-                  Historical emissions data has not been provided for this building.
-                </p>
-              </div>
-            )}
           </div>
 
           <div className="mt-8 border border-gray-300 p-5 sm:mt-10 sm:p-6">

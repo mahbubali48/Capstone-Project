@@ -33,7 +33,9 @@ function Buildings() {
       const data = await getBuildings()
 
       if (!Array.isArray(data)) {
-        throw new Error('Building data is not in the expected format.')
+        throw new Error(
+          'Building data is not in the expected format.',
+        )
       }
 
       setBuildings(data)
@@ -89,10 +91,10 @@ function Buildings() {
   ])
 
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="flex min-h-screen flex-col bg-white text-black">
       <Navbar />
 
-      <main>
+      <main className="flex-1">
         <section className="border-b border-gray-200 bg-[#F7F8F6]">
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
             <p className="text-sm font-bold uppercase tracking-wider text-[#0068A8]">
