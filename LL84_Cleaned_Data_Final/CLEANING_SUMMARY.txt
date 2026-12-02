@@ -1,0 +1,30 @@
+LL84 2019–2020 DATA CLEANING SUMMARY
+
+NYC Local Law 97 Capstone Project
+
+2019: 29,084 original rows; 28,205 after removing 879 exact duplicates.
+2020: 28,067 original rows; 27,912 after removing 155 exact duplicates.
+Both cleaned datasets contain 56 columns.
+
+Cleaning performed:
+- Selected 53 relevant source columns.
+- Standardized selected column names and BBL identifiers.
+- Added bbl_clean, bbls_all, and n_bbls.
+- Converted selected energy, emissions, and numeric fields.
+- Preserved missing values rather than replacing them with zero.
+- Removed exact duplicate rows.
+- Corrected emissions labels to match source terminology.
+
+Unresolved issues:
+- 2019: 237 repeated Property IDs (474 records); 183 IDs have differing total emissions.
+- 2020: 74 repeated Property IDs (149 records); 44 IDs have differing total emissions.
+- 2019: 101 records lack a standardized BBL.
+- 2020: 112 records lack a standardized BBL.
+- 2020: 6 records have zero self-reported floor area.
+- Missing emissions and energy measurements remain.
+
+IMPORTANT:
+These are preliminary cleaned datasets, not finalized LL97 compliance records.
+Repeated Property IDs require resolution before property-level aggregation.
+LL84 reported emissions should not automatically be treated as LL97 compliance emissions.
+Covered-building matching and LL97-specific calculations are still pending.
