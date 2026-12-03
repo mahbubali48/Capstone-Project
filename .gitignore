@@ -9,3 +9,6 @@ __pycache__/
 # editor and OS
 .vscode/
 .DS_Store
+
+# images
+*.png
