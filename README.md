@@ -1,5 +1,4 @@
-# Data Pruning and Merging
-Data Cleaned, Merged, Prepped for Database Loading
+# Backend Work: Datasets, Databases, Optimization Algorithm
 
 ## Building the database
 
