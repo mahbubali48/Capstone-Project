@@ -1,6 +1,6 @@
-# Backend Work: Datasets, Databases, Optimization Algorithm
+# Backend Work: Cleaning and Merging Datasets, Loading into an SQL Database, Designing the Optimization Algorithm
 
-## Building the database
+## To build the database:
 
 From the project root, run:
 
