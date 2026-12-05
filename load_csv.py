@@ -25,8 +25,8 @@ with open("cleaned/ll84_2019_2024_cp0_cp1_MERGED_FINAL.csv", newline="", encodin
             if bbl:
                 bblset.add(bbl)
 #sanity checks
-print(len(bblset))
-print("" in bblset) #should be False since there aren't any blank string bbls
+#print(len(bblset))
+#print("" in bblset) #should be False since there aren't any blank string bbls
 
 #reading the cbl file and normalizing the names to my cleaned, merged dataset
 #as well as dropping duplicates and changing blank cells into None from their
@@ -39,7 +39,7 @@ cbl["cp1"] = cbl["cp1"].notna().astype(int)
 cbl = cbl.drop_duplicates(subset="bbl")[["bbl", "bins", "address", "zip", "cp0", "cp1"]]
 cbl = cbl.astype(object).where(cbl.notna(), None)   # NaN -> None, so SQLite gets NULL
 
-print(len(cbl), "CBL lots")                       # expect ~26,974
+#print(len(cbl), "CBL lots")                       # expect ~26,974
 
 cbl_lookup = cbl.set_index("bbl")
 cbl_lookup = cbl_lookup.to_dict("index")
@@ -57,7 +57,7 @@ for bbl in bblset:
         values = (bbl, None, None, None, 0, 0)
     cur.execute("INSERT INTO Building VALUES (?, ?, ?, ?, ?, ?)", values)
 
-print(f"found {found:,} of {len(bblset):,} BBLs in the CBL") #so 98% of lots are on the CBL, the rest get NULLs
+#print(f"found {found:,} of {len(bblset):,} BBLs in the CBL") #so 98% of lots are on the CBL, the rest get NULLs
 
 #another sanity check, we've got 16459 rows added which is exactly how many bbls are in bblset
 """ cur.execute("SELECT COUNT(*) FROM Building")
@@ -88,6 +88,27 @@ def flag(v):
     v = v.strip()
     return 1 if v == "True" else 0
 
+#A dictionary of fuel types, with their measurements for the EnergyUse table to loop over
+FUELS = {
+    "Electricity Use - Grid Purchase (kWh)": ("Electricity", "kWh"),
+    "Natural Gas Use (kBtu)":                ("Natural Gas", "kBtu"),
+    "Fuel Oil #1 Use (kBtu)":                ("Fuel Oil #1", "kBtu"),
+    "Fuel Oil #2 Use (kBtu)":                ("Fuel Oil #2", "kBtu"),
+    "Fuel Oil #4 Use (kBtu)":                ("Fuel Oil #4", "kBtu"),
+    "Fuel Oil #5 & 6 Use (kBtu)":            ("Fuel Oil #5 & 6", "kBtu"),
+    "Diesel #2 Use (kBtu)":                  ("Diesel #2", "kBtu"),
+    "Propane Use (kBtu)":                    ("Propane", "kBtu"),
+    "District Steam Use (kBtu)":             ("District Steam", "kBtu"),
+    "District Hot Water Use (kBtu)":         ("District Hot Water", "kBtu"),
+    "District Chilled Water Use (kBtu)":     ("District Chilled Water", "kBtu"),
+}
+
+#For the three property use types, for thePropertyUse table
+USES = [
+    (1, "Largest Property Use Type",     "Largest Property Use Type - Gross Floor Area (ft²)"),
+    (2, "2nd Largest Property Use Type", "2nd Largest Property Use Type - Gross Floor Area (ft²)"),
+    (3, "3rd Largest Property Use Type", "3rd Largest Property Use Type - Gross Floor Area (ft²)"),
+]
 
 with open("cleaned/ll84_2019_2024_cp0_cp1_MERGED_FINAL.csv", newline="", encoding="utf-8") as f:
     for row in csv.DictReader(f):
@@ -136,17 +157,58 @@ with open("cleaned/ll84_2019_2024_cp0_cp1_MERGED_FINAL.csv", newline="", encodin
                         whole(row["n_bbls_in_cbl"])  #32
                         )
         #I don't want to write out 32 question marks
-        cur.execute("""
-            INSERT INTO Filing VALUES (" + ", ".join(["?"] * 32) + ")", filing_values)
-            """)
+        cur.execute("INSERT INTO Filing VALUES (" + ", ".join(["?"] * 32) + ")", filing_values)
 
-#another sanity check, should be 78368
-cur.execute("SELECT COUNT(*) FROM Filing")
-count = cur.fetchall()
-print(count)
+        #Emission Table
+        fid = whole(row["row_id"]) #gonna need this as a fk from Filing to Emission's pk
+        emission_values = (fid,
+                           num(row["Total (Location-Based) GHG Emissions (Metric Tons CO2e)"]),
+                           num(row["Total (Location-Based) GHG Emissions Intensity (kgCO2e/ft²)"]),
+                           num(row["Direct GHG Emissions (Metric Tons CO2e)"]),
+                           num(row["Indirect (Location-Based) GHG Emissions (Metric Tons CO2e)"]),
+                           num(row["Indirect (Location-Based) GHG Emissions Intensity (kgCO2e/ft²)"]),
+                           flag(row["has_ghg"]))
+
+        cur.execute("INSERT INTO Emission VALUES (?, ?, ?, ?, ?, ?, ?)", emission_values)
+
+        #FilingBBL table, one row per lot that a filing covers
+        for bbl in row["bbls_all"].split(";"):
+            bbl = bbl.strip()
+            if bbl:
+                cur.execute("INSERT INTO FilingBBL VALUES (?, ?)", (fid, bbl))
 
         
+        #EnergyUse Table
+        for column, (fuel, unit) in FUELS.items():
+            amount = num(row[column])
+            if amount != None:
+                cur.execute("INSERT INTO EnergyUse VALUES (?, ?, ?, ?)", (fid, fuel, amount, unit))
+            
+        #PropertyUse Table
+        for rank, type_col, gfa_col in USES:
+            use = txt(row[type_col])
+            if use != None:
+                cur.execute("INSERT INTO PropertyUse VALUES (?, ?, ?, ?)", 
+                            (fid, rank, type_col, num(row[gfa_col])))
+                
+    
 
+#row counts for every table
+TABLES = ["Building", "Property", "Filing", "FilingBBL", "Emission", "EnergyUse",
+          "PropertyUse", "EmissionFactor", "EmissionLimit", "UseTypeMap"]
+for t in TABLES:
+    n = cur.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+    print(f"{t:15} {n:>8,}")
+
+#sanity checks for foreign keys
+print("foreign key problems:", cur.execute("PRAGMA foreign_key_check").fetchall())   # expect []
+print("filings without an Emission row:",
+      cur.execute("SELECT COUNT(*) FROM Filing WHERE filing_id NOT IN "
+                  "(SELECT emission_filing_id FROM Emission)").fetchone()[0])      # expect 0
+
+        
+conn.commit()
+conn.close()
         
 
 

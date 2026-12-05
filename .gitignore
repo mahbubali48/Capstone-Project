@@ -12,3 +12,6 @@ __pycache__/
 
 # images
 *.png
+
+#databases
+*.db
