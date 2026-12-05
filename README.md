@@ -1,4 +1,4 @@
-# Backend Work: Cleaning and Merging Datasets, Loading into an SQL Database, Designing the Optimization Algorithm
+# Backend Work: Cleaning and Merging Datasets, Loading into an SQLite Database, Designing the Optimization Algorithm
 
 ## To build the database:
 
