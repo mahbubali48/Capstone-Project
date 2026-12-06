@@ -189,24 +189,23 @@ with open("cleaned/ll84_2019_2024_cp0_cp1_MERGED_FINAL.csv", newline="", encodin
             use = txt(row[type_col])
             if use != None:
                 cur.execute("INSERT INTO PropertyUse VALUES (?, ?, ?, ?)", 
-                            (fid, rank, type_col, num(row[gfa_col])))
+                            (fid, rank, use, num(row[gfa_col])))
                 
     
 
-#row counts for every table
-TABLES = ["Building", "Property", "Filing", "FilingBBL", "Emission", "EnergyUse",
-          "PropertyUse", "EmissionFactor", "EmissionLimit", "UseTypeMap"]
-for t in TABLES:
-    n = cur.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
-    print(f"{t:15} {n:>8,}")
+# #row counts for every table
+# TABLES = ["Building", "Property", "Filing", "FilingBBL", "Emission", "EnergyUse",
+#           "PropertyUse", "EmissionFactor", "EmissionLimit", "UseTypeMap"]
+# for t in TABLES:
+#     n = cur.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+#     print(f"{t:15} {n:>8,}")
 
-#sanity checks for foreign keys
-print("foreign key problems:", cur.execute("PRAGMA foreign_key_check").fetchall())   # expect []
-print("filings without an Emission row:",
-      cur.execute("SELECT COUNT(*) FROM Filing WHERE filing_id NOT IN "
-                  "(SELECT emission_filing_id FROM Emission)").fetchone()[0])      # expect 0
+# #sanity checks for foreign keys
+# print("foreign key problems:", cur.execute("PRAGMA foreign_key_check").fetchall())   # expect []
+# print("filings without an Emission row:",
+#       cur.execute("SELECT COUNT(*) FROM Filing WHERE filing_id NOT IN "
+#                   "(SELECT emission_filing_id FROM Emission)").fetchone()[0])      # expect 0
 
-        
 conn.commit()
 conn.close()
         
