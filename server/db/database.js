@@ -9,4 +9,39 @@ const db = new Database(databasePath, {
 
 db.pragma('foreign_keys = ON')
 
-module.exports = db
+const baseline2030Rows = db
+  .prepare(`
+    SELECT
+      property_id,
+      property_name,
+      pathway,
+      borough,
+      latitude,
+      longitude,
+      n_years_used,
+      first_year_used,
+      latest_year,
+      is_active,
+      baseline_tco2e,
+      cap_tco2e,
+      excess_tco2e,
+      penalty_usd
+    FROM Baseline2030
+  `)
+  .all()
+
+const baseline2030ByPropertyId = new Map(
+  baseline2030Rows.map((row) => [
+    String(row.property_id),
+    row,
+  ]),
+)
+
+console.log(
+  `Cached ${baseline2030Rows.length} Baseline2030 records`,
+)
+
+module.exports = {
+  db,
+  baseline2030ByPropertyId,
+}
