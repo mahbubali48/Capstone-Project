@@ -33,6 +33,39 @@ function getProjected2030Status(penalty, isActive) {
   return penalty > 0 ? 'At Risk' : 'Compliant'
 }
 
+function getBoroughFromBbl(bbl) {
+  if (!bbl) {
+    return null
+  }
+
+  const boroughCode = String(bbl).trim().charAt(0)
+
+  const boroughs = {
+    1: 'MANHATTAN',
+    2: 'BRONX',
+    3: 'BROOKLYN',
+    4: 'QUEENS',
+    5: 'STATEN ISLAND',
+  }
+
+  return boroughs[boroughCode] || null
+}
+
+function attachBoroughFallback(building) {
+  const existingBorough =
+    typeof building.borough === 'string'
+      ? building.borough.trim()
+      : building.borough
+
+  return {
+    ...building,
+
+    borough:
+      existingBorough ||
+      getBoroughFromBbl(building.bbl),
+  }
+}
+
 function attach2030Projection(building) {
   const baseline = baseline2030ByPropertyId.get(
     String(building.propertyId),
@@ -41,6 +74,11 @@ function attach2030Projection(building) {
   if (!baseline) {
     return {
       ...building,
+
+      buildingType: null,
+      mainUseType: null,
+      grossFloorArea: null,
+
       projected2030Emissions: null,
       projected2030Limit: null,
       projected2030ExcessEmissions: null,
@@ -55,6 +93,15 @@ function attach2030Projection(building) {
 
   return {
     ...building,
+
+    buildingType:
+      baseline.building_class,
+
+    mainUseType:
+      baseline.main_use_type,
+
+    grossFloorArea:
+      baseline.gfa_sqft,
 
     projected2030Emissions:
       baseline.baseline_tco2e,
@@ -175,8 +222,12 @@ router.get('/', (req, res) => {
           rf.filing_property_id AS propertyId,
           rf.filing_year AS year,
           rf.filing_borough AS borough,
-          rf.filing_type_self_selected AS buildingType,
-          rf.filing_gfa_self_reported AS squareFeet,
+
+          rf.filing_type_self_selected
+            AS filingPropertyType,
+
+          rf.filing_gfa_self_reported
+            AS squareFeet,
 
           current.ll97_tco2e AS emissions,
           current.cap_tco2e AS "limit",
@@ -204,12 +255,15 @@ router.get('/', (req, res) => {
       .all()
 
     const result = buildings.map((building) => {
+      const withBorough =
+        attachBoroughFallback(building)
+
       const withStatus = {
-        ...building,
+        ...withBorough,
 
         status: getComplianceStatus(
-          building.currentPenalty,
-          building.excludedReason,
+          withBorough.currentPenalty,
+          withBorough.excludedReason,
         ),
       }
 
@@ -281,8 +335,12 @@ router.get('/:id', (req, res) => {
           lf.filing_property_id AS propertyId,
           lf.filing_year AS year,
           lf.filing_borough AS borough,
-          lf.filing_type_self_selected AS buildingType,
-          lf.filing_gfa_self_reported AS squareFeet,
+
+          lf.filing_type_self_selected
+            AS filingPropertyType,
+
+          lf.filing_gfa_self_reported
+            AS squareFeet,
 
           current.ll97_tco2e AS emissions,
           current.cap_tco2e AS "limit",
@@ -315,12 +373,15 @@ router.get('/:id', (req, res) => {
     const historicalEmissions =
       getHistoricalEmissions(req.params.id)
 
+    const withBorough =
+      attachBoroughFallback(building)
+
     const withStatus = {
-      ...building,
+      ...withBorough,
 
       status: getComplianceStatus(
-        building.currentPenalty,
-        building.excludedReason,
+        withBorough.currentPenalty,
+        withBorough.excludedReason,
       ),
 
       historicalEmissions,
