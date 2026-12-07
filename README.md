@@ -21,3 +21,28 @@ python3 -c "import sqlite3; c=sqlite3.connect('ll97.db'); c.executescript(open('
 The last step creates the views `FilingEmissions`, `FilingCap` and `FilingPenalty`, which calculate each filing's LL97 emissions, emissions cap and penalty. `ll97.db` isn't in the repo, so rebuild it with these commands.
 
 To sanity-check the results, open `checks.sql` in DBeaver and run each query. It covers coverage, the compliance rate, the largest penalties and the median penalty.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `data_clean.py` | Cleans the 2022–2024 LL84 data and matches it to the LL97 covered buildings list |
+| `harmonize_2019_2020.py` | Brings the 2019–2020 cleaned data into the same format |
+| `combine_years.py` | Merges both into `cleaned/ll84_2019_2024_cp0_cp1_MERGED_FINAL.csv` and removes parent/child double counting |
+| `schema.sql` | Table definitions (10 tables) |
+| `load_csv.py` | Loads the merged CSV and `raw/cbl_cy25.xlsx` into `ll97.db` |
+| `load_lookups.py` | LL97 emission factors and limits from 1 RCNY §103-14 |
+| `emissions_views.sql` | Emissions, cap and penalty views |
+| `checks.sql` | Sanity-check queries |
+
+## Assumptions
+
+- **Population:** CP0 and CP1 buildings only, the ones subject to Article 320 caps by 2030.
+- **Periods:** each filing is evaluated under the 2024–2029 and 2030–2034 rules, using that year's reported energy use (not yet a projection to 2030).
+- **Excluded from penalty calculations:**
+  - filings using a fuel with no single LL97 coefficient (Fuel Oil #5 & 6, district hot or chilled water)
+  - filings with no energy data
+  - filings with property types not in the rule's table, unless those types are 10% or less of the floor area, in which case that area counts under the building's main use type
+  - filings with a site EUI above 1,000 kBtu/ft² (likely data errors)
+- **Check:** about 8% of 2024 filings exceed the 2024–2029 caps, consistent with the city's roughly 90% compliance rate.
+- **Source for factors and limits:** [1 RCNY §103-14](https://www.nyc.gov/assets/buildings/rules/1_RCNY_103-14.pdf), plus Admin Code §28-320.3.1.1 for the 2024–2029 electricity, gas and steam coefficients.
