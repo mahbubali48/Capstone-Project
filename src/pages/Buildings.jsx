@@ -15,12 +15,40 @@ import {
   getBuildings,
 } from '../services/buildingService'
 
+function formatBorough(value) {
+  if (!value) {
+    return 'N/A'
+  }
+
+  return value
+    .toLowerCase()
+    .replace(/\b\w/g, (letter) => letter.toUpperCase())
+}
+
+function formatEmissions(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    Number.isNaN(Number(value))
+  ) {
+    return 'N/A'
+  }
+
+  return Number(value).toLocaleString(undefined, {
+    maximumFractionDigits: 3,
+  })
+}
+
 function Buildings() {
   const [buildings, setBuildings] = useState([])
 
   const [search, setSearch] = useState('')
   const [borough, setBorough] = useState('All')
   const [status, setStatus] = useState('All')
+
+  const [currentPage, setCurrentPage] = useState(1)
+  const [buildingsPerPage, setBuildingsPerPage] =
+    useState(25)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -41,6 +69,7 @@ function Buildings() {
       setBuildings(data)
     } catch {
       setBuildings([])
+
       setError(
         'Unable to load building data. Please try again.',
       )
@@ -64,6 +93,9 @@ function Buildings() {
       const bin = String(building.bin || '')
       const bbl = String(building.bbl || '')
 
+      const buildingBorough =
+        formatBorough(building.borough)
+
       const matchesSearch =
         address.includes(normalizedSearch) ||
         bin.includes(search.trim()) ||
@@ -71,7 +103,7 @@ function Buildings() {
 
       const matchesBorough =
         borough === 'All' ||
-        building.borough === borough
+        buildingBorough === borough
 
       const matchesStatus =
         status === 'All' ||
@@ -89,6 +121,121 @@ function Buildings() {
     borough,
     status,
   ])
+
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [
+    search,
+    borough,
+    status,
+    buildingsPerPage,
+  ])
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(
+      filteredBuildings.length / buildingsPerPage,
+    ),
+  )
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages)
+    }
+  }, [
+    currentPage,
+    totalPages,
+  ])
+
+  const paginatedBuildings = useMemo(() => {
+    const startIndex =
+      (currentPage - 1) * buildingsPerPage
+
+    return filteredBuildings.slice(
+      startIndex,
+      startIndex + buildingsPerPage,
+    )
+  }, [
+    filteredBuildings,
+    currentPage,
+    buildingsPerPage,
+  ])
+
+  const firstBuildingNumber =
+    filteredBuildings.length === 0
+      ? 0
+      : (currentPage - 1) *
+          buildingsPerPage +
+        1
+
+  const lastBuildingNumber = Math.min(
+    currentPage * buildingsPerPage,
+    filteredBuildings.length,
+  )
+
+  const visiblePages = useMemo(() => {
+    const maxVisiblePages = 5
+
+    let startPage = Math.max(
+      1,
+      currentPage -
+        Math.floor(maxVisiblePages / 2),
+    )
+
+    let endPage = Math.min(
+      totalPages,
+      startPage + maxVisiblePages - 1,
+    )
+
+    if (
+      endPage - startPage + 1 <
+      maxVisiblePages
+    ) {
+      startPage = Math.max(
+        1,
+        endPage - maxVisiblePages + 1,
+      )
+    }
+
+    return Array.from(
+      {
+        length:
+          endPage - startPage + 1,
+      },
+      (_, index) => startPage + index,
+    )
+  }, [
+    currentPage,
+    totalPages,
+  ])
+
+  const scrollToResults = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
+  }
+
+  const goToPage = (page) => {
+    setCurrentPage(page)
+    scrollToResults()
+  }
+
+  const goToPreviousPage = () => {
+    setCurrentPage((page) =>
+      Math.max(page - 1, 1),
+    )
+
+    scrollToResults()
+  }
+
+  const goToNextPage = () => {
+    setCurrentPage((page) =>
+      Math.min(page + 1, totalPages),
+    )
+
+    scrollToResults()
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-black">
@@ -181,12 +328,13 @@ function Buildings() {
                   <option>Compliant</option>
                   <option>At Risk</option>
                   <option>Needs Review</option>
+                  <option>Unknown</option>
                 </select>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 sm:mt-10 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-sm font-bold uppercase tracking-wider text-[#0068A8]">
                 Results
@@ -197,15 +345,50 @@ function Buildings() {
               </h2>
             </div>
 
-            {!loading && !error && (
-              <p className="text-sm text-gray-600">
-                {filteredBuildings.length} building
-                {filteredBuildings.length !== 1
-                  ? 's'
-                  : ''}{' '}
-                shown
-              </p>
-            )}
+            {!loading &&
+              !error &&
+              filteredBuildings.length > 0 && (
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <p className="text-sm text-gray-600">
+                    Showing{' '}
+                    {firstBuildingNumber}–
+                    {lastBuildingNumber} of{' '}
+                    {filteredBuildings.length}
+                  </p>
+
+                  <div className="flex items-center gap-2">
+                    <label
+                      htmlFor="rows-per-page"
+                      className="text-sm text-gray-600"
+                    >
+                      Rows per page
+                    </label>
+
+                    <select
+                      id="rows-per-page"
+                      value={buildingsPerPage}
+                      onChange={(e) =>
+                        setBuildingsPerPage(
+                          Number(e.target.value),
+                        )
+                      }
+                      className="border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#0068A8]"
+                    >
+                      <option value={20}>
+                        20
+                      </option>
+
+                      <option value={25}>
+                        25
+                      </option>
+
+                      <option value={50}>
+                        50
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              )}
           </div>
 
           {loading && (
@@ -243,7 +426,7 @@ function Buildings() {
           {!loading && !error && (
             <>
               <div className="mt-5 space-y-4 md:hidden">
-                {filteredBuildings.map(
+                {paginatedBuildings.map(
                   (building) => (
                     <article
                       key={building.id}
@@ -251,12 +434,15 @@ function Buildings() {
                     >
                       <div className="flex flex-col gap-3">
                         <div>
-                          <p className="text-lg font-bold">
-                            {building.address}
+                          <p className="break-words text-lg font-bold uppercase">
+                            {building.address ||
+                              'Address unavailable'}
                           </p>
 
                           <p className="mt-1 text-sm text-gray-600">
-                            {building.borough}
+                            {formatBorough(
+                              building.borough,
+                            )}
                           </p>
                         </div>
 
@@ -271,8 +457,9 @@ function Buildings() {
                             BIN
                           </dt>
 
-                          <dd className="font-semibold">
-                            {building.bin}
+                          <dd className="text-right font-semibold">
+                            {building.bin ||
+                              'N/A'}
                           </dd>
                         </div>
 
@@ -282,7 +469,8 @@ function Buildings() {
                           </dt>
 
                           <dd className="font-semibold">
-                            {building.bbl}
+                            {building.bbl ||
+                              'N/A'}
                           </dd>
                         </div>
 
@@ -292,9 +480,9 @@ function Buildings() {
                           </dt>
 
                           <dd className="font-semibold">
-                            {Number(
-                              building.emissions || 0,
-                            ).toLocaleString()}{' '}
+                            {formatEmissions(
+                              building.emissions,
+                            )}{' '}
                             tCO₂e
                           </dd>
                         </div>
@@ -312,81 +500,100 @@ function Buildings() {
               </div>
 
               <div className="mt-5 hidden overflow-x-auto border border-gray-300 md:block">
-                <table className="min-w-full border-collapse">
+                <table className="w-full table-fixed border-collapse">
+                  <colgroup>
+                    <col className="w-[28%]" />
+                    <col className="w-[12%]" />
+                    <col className="w-[15%]" />
+                    <col className="w-[13%]" />
+                    <col className="w-[14%]" />
+                    <col className="w-[10%]" />
+                    <col className="w-[8%]" />
+                  </colgroup>
+
                   <thead className="bg-[#006B3C] text-left text-white">
                     <tr>
-                      <th className="px-5 py-4 text-sm font-bold">
+                      <th className="px-4 py-4 text-sm font-bold">
                         Address
                       </th>
 
-                      <th className="px-5 py-4 text-sm font-bold">
+                      <th className="px-4 py-4 text-sm font-bold">
                         Borough
                       </th>
 
-                      <th className="px-5 py-4 text-sm font-bold">
+                      <th className="px-4 py-4 text-sm font-bold">
                         BIN
                       </th>
 
-                      <th className="px-5 py-4 text-sm font-bold">
+                      <th className="px-4 py-4 text-sm font-bold">
                         BBL
                       </th>
 
-                      <th className="px-5 py-4 text-sm font-bold">
+                      <th className="px-4 py-4 text-sm font-bold">
                         Emissions
                       </th>
 
-                      <th className="px-5 py-4 text-sm font-bold">
+                      <th className="px-4 py-4 text-center text-sm font-bold">
                         Compliance
                       </th>
 
-                      <th className="px-5 py-4"></th>
+                      <th className="px-4 py-4" />
                     </tr>
                   </thead>
 
                   <tbody>
-                    {filteredBuildings.map(
+                    {paginatedBuildings.map(
                       (building) => (
                         <tr
                           key={building.id}
                           className="border-t border-gray-200 hover:bg-[#F7F8F6]"
                         >
-                          <td className="whitespace-nowrap px-5 py-5 font-semibold">
-                            {building.address}
+                          <td className="px-4 py-5 align-top font-semibold">
+                            <span className="block break-words uppercase">
+                              {building.address ||
+                                'Address unavailable'}
+                            </span>
                           </td>
 
-                          <td className="px-5 py-5 text-sm text-gray-700">
-                            {building.borough}
+                          <td className="px-4 py-5 align-top text-sm text-gray-700">
+                            {formatBorough(
+                              building.borough,
+                            )}
                           </td>
 
-                          <td className="px-5 py-5 text-sm text-gray-700">
-                            {building.bin}
+                          <td className="break-words px-4 py-5 align-top text-sm text-gray-700">
+                            {building.bin ||
+                              'N/A'}
                           </td>
 
-                          <td className="px-5 py-5 text-sm text-gray-700">
-                            {building.bbl}
+                          <td className="px-4 py-5 align-top text-sm text-gray-700">
+                            {building.bbl ||
+                              'N/A'}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-5 text-sm text-gray-700">
-                            {Number(
-                              building.emissions || 0,
-                            ).toLocaleString()}{' '}
+                          <td className="px-4 py-5 align-top text-sm text-gray-700">
+                            {formatEmissions(
+                              building.emissions,
+                            )}{' '}
                             tCO₂e
                           </td>
 
-                          <td className="px-5 py-5">
-                            <StatusBadge
-                              status={
-                                building.status
-                              }
-                            />
+                          <td className="px-4 py-5 align-middle">
+                            <div className="flex items-center justify-center">
+                              <StatusBadge
+                                status={
+                                  building.status
+                                }
+                              />
+                            </div>
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-5 text-right">
+                          <td className="px-4 py-5 text-right align-top">
                             <Link
                               to={`/buildings/${building.id}`}
-                              className="text-sm font-bold text-[#0068A8] hover:underline"
+                              className="whitespace-nowrap text-sm font-bold text-[#0068A8] hover:underline"
                             >
-                              View Building →
+                              View →
                             </Link>
                           </td>
                         </tr>
@@ -407,13 +614,75 @@ function Buildings() {
                   </p>
                 </div>
               )}
+
+              {filteredBuildings.length >
+                buildingsPerPage && (
+                <div className="mt-6 flex flex-col items-center gap-4 border-t border-gray-200 pt-6">
+                  <p className="text-sm text-gray-600">
+                    Page {currentPage} of{' '}
+                    {totalPages}
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={goToPreviousPage}
+                      disabled={
+                        currentPage === 1
+                      }
+                      className="border border-[#0068A8] px-3 py-2 text-sm font-bold text-[#0068A8] transition hover:bg-[#0068A8] hover:text-white disabled:cursor-not-allowed disabled:border-gray-300 disabled:text-gray-400 disabled:hover:bg-white"
+                    >
+                      ← Previous
+                    </button>
+
+                    {visiblePages.map(
+                      (page) => (
+                        <button
+                          key={page}
+                          type="button"
+                          onClick={() =>
+                            goToPage(page)
+                          }
+                          aria-current={
+                            currentPage === page
+                              ? 'page'
+                              : undefined
+                          }
+                          className={`min-w-10 border px-3 py-2 text-sm font-bold transition ${
+                            currentPage === page
+                              ? 'border-[#0068A8] bg-[#0068A8] text-white'
+                              : 'border-gray-300 text-gray-700 hover:border-[#0068A8] hover:text-[#0068A8]'
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      ),
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={goToNextPage}
+                      disabled={
+                        currentPage ===
+                        totalPages
+                      }
+                      className="border border-[#0068A8] px-3 py-2 text-sm font-bold text-[#0068A8] transition hover:bg-[#0068A8] hover:text-white disabled:cursor-not-allowed disabled:border-gray-300 disabled:text-gray-400 disabled:hover:bg-white"
+                    >
+                      Next →
+                    </button>
+                  </div>
+                </div>
+              )}
             </>
           )}
 
-          <p className="mt-4 text-xs leading-5 text-gray-500">
-            Prototype data shown for frontend development. Building records will
-            be replaced with project database data during backend integration.
-          </p>
+          {!loading && !error && (
+            <p className="mt-4 text-xs leading-5 text-gray-500">
+              Building and emissions information is loaded from the project
+              database through the dashboard API. Compliance calculations may
+              be unavailable for records with incomplete source data.
+            </p>
+          )}
         </section>
       </main>
 

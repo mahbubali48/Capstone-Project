@@ -20,7 +20,7 @@ function StatusBadge({
 
   return (
     <span
-      className={`inline-block w-fit px-3 py-1 text-xs font-bold ${getStatusStyle()} ${className}`}
+      className={`inline-flex w-fit items-center justify-center px-3 py-1 text-center text-xs font-bold ${getStatusStyle()} ${className}`}
     >
       {status || 'Unknown'}
     </span>

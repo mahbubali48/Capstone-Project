@@ -18,6 +18,73 @@ import {
   getBuilding,
 } from '../services/buildingService'
 
+function toNumber(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    value === ''
+  ) {
+    return null
+  }
+
+  const number = Number(value)
+
+  return Number.isFinite(number)
+    ? number
+    : null
+}
+
+function formatNumber(value, maximumFractionDigits = 3) {
+  const number = toNumber(value)
+
+  if (number === null) {
+    return 'N/A'
+  }
+
+  return number.toLocaleString(undefined, {
+    maximumFractionDigits,
+  })
+}
+
+function formatCurrency(value) {
+  const number = toNumber(value)
+
+  if (number === null) {
+    return 'N/A'
+  }
+
+  return number.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
+}
+
+function formatBorough(value) {
+  if (!value) {
+    return 'Unknown Borough'
+  }
+
+  return value
+    .toLowerCase()
+    .replace(/\b\w/g, (letter) =>
+      letter.toUpperCase(),
+    )
+}
+
+function formatBuildingType(value) {
+  if (!value) {
+    return 'N/A'
+  }
+
+  return value
+    .toLowerCase()
+    .replace(/\b\w/g, (letter) =>
+      letter.toUpperCase(),
+    )
+}
+
 function BuildingDetail() {
   const { id } = useParams()
 
@@ -120,50 +187,94 @@ function BuildingDetail() {
   }
 
   const emissions =
-    Number(building.emissions) || 0
+    toNumber(building.emissions)
 
   const limit =
-    Number(building.limit) || 0
+    toNumber(building.limit)
+
+  const projected2030Emissions =
+    toNumber(
+      building.projected2030Emissions,
+    )
 
   const projected2030Limit =
-    Number(building.projected2030Limit) || 0
+    toNumber(
+      building.projected2030Limit,
+    )
+
+  const projectedPenalty =
+    toNumber(building.projectedPenalty)
 
   const historicalEmissions =
-    Array.isArray(building.historicalEmissions)
+    Array.isArray(
+      building.historicalEmissions,
+    )
       ? building.historicalEmissions
       : []
 
+  const hasCurrentComparison =
+    emissions !== null &&
+    limit !== null
+
   const currentDifference =
-    emissions - limit
+    hasCurrentComparison
+      ? emissions - limit
+      : null
 
   const isOverCurrentLimit =
+    currentDifference !== null &&
     currentDifference > 0
 
-  const difference2030 =
-    emissions - projected2030Limit
-
-  const isOver2030Limit =
-    difference2030 > 0
-
   const requiredCurrentReduction =
-    isOverCurrentLimit
+    currentDifference !== null &&
+    currentDifference > 0
       ? currentDifference
       : 0
 
+  const has2030Projection =
+    projected2030Emissions !== null &&
+    projected2030Limit !== null
+
+  const difference2030 =
+    has2030Projection
+      ? projected2030Emissions -
+        projected2030Limit
+      : null
+
+  const isOver2030Limit =
+    difference2030 !== null &&
+    difference2030 > 0
+
   const required2030Reduction =
-    isOver2030Limit
+    difference2030 !== null &&
+    difference2030 > 0
       ? difference2030
       : 0
 
   const reductionPercent2030 =
-    emissions > 0 &&
+    projected2030Emissions !== null &&
+    projected2030Emissions > 0 &&
     required2030Reduction > 0
       ? (
           (required2030Reduction /
-            emissions) *
+            projected2030Emissions) *
           100
         ).toFixed(1)
-      : 0
+      : '0.0'
+
+  const projectionYearsUsed =
+    toNumber(building.projectionYearsUsed)
+
+  const projectionFirstYear =
+    toNumber(building.projectionFirstYear)
+
+  const projectionLatestYear =
+    toNumber(building.projectionLatestYear)
+
+  const projectionIsActive =
+    Number(
+      building.projected2030Active,
+    ) === 1
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -185,14 +296,15 @@ function BuildingDetail() {
 
             <div className="mt-2 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <h1 className="text-3xl font-bold sm:text-4xl">
+                <h1 className="text-3xl font-bold uppercase sm:text-4xl">
                   {building.address ||
                     'Unknown Address'}
                 </h1>
 
                 <p className="mt-2 text-sm leading-6 text-gray-700 sm:text-base">
-                  {building.borough ||
-                    'Unknown Borough'}{' '}
+                  {formatBorough(
+                    building.borough,
+                  )}{' '}
                   · BIN {building.bin || 'N/A'} ·
                   BBL {building.bbl || 'N/A'}
                 </p>
@@ -214,8 +326,9 @@ function BuildingDetail() {
               </p>
 
               <p className="mt-2 text-xl font-bold sm:text-2xl">
-                {building.buildingType ||
-                  'N/A'}
+                {formatBuildingType(
+                  building.buildingType,
+                )}
               </p>
             </div>
 
@@ -242,18 +355,22 @@ function BuildingDetail() {
               </p>
 
               <p className="mt-2 text-xl font-bold sm:text-2xl">
-                {emissions.toLocaleString()} tCO₂e
+                {formatNumber(emissions)}{' '}
+                {emissions !== null
+                  ? 'tCO₂e'
+                  : ''}
               </p>
             </div>
 
             <div className="border border-gray-300 p-5">
               <p className="text-sm font-bold uppercase tracking-wide text-[#0068A8]">
-                Projected Penalty
+                Projected 2030 Penalty
               </p>
 
               <p className="mt-2 text-xl font-bold sm:text-2xl">
-                {building.projectedPenalty ||
-                  'N/A'}
+                {formatCurrency(
+                  projectedPenalty,
+                )}
               </p>
             </div>
           </div>
@@ -274,8 +391,14 @@ function BuildingDetail() {
                 </p>
 
                 <p className="mt-1 text-2xl font-bold sm:text-3xl">
-                  {requiredCurrentReduction.toLocaleString()}{' '}
-                  tCO₂e
+                  {hasCurrentComparison
+                    ? formatNumber(
+                        requiredCurrentReduction,
+                      )
+                    : 'N/A'}{' '}
+                  {hasCurrentComparison
+                    ? 'tCO₂e'
+                    : ''}
                 </p>
               </div>
 
@@ -285,18 +408,26 @@ function BuildingDetail() {
                 </p>
 
                 <p className="mt-1 text-2xl font-bold sm:text-3xl">
-                  {required2030Reduction.toLocaleString()}{' '}
-                  tCO₂e
+                  {has2030Projection
+                    ? formatNumber(
+                        required2030Reduction,
+                      )
+                    : 'N/A'}{' '}
+                  {has2030Projection
+                    ? 'tCO₂e'
+                    : ''}
                 </p>
               </div>
 
               <div>
                 <p className="text-sm font-semibold text-gray-600">
-                  Reduction from current emissions
+                  Reduction from projected emissions
                 </p>
 
                 <p className="mt-1 text-2xl font-bold text-[#006B3C] sm:text-3xl">
-                  {reductionPercent2030}%
+                  {has2030Projection
+                    ? `${reductionPercent2030}%`
+                    : 'N/A'}
                 </p>
               </div>
             </div>
@@ -319,8 +450,10 @@ function BuildingDetail() {
                   </span>
 
                   <span className="font-bold">
-                    {emissions.toLocaleString()}{' '}
-                    tCO₂e
+                    {formatNumber(emissions)}{' '}
+                    {emissions !== null
+                      ? 'tCO₂e'
+                      : ''}
                   </span>
                 </div>
 
@@ -330,31 +463,40 @@ function BuildingDetail() {
                   </span>
 
                   <span className="font-bold">
-                    {limit.toLocaleString()}{' '}
-                    tCO₂e
+                    {formatNumber(limit)}{' '}
+                    {limit !== null
+                      ? 'tCO₂e'
+                      : ''}
                   </span>
                 </div>
 
                 <div className="flex justify-between gap-4 border-b border-gray-200 pb-4">
                   <span className="text-gray-600">
-                    Amount{' '}
-                    {isOverCurrentLimit
-                      ? 'over'
-                      : 'under'}{' '}
-                    limit
+                    {hasCurrentComparison
+                      ? `Amount ${
+                          isOverCurrentLimit
+                            ? 'over'
+                            : 'under'
+                        } limit`
+                      : 'Difference from limit'}
                   </span>
 
                   <span
                     className={`font-bold ${
-                      isOverCurrentLimit
-                        ? 'text-red-700'
-                        : 'text-green-700'
+                      !hasCurrentComparison
+                        ? 'text-gray-600'
+                        : isOverCurrentLimit
+                          ? 'text-red-700'
+                          : 'text-green-700'
                     }`}
                   >
-                    {Math.abs(
-                      currentDifference,
-                    ).toLocaleString()}{' '}
-                    tCO₂e
+                    {hasCurrentComparison
+                      ? `${formatNumber(
+                          Math.abs(
+                            currentDifference,
+                          ),
+                        )} tCO₂e`
+                      : 'N/A'}
                   </span>
                 </div>
 
@@ -382,35 +524,62 @@ function BuildingDetail() {
               <div className="mt-6 space-y-5">
                 <div className="flex justify-between gap-4 border-b border-gray-200 pb-4">
                   <span className="text-gray-600">
-                    Projected 2030 limit
+                    Projected emissions
                   </span>
 
                   <span className="font-bold">
-                    {projected2030Limit.toLocaleString()}{' '}
-                    tCO₂e
+                    {formatNumber(
+                      projected2030Emissions,
+                    )}{' '}
+                    {projected2030Emissions !==
+                    null
+                      ? 'tCO₂e'
+                      : ''}
                   </span>
                 </div>
 
                 <div className="flex justify-between gap-4 border-b border-gray-200 pb-4">
                   <span className="text-gray-600">
-                    Amount{' '}
-                    {isOver2030Limit
-                      ? 'over'
-                      : 'under'}{' '}
-                    2030 limit
+                    Projected 2030 limit
+                  </span>
+
+                  <span className="font-bold">
+                    {formatNumber(
+                      projected2030Limit,
+                    )}{' '}
+                    {projected2030Limit !== null
+                      ? 'tCO₂e'
+                      : ''}
+                  </span>
+                </div>
+
+                <div className="flex justify-between gap-4 border-b border-gray-200 pb-4">
+                  <span className="text-gray-600">
+                    {has2030Projection
+                      ? `Amount ${
+                          isOver2030Limit
+                            ? 'over'
+                            : 'under'
+                        } 2030 limit`
+                      : 'Difference from 2030 limit'}
                   </span>
 
                   <span
                     className={`font-bold ${
-                      isOver2030Limit
-                        ? 'text-red-700'
-                        : 'text-green-700'
+                      !has2030Projection
+                        ? 'text-gray-600'
+                        : isOver2030Limit
+                          ? 'text-red-700'
+                          : 'text-green-700'
                     }`}
                   >
-                    {Math.abs(
-                      difference2030,
-                    ).toLocaleString()}{' '}
-                    tCO₂e
+                    {has2030Projection
+                      ? `${formatNumber(
+                          Math.abs(
+                            difference2030,
+                          ),
+                        )} tCO₂e`
+                      : 'N/A'}
                   </span>
                 </div>
 
@@ -426,6 +595,47 @@ function BuildingDetail() {
                   />
                 </div>
               </div>
+
+              <div className="mt-6 border-t border-gray-200 pt-5">
+                <p className="text-sm leading-6 text-gray-600">
+                  The 2030 baseline uses up to the
+                  three most recent evaluated filing
+                  years under the 2030 LL97 rules.
+                  {projectionYearsUsed !== null && (
+                    <>
+                      {' '}
+                      This projection uses{' '}
+                      <span className="font-semibold text-gray-800">
+                        {projectionYearsUsed}{' '}
+                        {projectionYearsUsed === 1
+                          ? 'year'
+                          : 'years'}
+                      </span>
+                      {projectionFirstYear !==
+                        null &&
+                      projectionLatestYear !==
+                        null
+                        ? ` (${projectionFirstYear}${
+                            projectionFirstYear !==
+                            projectionLatestYear
+                              ? `–${projectionLatestYear}`
+                              : ''
+                          })`
+                        : ''}
+                      .
+                    </>
+                  )}
+                </p>
+
+                {!projectionIsActive && (
+                  <p className="mt-2 text-sm font-semibold text-amber-700">
+                    This property does not have a
+                    recent enough evaluated filing
+                    for the active 2030 optimizer
+                    baseline.
+                  </p>
+                )}
+              </div>
             </div>
           </div>
 
@@ -437,8 +647,10 @@ function BuildingDetail() {
             />
 
             <p className="mt-3 text-xs leading-5 text-gray-500">
-              Historical emissions data is currently shown using prototype
-              values until benchmarking data is connected.
+              Historical emissions show available
+              evaluated filing years using the LL97
+              emissions methodology applied by the
+              project database.
             </p>
           </div>
 
@@ -452,15 +664,19 @@ function BuildingDetail() {
             </h2>
 
             <p className="mt-3 max-w-3xl text-gray-700">
-              Cost-efficient retrofit recommendations will be displayed here
-              once the optimization engine and backend data are connected.
+              Cost-efficient retrofit
+              recommendations will be displayed here
+              once the optimization engine is
+              connected to the dashboard.
             </p>
           </div>
 
-          <p className="mt-5 text-xs text-gray-500">
-            Prototype data shown for frontend development. Values and
-            recommendations will be replaced with backend data during
-            integration.
+          <p className="mt-5 text-xs leading-5 text-gray-500">
+            Building, emissions, compliance, and
+            projection values are loaded from the
+            project database through the dashboard
+            API. Retrofit recommendations are not yet
+            available.
           </p>
         </section>
       </main>
