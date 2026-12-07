@@ -131,7 +131,8 @@ SELECT a.property_id,
        f.filing_borough AS borough,
        f.filing_latitude AS latitude,
        f.filing_longitude AS longitude,
-       a.n_years_used, a.first_year_used, a.latest_year, a.latest_year >= 2023 AS is_active,    --filings with 2023-4 data are considered active and used in the optimizer
+       --only filings with 2023-4 data are considered active and used in the optimizer
+       a.n_years_used, a.first_year_used, a.latest_year, a.latest_year >= 2023 AS is_active,    
        a.baseline_tco2e, a.cap_tco2e,
        MAX(a.baseline_tco2e - a.cap_tco2e, 0) AS excess_tco2e,
        MAX(a.baseline_tco2e - a.cap_tco2e, 0) * 268 AS penalty_usd
