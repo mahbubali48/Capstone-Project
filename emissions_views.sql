@@ -124,6 +124,13 @@ agg AS (
     FROM ranked
     WHERE rn <= 3
     GROUP BY property_id
+),
+uses AS (   -- floor area and main use type of each filing
+    SELECT propertyuse_filing_id AS filing_id,
+           SUM(propertyuse_gfa) AS gfa_sqft,
+           MAX(CASE WHEN propertyuse_rank = 1 THEN propertyuse_type END) AS main_use_type
+    FROM PropertyUse
+    GROUP BY propertyuse_filing_id
 )
 SELECT a.property_id,
        f.filing_property_name AS property_name,
@@ -131,10 +138,17 @@ SELECT a.property_id,
        f.filing_borough AS borough,
        f.filing_latitude AS latitude,
        f.filing_longitude AS longitude,
+       u.main_use_type,
+       CASE WHEN u.main_use_type IN ('Multifamily Housing', 'Residence Hall/Dormitory',
+                                    'Senior Care Community', 'Senior Living Community',
+                                    'Other - Lodging/Residential')
+       THEN 'residential' ELSE 'commercial' END     AS building_class,
+       u.gfa_sqft,
        --only filings with 2023-4 data are considered active and used in the optimizer
        a.n_years_used, a.first_year_used, a.latest_year, a.latest_year >= 2023 AS is_active,    
        a.baseline_tco2e, a.cap_tco2e,
        MAX(a.baseline_tco2e - a.cap_tco2e, 0) AS excess_tco2e,
        MAX(a.baseline_tco2e - a.cap_tco2e, 0) * 268 AS penalty_usd
 FROM agg a
-JOIN Filing f ON f.filing_id = a.latest_filing_id;
+JOIN Filing f ON f.filing_id = a.latest_filing_id
+LEFT JOIN uses u ON u.filing_id = a.latest_filing_id;

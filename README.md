@@ -52,3 +52,4 @@ This needs the `sqlite3` command-line tool.
   - filings with a site EUI above 1,000 kBtu/ft² (likely data errors)
 - **Check:** about 8% of 2024 filings exceed the 2024–2029 caps, consistent with the city's roughly 90% compliance rate.
 - **Source for factors and limits:** [1 RCNY §103-14](https://www.nyc.gov/assets/buildings/rules/1_RCNY_103-14.pdf), plus Admin Code §28-320.3.1.1 for the 2024–2029 electricity, gas and steam coefficients.
+- **Retrofit tiers** (`reference/retrofit_tiers.csv`): savings ranges and costs per sq ft from Urban Green Council's 2019 *Retrofit Market Analysis*, Table 1 ([PDF](https://www.urbangreencouncil.org/wp-content/uploads/2022/11/2019.06.18-Urban-Green-Retrofit-Market-Analysis.pdf)). Savings use the midpoint of each range (40% for Deep). Costs are in 2019 dollars and multiplied by 1.35 for today's prices (Turner Building Cost Index: 1149 in Q2 2019, 1552 in Q2 2026).

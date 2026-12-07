@@ -47,16 +47,26 @@
 --data from 2023-4 as input for the optimizer because buildings whose mose recent
 --filings are from 2019-2022 may be refiled under a different property_id, or just
 --left the list completely, either way, a "2030 baseline" from old data isn't reliable.
-SELECT COUNT(*)                                            AS properties,
-       SUM(excess_tco2e > 0)                               AS over_cap_2030,
-       ROUND(100.0 * SUM(excess_tco2e > 0) / COUNT(*), 1)  AS pct_over,
-       ROUND(SUM(penalty_usd))                             AS total_penalty_usd
-FROM Baseline2030
-WHERE is_active;
+-- SELECT COUNT(*)                                            AS properties,
+--        SUM(excess_tco2e > 0)                               AS over_cap_2030,
+--        ROUND(100.0 * SUM(excess_tco2e > 0) / COUNT(*), 1)  AS pct_over,
+--        ROUND(SUM(penalty_usd))                             AS total_penalty_usd
+-- FROM Baseline2030
+-- WHERE is_active;
 
---Most recent evaluated year per property.
---Properties last seen in 2019-2020 may no longer file under that ID, the may be inactive or re-IDed
-SELECT latest_year, COUNT(*) AS properties
+-- --Most recent evaluated year per property.
+-- --Properties last seen in 2019-2020 may no longer file under that ID, the may be inactive or re-IDed
+-- SELECT latest_year, COUNT(*) AS properties
+-- FROM Baseline2030
+-- GROUP BY latest_year
+-- ORDER BY latest_year;
+
+--Gives a commercial/residential split for buildings, how many buildings of each type
+--are over the emissions cap, and the avg gross floor area of each type
+--Commercial buildings are somewhat more likely to be over, and larger on average, 
+--so their retrofits will cost more per building, especially since commercial tier costs are higher.
+SELECT building_class, COUNT(*) AS buildings, SUM(excess_tco2e > 0) AS over_cap,
+       ROUND(AVG(gfa_sqft)) AS avg_gfa
 FROM Baseline2030
-GROUP BY latest_year
-ORDER BY latest_year;
+WHERE is_active
+GROUP BY building_class;

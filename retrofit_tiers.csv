@@ -1,0 +1,6 @@
+tier,savings_pct,res_cost_low,res_cost_high,res_cost_mid,com_cost_low,com_cost_high,com_cost_mid
+Operational,0.025,0.20,0.20,0.20,0.50,0.50,0.50
+Light,0.10,1.00,2.25,1.625,1.50,4.00,2.75
+Medium,0.20,2.50,3.75,3.125,4.50,8.50,6.50
+Heavy,0.30,4.00,6.00,5.00,10.00,13.00,11.50
+Deep,0.40,7.00,12.00,9.50,15.00,18.00,16.50
