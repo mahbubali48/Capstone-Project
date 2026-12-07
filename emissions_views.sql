@@ -1,0 +1,102 @@
+-- LL97 emissions, caps and penalties as views over the loaded tables.
+-- Run after load_csv.py and load_lookups.py, e.g.:
+--   python3 -c "import sqlite3; c=sqlite3.connect('ll97.db'); c.executescript(open('views.sql').read())"
+--
+-- Every filing is evaluated under each period's rules (period_start 2024 = 2024-2029,
+-- 2030 = 2030-2034), using that filing's reported energy use. This answers "what would
+-- this year's usage cost under the 2024 rules / the 2030 rules"; projecting usage
+-- forward to 2030 is a separate step.
+ 
+DROP VIEW IF EXISTS FilingPenalty;
+DROP VIEW IF EXISTS FilingCap;
+DROP VIEW IF EXISTS FilingEmissions;
+ 
+-- 1. LL97 emissions per filing and period: sum of fuel use x coefficient --------------
+CREATE VIEW FilingEmissions AS
+SELECT e.energyuse_filing_id                              AS filing_id,
+       f.factor_period_start                              AS period_start,
+       SUM(e.energyuse_amount * f.factor_tco2e_per_unit)  AS ll97_tco2e
+FROM EnergyUse e
+JOIN EmissionFactor f
+  ON f.factor_fuel = e.energyuse_fuel
+ AND f.factor_unit = e.energyuse_unit
+GROUP BY e.energyuse_filing_id, f.factor_period_start;
+ 
+-- 2. Cap per filing and period: sum of floor area x limit, with the 10% rule ----------
+--    Each use row gets a rule type: its own mapped type, or, if unmapped uses are
+--    <= 10% of the filing's floor area, the main (rank 1) use's mapped type.
+--    Filings with any use that still has no rule type, or a missing floor area,
+--    get no cap row (and are flagged as excluded in FilingPenalty).
+CREATE VIEW FilingCap AS
+WITH uses AS (
+    SELECT pu.propertyuse_filing_id AS fid,
+           pu.propertyuse_rank      AS use_rank,
+           pu.propertyuse_gfa       AS gfa,
+           m.map_rule_type    AS rule_type          -- NULL if the type is unmapped
+    FROM PropertyUse pu
+    LEFT JOIN UseTypeMap m ON m.map_use_type = pu.propertyuse_type
+),
+totals AS (
+    SELECT fid,
+           SUM(COALESCE(gfa, 0))                                            AS total_gfa,
+           SUM(CASE WHEN rule_type IS NULL AND gfa > 0 THEN gfa ELSE 0 END) AS unmapped_gfa
+    FROM uses
+    GROUP BY fid
+),
+main AS (
+    SELECT fid, rule_type AS main_rule_type FROM uses WHERE use_rank = 1
+),
+resolved AS (
+    SELECT u.fid, u.gfa,
+           CASE
+               WHEN u.rule_type IS NOT NULL THEN u.rule_type
+               WHEN u.gfa = 0 THEN 'zero-area'                           -- pools, EV chargers: no effect
+               WHEN t.unmapped_gfa <= 0.10 * t.total_gfa THEN m.main_rule_type
+           END AS rule_type
+    FROM uses u
+    JOIN totals t    ON t.fid = u.fid
+    LEFT JOIN main m ON m.fid = u.fid
+),
+incomplete AS (
+    SELECT DISTINCT fid FROM resolved
+    WHERE rule_type IS NULL OR gfa IS NULL
+)
+SELECT r.fid                                   AS filing_id,
+       l.limit_period_start                    AS period_start,
+       SUM(r.gfa * l.limit_tco2e_per_sqft)     AS cap_tco2e
+FROM resolved r
+JOIN EmissionLimit l ON l.limit_property_type = r.rule_type
+WHERE r.fid NOT IN (SELECT fid FROM incomplete)
+GROUP BY r.fid, l.limit_period_start;
+ 
+-- 3. Penalty per filing and period, with a reason when a filing can't be evaluated ----
+CREATE VIEW FilingPenalty AS
+WITH periods AS (
+    SELECT DISTINCT limit_period_start AS period_start FROM EmissionLimit
+),
+bad_fuel AS (
+    SELECT DISTINCT energyuse_filing_id AS fid FROM EnergyUse
+    WHERE energyuse_fuel NOT IN (SELECT factor_fuel FROM EmissionFactor)
+),
+base AS (
+    SELECT fi.filing_id, fi.filing_property_id, fi.filing_year, fi.filing_pathway,
+           p.period_start, e.ll97_tco2e, c.cap_tco2e,
+           CASE
+               WHEN bf.fid IS NOT NULL THEN 'fuel without a coefficient'
+               WHEN fi.filing_site_eui > 1000 THEN 'implausible energy use (site EUI > 1,000)'
+               WHEN e.ll97_tco2e IS NULL THEN 'no energy data'
+               WHEN c.cap_tco2e IS NULL THEN 'unmapped use type or missing floor area'
+           END AS excluded_reason
+    FROM Filing fi
+    CROSS JOIN periods p
+    LEFT JOIN FilingEmissions e ON e.filing_id = fi.filing_id AND e.period_start = p.period_start
+    LEFT JOIN FilingCap c       ON c.filing_id = fi.filing_id AND c.period_start = p.period_start
+    LEFT JOIN bad_fuel bf       ON bf.fid = fi.filing_id
+)
+SELECT filing_id, filing_property_id, filing_year, filing_pathway, period_start,
+       CASE WHEN excluded_reason IS NULL THEN ll97_tco2e END                   AS ll97_tco2e,
+       CASE WHEN excluded_reason IS NULL THEN cap_tco2e END                    AS cap_tco2e,
+       CASE WHEN excluded_reason IS NULL THEN MAX(ll97_tco2e - cap_tco2e, 0) END       AS excess_tco2e,
+       CASE WHEN excluded_reason IS NULL THEN MAX(ll97_tco2e - cap_tco2e, 0) * 268 END AS penalty_usd,
+       excluded_reason
+FROM base;
