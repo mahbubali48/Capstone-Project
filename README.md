@@ -18,9 +18,15 @@ python3 load_lookups.py    # fills the LL97 lookup tables (emission factors, lim
 python3 -c "import sqlite3; c=sqlite3.connect('ll97.db'); c.executescript(open('emissions_views.sql').read())"
 ```
 
-The last step creates the views `FilingEmissions`, `FilingCap` and `FilingPenalty`, which calculate each filing's LL97 emissions, emissions cap and penalty. `ll97.db` isn't in the repo, so rebuild it with these commands.
+The last step creates the views `FilingEmissions`, `FilingCap` and `FilingPenalty`, which calculate each filing's LL97 emissions, emissions cap and penalty. `ll97.db` isn't in the repo, so rebuild it with the commands above.
 
-To sanity-check the results, open `checks.sql` in DBeaver and run each query. It covers coverage, the compliance rate, the largest penalties and the median penalty.
+To sanity-check the results, run the queries in `checks.sql`. They cover coverage, the compliance rate, the largest penalties and the median penalty. Either open the file in DBeaver and run each query, or run them all from the terminal:
+
+```bash
+sqlite3 -header -column ll97.db < checks.sql
+```
+
+This needs the `sqlite3` command-line tool.
 
 ## Files
 
