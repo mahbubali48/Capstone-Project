@@ -1,4 +1,3 @@
--- LL97 emissions, caps and penalties as views over the loaded tables.
 -- Run after load_csv.py and load_lookups.py, e.g.:
 --   python3 -c "import sqlite3; c=sqlite3.connect('ll97.db'); c.executescript(open('views.sql').read())"
 --
@@ -11,7 +10,7 @@ DROP VIEW IF EXISTS FilingPenalty;
 DROP VIEW IF EXISTS FilingCap;
 DROP VIEW IF EXISTS FilingEmissions;
  
--- 1. LL97 emissions per filing and period: sum of fuel use x coefficient --------------
+-- 1) LL97 emissions per filing and period: sum of fuel use x coefficient 
 CREATE VIEW FilingEmissions AS
 SELECT e.energyuse_filing_id                              AS filing_id,
        f.factor_period_start                              AS period_start,
@@ -22,7 +21,7 @@ JOIN EmissionFactor f
  AND f.factor_unit = e.energyuse_unit
 GROUP BY e.energyuse_filing_id, f.factor_period_start;
  
--- 2. Cap per filing and period: sum of floor area x limit, with the 10% rule ----------
+-- 2) Cap per filing and period: sum of floor area x limit, with the 10% rule 
 --    Each use row gets a rule type: its own mapped type, or, if unmapped uses are
 --    <= 10% of the filing's floor area, the main (rank 1) use's mapped type.
 --    Filings with any use that still has no rule type, or a missing floor area,
@@ -69,7 +68,7 @@ JOIN EmissionLimit l ON l.limit_property_type = r.rule_type
 WHERE r.fid NOT IN (SELECT fid FROM incomplete)
 GROUP BY r.fid, l.limit_period_start;
  
--- 3. Penalty per filing and period, with a reason when a filing can't be evaluated ----
+-- 3) Penalty per filing and period, with a reason when a filing can't be evaluated 
 CREATE VIEW FilingPenalty AS
 WITH periods AS (
     SELECT DISTINCT limit_period_start AS period_start FROM EmissionLimit
@@ -100,3 +99,41 @@ SELECT filing_id, filing_property_id, filing_year, filing_pathway, period_start,
        CASE WHEN excluded_reason IS NULL THEN MAX(ll97_tco2e - cap_tco2e, 0) * 268 END AS penalty_usd,
        excluded_reason
 FROM base;
+
+
+-- 4) 2030 baseline emissions projection per property 
+-- Average of the property's last up to 3 evaluated years, under the 2030-2034 rules:
+-- "if usage stays as it has been recently, this is the 2030 picture".
+-- The cap comes from the most recent filing (current floor area and uses).
+DROP VIEW IF EXISTS Baseline2030;
+CREATE VIEW Baseline2030 AS
+WITH ranked AS (
+    SELECT filing_id, filing_property_id AS property_id, filing_year, ll97_tco2e, cap_tco2e,
+           ROW_NUMBER() OVER (PARTITION BY filing_property_id ORDER BY filing_year DESC) AS rn
+    FROM FilingPenalty
+    WHERE period_start = 2030 AND excluded_reason IS NULL
+),
+agg AS (
+    SELECT property_id,
+           COUNT(*)AS n_years_used,
+           MIN(filing_year) AS first_year_used,
+           MAX(filing_year) AS latest_year,
+           MAX(CASE WHEN rn = 1 THEN filing_id END) AS latest_filing_id,
+           AVG(ll97_tco2e) AS baseline_tco2e,
+           MAX(CASE WHEN rn = 1 THEN cap_tco2e END) AS cap_tco2e
+    FROM ranked
+    WHERE rn <= 3
+    GROUP BY property_id
+)
+SELECT a.property_id,
+       f.filing_property_name AS property_name,
+       f.filing_pathway AS pathway,
+       f.filing_borough AS borough,
+       f.filing_latitude AS latitude,
+       f.filing_longitude AS longitude,
+       a.n_years_used, a.first_year_used, a.latest_year, a.latest_year >= 2023 AS is_active,    --filings with 2023-4 data are considered active and used in the optimizer
+       a.baseline_tco2e, a.cap_tco2e,
+       MAX(a.baseline_tco2e - a.cap_tco2e, 0) AS excess_tco2e,
+       MAX(a.baseline_tco2e - a.cap_tco2e, 0) * 268 AS penalty_usd
+FROM agg a
+JOIN Filing f ON f.filing_id = a.latest_filing_id;
