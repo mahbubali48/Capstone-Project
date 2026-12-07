@@ -28,7 +28,7 @@ CREATE TABLE EmissionLimit(
     limit_property_type TEXT NOT NULL,
     limit_period_start INTEGER NOT NULL,
     limit_tco2e_per_sqft FLOAT,
-    PRIMARY KEY (limit_occupancy_group, limit_period_start)
+    PRIMARY KEY (limit_property_type, limit_period_start)
 );
 
 CREATE TABLE UseTypeMap(
