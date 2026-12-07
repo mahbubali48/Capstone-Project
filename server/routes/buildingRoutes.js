@@ -9,6 +9,14 @@ const router = express.Router()
 
 const historicalEmissionsCache = new Map()
 
+const residentialUseTypes = new Set([
+  'Multifamily Housing',
+  'Residence Hall/Dormitory',
+  'Senior Care Community',
+  'Senior Living Community',
+  'Other - Lodging/Residential',
+])
+
 function getComplianceStatus(penalty, excludedReason) {
   if (excludedReason) {
     return 'Needs Review'
@@ -31,6 +39,16 @@ function getProjected2030Status(penalty, isActive) {
   }
 
   return penalty > 0 ? 'At Risk' : 'Compliant'
+}
+
+function getBuildingTypeFromUseType(useType) {
+  if (!useType) {
+    return null
+  }
+
+  return residentialUseTypes.has(useType)
+    ? 'residential'
+    : 'commercial'
 }
 
 function getBoroughFromBbl(bbl) {
@@ -75,7 +93,11 @@ function attach2030Projection(building) {
     return {
       ...building,
 
-      buildingType: null,
+      buildingType:
+        getBuildingTypeFromUseType(
+          building.filingPropertyType,
+        ),
+
       mainUseType: null,
       grossFloorArea: null,
 
