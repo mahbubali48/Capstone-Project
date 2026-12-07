@@ -62,7 +62,7 @@
 -- ORDER BY latest_year;
 
 --Gives a commercial/residential split for buildings, how many buildings of each type
---are over the emissions cap, and the avg gross floor area of each type
+--are over the emissions cap, and the avg gross floor area of each type, 11,192 buildings are  over the cap
 --Commercial buildings are somewhat more likely to be over, and larger on average, 
 --so their retrofits will cost more per building, especially since commercial tier costs are higher.
 SELECT building_class, COUNT(*) AS buildings, SUM(excess_tco2e > 0) AS over_cap,
