@@ -31,7 +31,8 @@ sqlite3 -header -column ll97.db < checks.sql
 
 This needs the `sqlite3` command-line tool by the way.
 
----
+<br>
+<br>
 
 ## Retrofit optimizer
 
