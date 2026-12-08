@@ -28,6 +28,22 @@ sqlite3 -header -column ll97.db < checks.sql
 
 This needs the `sqlite3` command-line tool.
 
+## Retrofit optimizer
+
+After building the database:
+
+```bash
+python3 export_optimizer_input.py                        # active buildings over their 2030 cap outputs to -> cleaned/optimizer_input.csv
+g++ -std=c++17 -O2 retrofit.cpp -o retrofit && ./retrofit # cheapest compliant tier per building outputs to -> cleaned/retrofit_results.csv
+python3 load_retrofit_results.py                         # loads the results into ll97.db as RetrofitResult table rows
+sqlite3 -header -column ll97.db < slide_summary.sql      # summary tables for the slides
+```
+
+For each building, the optimizer picks the cheapest retrofit tier (`reference/retrofit_tiers.csv`) that brings its 2030 baseline emissions under its cap. If even the Deep tier isn't enough, it reports the penalty that remains. The `PropertyStatus` view combines each property's status, 2030 numbers and recommended retrofit for frontend convenience.
+
+- **2030 baseline:** average of each property's last 3 evaluated years under the 2030–2034 rules. Only properties with a 2023 or 2024 filing are included.
+- **"Pays off"** compares the retrofit cost with 5 years of avoided penalties (2030–2034). Does not include energy bill savings though.
+
 ## Files
 
 | File | Purpose |
@@ -53,3 +69,4 @@ This needs the `sqlite3` command-line tool.
 - **Check:** about 8% of 2024 filings exceed the 2024–2029 caps, consistent with the city's roughly 90% compliance rate.
 - **Source for factors and limits:** [1 RCNY §103-14](https://www.nyc.gov/assets/buildings/rules/1_RCNY_103-14.pdf), plus Admin Code §28-320.3.1.1 for the 2024–2029 electricity, gas and steam coefficients.
 - **Retrofit tiers** (`reference/retrofit_tiers.csv`): savings ranges and costs per sq ft from Urban Green Council's 2019 *Retrofit Market Analysis*, Table 1 ([PDF](https://www.urbangreencouncil.org/wp-content/uploads/2022/11/2019.06.18-Urban-Green-Retrofit-Market-Analysis.pdf)). Savings use the midpoint of each range (40% for Deep). Costs are in 2019 dollars and multiplied by 1.35 for today's prices (Turner Building Cost Index: 1149 in Q2 2019, 1552 in Q2 2026).
+
