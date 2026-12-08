@@ -21,9 +21,9 @@ python3 load_lookups.py    # fills the LL97 lookup tables (emission factors, lim
 python3 -c "import sqlite3; c=sqlite3.connect('ll97.db'); c.executescript(open('emissions_views.sql').read())"
 ```
 
-The last step creates the views `FilingEmissions`, `FilingCap` and `FilingPenalty`, which calculate each filing's LL97 emissions, emissions cap and penalty. `ll97.db` isn't in the repo, so rebuild it with the commands above.
+The last step here creates the views `FilingEmissions`, `FilingCap`, and `FilingPenalty`. These three views calculate each filing's LL97 emissions, emissions cap, and penalty, respectively. `ll97.db` isn't in the repo because it's kinda huge, so rebuild it with the commands above.
 
-To sanity-check the results, run the queries in `checks.sql`. They cover coverage, the compliance rate, the largest penalties and the median penalty. Either open the file in DBeaver and run each query, or if you prefer to run them all from the terminal:
+For sanity-checking the results, run the queries in `checks.sql`. They cover coverage, the compliance rate, the largest penalties, and the median penalty. Either open the file in DBeaver and run each query, or if you prefer, run them all from the terminal:
 
 ```bash
 sqlite3 -header -column ll97.db < checks.sql
@@ -35,7 +35,7 @@ This needs the `sqlite3` command-line tool by the way.
 
 ## Retrofit optimizer
 
-After building the database:
+Then after building the database run these commands to create the list of buildings that qualify for the optimization, as well as an optional summary table for the slideset
 
 ```bash
 python3 export_optimizer_input.py                         # active buildings over their 2030 cap outputs to -> cleaned/optimizer_input.csv
@@ -44,7 +44,7 @@ python3 load_retrofit_results.py                          # loads the results in
 sqlite3 -header -column ll97.db < slide_summary.sql       # summary tables for the slides
 ```
 
-For each building, the optimizer picks the cheapest retrofit tier (`reference/retrofit_tiers.csv`) that brings its 2030 baseline emissions under its cap. If even the Deep tier isn't enough, it reports the penalty that remains. The `PropertyStatus` view combines each property's status, 2030 numbers and recommended retrofit for frontend convenience.
+For each building, the optimizer picks the cheapest retrofit tier from (`reference/retrofit_tiers.csv`) that brings its 2030 baseline emissions under its personal cap. If even the Deep tier isn't enough, it reports the remaining penalty. The `PropertyStatus` view combines each property's status, their 2030 numbers and a recommended retrofit for frontend convenience.
 
 - **2030 baseline:** average of each property's last 3 evaluated years under the 2030–2034 rules. Only properties with a 2023 or 2024 filing are included.
 - **"Pays off"** compares the retrofit cost with 5 years of avoided penalties (2030–2034). Does not include energy bill savings though.
