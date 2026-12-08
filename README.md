@@ -4,7 +4,9 @@
 
 ## Prereqs:
 
-Python 3 with `pandas` and `openpyxl` (for reading the covered buildings list):
+Python 3 with `pandas` and `openpyxl` (for reading the covered buildings list)
+g++ compiler
+sqlite3 command line tool
 
 ```bash
 pip install pandas openpyxl
@@ -80,7 +82,7 @@ For each building, the optimizer picks the cheapest retrofit tier from (`referen
   - filings using a fuel with no single LL97 coefficient like Fuel Oil #5 & 6, or district hot or chilled water
   - filings with no energy data
   - filings with property types not in the rule's table, unless those types are 10% or less of the floor area, in which case that area counts under the building's main use type
-  - filings with a site EUI above 1,000 kBtu/ft², which are probably data errors because that is nearly double the high end of EUI
+  - filings with a site EUI above 1,000 kBtu/ft², which are probably data errors because that's far above what the most energy intensive buildings (hospitals, labs) even use
 - **Check:** about 8% of 2024 filings exceeded the 2024–2029 caps, which is consistent with the city's roughly 90% compliance rate with the current caps.
 - **Sources for factors and limits:** [1 RCNY §103-14](https://www.nyc.gov/assets/buildings/rules/1_RCNY_103-14.pdf), plus Admin Code §28-320.3.1.1 for the 2024–2029 electricity, gas and steam coefficients.
 - **Retrofit tiers** (`reference/retrofit_tiers.csv`): savings ranges and costs per sq ft from the Urban Green Council's 2019 *Retrofit Market Analysis*, Table 1 ([PDF](https://www.urbangreencouncil.org/wp-content/uploads/2022/11/2019.06.18-Urban-Green-Retrofit-Market-Analysis.pdf)). Savings use the midpoint of each range (40% for Deep). Costs are in 2019 dollars which I multiplied by 1.35 for today's (2026) prices (Turner Building Cost Index: 1149 in Q2 2019, 1552 in Q2 2026).
