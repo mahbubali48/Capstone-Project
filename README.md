@@ -53,7 +53,7 @@ For each building, the optimizer picks the cheapest retrofit tier from (`referen
 
 ## Files
 
-| File | Purpose |
+| File | What it does |
 |---|---|
 | `data_clean.py` | Cleans the 2022–2024 LL84 data and matches it to the LL97 covered buildings list |
 | `harmonize_2019_2020.py` | Brings the 2019–2020 cleaned data into the same format |
