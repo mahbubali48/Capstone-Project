@@ -1,7 +1,6 @@
 # Backend Work: Cleaning and Merging Datasets, Loading into an SQLite Database, Designing the Optimization Algorithm
 
-
-
+<br>
 
 ## Prereqs:
 
@@ -32,7 +31,6 @@ sqlite3 -header -column ll97.db < checks.sql
 This needs the `sqlite3` command-line tool by the way.
 
 <br>
-<br>
 
 ## Retrofit optimizer
 
@@ -50,6 +48,7 @@ For each building, the optimizer picks the cheapest retrofit tier (`reference/re
 - **2030 baseline:** average of each property's last 3 evaluated years under the 2030–2034 rules. Only properties with a 2023 or 2024 filing are included.
 - **"Pays off"** compares the retrofit cost with 5 years of avoided penalties (2030–2034). Does not include energy bill savings though.
 
+<br>
 
 ## Files
 
@@ -69,6 +68,8 @@ For each building, the optimizer picks the cheapest retrofit tier (`reference/re
 | `retrofit.cpp` | C++ optimizer: cheapest retrofit tier that brings each building under its 2030 cap, written to `cleaned/retrofit_results.csv` |
 | `load_retrofit_results.py` | Loads the optimizer results into `ll97.db` as the `RetrofitResult` table |
 | `slide_summary.sql` | Summary tables for the presentation |
+
+<br>
 
 ## Assumptions for this Optimizer
 
