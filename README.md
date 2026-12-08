@@ -44,18 +44,25 @@ For each building, the optimizer picks the cheapest retrofit tier (`reference/re
 - **2030 baseline:** average of each property's last 3 evaluated years under the 2030–2034 rules. Only properties with a 2023 or 2024 filing are included.
 - **"Pays off"** compares the retrofit cost with 5 years of avoided penalties (2030–2034). Does not include energy bill savings though.
 
+
 ## Files
 
 | File | Purpose |
 |---|---|
 | `data_clean.py` | Cleans the 2022–2024 LL84 data and matches it to the LL97 covered buildings list |
 | `harmonize_2019_2020.py` | Brings the 2019–2020 cleaned data into the same format |
+| `compare_datasets.py` | Checks that two cleaned files have matching columns and formats |
 | `combine_years.py` | Merges both into `cleaned/ll84_2019_2024_cp0_cp1_MERGED_FINAL.csv` and removes parent/child double counting |
 | `schema.sql` | Table definitions (10 tables) |
 | `load_csv.py` | Loads the merged CSV and `raw/cbl_cy25.xlsx` into `ll97.db` |
 | `load_lookups.py` | LL97 emission factors and limits from 1 RCNY §103-14 |
-| `emissions_views.sql` | Emissions, cap and penalty views |
+| `emissions_views.sql` | Views for emissions, caps and penalties per filing (`FilingEmissions`, `FilingCap`, `FilingPenalty`), the 2030 baseline per property (`Baseline2030`) and one status per property for the frontend (`PropertyStatus`) |
 | `checks.sql` | Sanity-check queries |
+| `export_optimizer_input.py` | Exports active buildings over their 2030 cap to `cleaned/optimizer_input.csv` |
+| `reference/retrofit_tiers.csv` | Retrofit tiers: savings and cost per sq ft (Urban Green Council, 2019) |
+| `retrofit.cpp` | C++ optimizer: cheapest retrofit tier that brings each building under its 2030 cap, written to `cleaned/retrofit_results.csv` |
+| `load_retrofit_results.py` | Loads the optimizer results into `ll97.db` as the `RetrofitResult` table |
+| `slide_summary.sql` | Summary tables for the presentation |
 
 ## Assumptions
 
