@@ -70,3 +70,36 @@ SELECT building_class, COUNT(*) AS buildings, SUM(excess_tco2e > 0) AS over_cap,
 FROM Baseline2030
 WHERE is_active
 GROUP BY building_class;
+
+
+
+-- Recomputes the expected tier and cost in SQL, independently of the C++ code, and counts disagreements
+-- Should always return 0 tier and cost mismatches after tweaking the retrofit optimizer
+WITH expected AS (
+    SELECT r.retrofit_property_id, r.retrofit_tier, r.retrofit_cost_usd, b.gfa_sqft, b.building_class,
+           CASE
+               WHEN b.excess_tco2e / b.baseline_tco2e <= 0.025 THEN 'Operational'
+               WHEN b.excess_tco2e / b.baseline_tco2e <= 0.10  THEN 'Light'
+               WHEN b.excess_tco2e / b.baseline_tco2e <= 0.20  THEN 'Medium'
+               WHEN b.excess_tco2e / b.baseline_tco2e <= 0.30  THEN 'Heavy'
+               ELSE 'Deep'
+           END AS exp_tier
+    FROM RetrofitResult r
+    JOIN Baseline2030 b ON b.property_id = r.retrofit_property_id
+),
+priced AS (
+    SELECT *,
+           gfa_sqft * 1.35 * CASE
+               WHEN building_class = 'residential' THEN
+                   CASE exp_tier WHEN 'Operational' THEN 0.20 WHEN 'Light' THEN 1.625
+                                 WHEN 'Medium' THEN 3.125 WHEN 'Heavy' THEN 5.00 ELSE 9.50 END
+               ELSE
+                   CASE exp_tier WHEN 'Operational' THEN 0.50 WHEN 'Light' THEN 2.75
+                                 WHEN 'Medium' THEN 6.50 WHEN 'Heavy' THEN 11.50 ELSE 16.50 END
+           END AS exp_cost
+    FROM expected
+)
+SELECT COUNT(*)                                             AS checked,
+       SUM(retrofit_tier <> exp_tier)                       AS tier_mismatches,
+       SUM(ABS(retrofit_cost_usd - exp_cost) > 1)           AS cost_mismatches
+FROM priced;

@@ -2,6 +2,7 @@
 PRAGMA foreign_keys = ON;
 
 -- clean tables
+DROP TABLE IF EXISTS RetrofitResult;
 DROP TABLE IF EXISTS EnergyUse;
 DROP TABLE IF EXISTS PropertyUse;
 DROP TABLE IF EXISTS Emission;

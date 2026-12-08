@@ -152,3 +152,24 @@ SELECT a.property_id,
 FROM agg a
 JOIN Filing f ON f.filing_id = a.latest_filing_id
 LEFT JOIN uses u ON u.filing_id = a.latest_filing_id;
+
+-- 5) One row per property for the frontend: status, 2030 numbers and the recommended retrofit
+-- RetrofitResult is created later by load_retrofit_results.py, so query this view
+-- only after the full pipeline has run to avoid non-existent table errors
+DROP VIEW IF EXISTS PropertyStatus;
+CREATE VIEW PropertyStatus AS
+SELECT p.property_id,
+       b.property_name, b.pathway, b.borough, b.latitude, b.longitude,
+       b.main_use_type, b.building_class,
+       CASE
+           WHEN b.property_id IS NULL THEN 'not evaluated'
+           WHEN NOT b.is_active       THEN 'no recent data'
+           WHEN b.excess_tco2e > 0    THEN 'over 2030 cap'
+           ELSE                            'on track for 2030'
+       END AS status,
+       b.baseline_tco2e, b.cap_tco2e, b.excess_tco2e, b.penalty_usd,
+       r.retrofit_tier, r.retrofit_effort, r.retrofit_cost_usd,
+       r.retrofit_avoided_penalty_5yr, r.retrofit_remaining_penalty_yr, r.retrofit_complies
+FROM Property p
+LEFT JOIN Baseline2030 b   ON b.property_id = p.property_id
+LEFT JOIN RetrofitResult r ON r.retrofit_property_id = p.property_id;
