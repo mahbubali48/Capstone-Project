@@ -1,6 +1,9 @@
 # Backend Work: Cleaning and Merging Datasets, Loading into an SQLite Database, Designing the Optimization Algorithm
 
-## Requirements
+
+
+
+## Prereqs:
 
 Python 3 with `pandas` and `openpyxl` (for reading the covered buildings list):
 
