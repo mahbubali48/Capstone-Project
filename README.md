@@ -33,10 +33,10 @@ This needs the `sqlite3` command-line tool by the way.
 After building the database:
 
 ```bash
-python3 export_optimizer_input.py                        # active buildings over their 2030 cap outputs to -> cleaned/optimizer_input.csv
+python3 export_optimizer_input.py                         # active buildings over their 2030 cap outputs to -> cleaned/optimizer_input.csv
 g++ -std=c++17 -O2 retrofit.cpp -o retrofit && ./retrofit # cheapest compliant tier per building outputs to -> cleaned/retrofit_results.csv
-python3 load_retrofit_results.py                         # loads the results into ll97.db as RetrofitResult table rows
-sqlite3 -header -column ll97.db < slide_summary.sql      # summary tables for the slides
+python3 load_retrofit_results.py                          # loads the results into ll97.db as RetrofitResult table rows
+sqlite3 -header -column ll97.db < slide_summary.sql       # summary tables for the slides
 ```
 
 For each building, the optimizer picks the cheapest retrofit tier (`reference/retrofit_tiers.csv`) that brings its 2030 baseline emissions under its cap. If even the Deep tier isn't enough, it reports the penalty that remains. The `PropertyStatus` view combines each property's status, 2030 numbers and recommended retrofit for frontend convenience.
@@ -64,16 +64,16 @@ For each building, the optimizer picks the cheapest retrofit tier (`reference/re
 | `load_retrofit_results.py` | Loads the optimizer results into `ll97.db` as the `RetrofitResult` table |
 | `slide_summary.sql` | Summary tables for the presentation |
 
-## Assumptions
+## Assumptions for this Optimizer
 
-- **Population:** CP0 and CP1 buildings only, the ones subject to Article 320 caps by 2030.
-- **Periods:** each filing is evaluated under the 2024–2029 and 2030–2034 rules, using that year's reported energy use (not yet a projection to 2030).
-- **Excluded from penalty calculations:**
-  - filings using a fuel with no single LL97 coefficient (Fuel Oil #5 & 6, district hot or chilled water)
+- **Building Population:** CP0 and CP1 buildings only, the ones subject to Article 320 caps by 2030.
+- **Filing Periods:** each filing is evaluated under the 2024–2029 and 2030–2034 rules, using that year's reported energy use (not yet a projection to 2030).
+- **What was excluded from penalty calculations:**
+  - filings using a fuel with no single LL97 coefficient like Fuel Oil #5 & 6, or district hot or chilled water
   - filings with no energy data
   - filings with property types not in the rule's table, unless those types are 10% or less of the floor area, in which case that area counts under the building's main use type
-  - filings with a site EUI above 1,000 kBtu/ft² (likely data errors)
-- **Check:** about 8% of 2024 filings exceed the 2024–2029 caps, consistent with the city's roughly 90% compliance rate.
-- **Source for factors and limits:** [1 RCNY §103-14](https://www.nyc.gov/assets/buildings/rules/1_RCNY_103-14.pdf), plus Admin Code §28-320.3.1.1 for the 2024–2029 electricity, gas and steam coefficients.
-- **Retrofit tiers** (`reference/retrofit_tiers.csv`): savings ranges and costs per sq ft from Urban Green Council's 2019 *Retrofit Market Analysis*, Table 1 ([PDF](https://www.urbangreencouncil.org/wp-content/uploads/2022/11/2019.06.18-Urban-Green-Retrofit-Market-Analysis.pdf)). Savings use the midpoint of each range (40% for Deep). Costs are in 2019 dollars and multiplied by 1.35 for today's prices (Turner Building Cost Index: 1149 in Q2 2019, 1552 in Q2 2026).
+  - filings with a site EUI above 1,000 kBtu/ft², which are probably data errors because that is nearly double the high end of EUI
+- **Check:** about 8% of 2024 filings exceeded the 2024–2029 caps, which is consistent with the city's roughly 90% compliance rate with the current caps.
+- **Sources for factors and limits:** [1 RCNY §103-14](https://www.nyc.gov/assets/buildings/rules/1_RCNY_103-14.pdf), plus Admin Code §28-320.3.1.1 for the 2024–2029 electricity, gas and steam coefficients.
+- **Retrofit tiers** (`reference/retrofit_tiers.csv`): savings ranges and costs per sq ft from the Urban Green Council's 2019 *Retrofit Market Analysis*, Table 1 ([PDF](https://www.urbangreencouncil.org/wp-content/uploads/2022/11/2019.06.18-Urban-Green-Retrofit-Market-Analysis.pdf)). Savings use the midpoint of each range (40% for Deep). Costs are in 2019 dollars which I multiplied by 1.35 for today's (2026) prices (Turner Building Cost Index: 1149 in Q2 2019, 1552 in Q2 2026).
 
