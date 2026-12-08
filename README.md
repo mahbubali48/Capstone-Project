@@ -1,4 +1,4 @@
-# Backend Work: Cleaning and Merging Datasets, Loading into an SQLite Database, Designing the Optimization Algorithm
+# Cleaning and Merging Datasets, Loading into an SQLite Database, Designing the Optimization Algorithm
 
 <br>
 
@@ -9,6 +9,7 @@ Python 3 with `pandas` and `openpyxl` (for reading the covered buildings list):
 ```bash
 pip install pandas openpyxl
 ```
+<br>
 
 ## Building the database
 
