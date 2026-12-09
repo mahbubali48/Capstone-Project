@@ -3,6 +3,7 @@ const express = require('express')
 const {
   db,
   baseline2030ByPropertyId,
+  propertyStatusByPropertyId,
 } = require('../db/database')
 
 const router = express.Router()
@@ -171,6 +172,69 @@ function attach2030Projection(building) {
         baseline.penalty_usd,
         baseline.is_active,
       ),
+  }
+}
+
+function attachRetrofitData(building) {
+  const propertyStatus =
+    propertyStatusByPropertyId.get(
+      String(building.propertyId),
+    )
+
+  if (!propertyStatus) {
+    return {
+      ...building,
+
+      property2030Status: null,
+
+      retrofitAvailable: false,
+      retrofitTier: null,
+      retrofitEffort: null,
+      retrofitCost: null,
+      retrofitAvoidedPenalty5yr: null,
+      retrofitRemainingPenaltyYr: null,
+      retrofitComplies: null,
+    }
+  }
+
+  const hasRetrofit =
+    propertyStatus.retrofit_tier !== null &&
+    propertyStatus.retrofit_tier !== undefined &&
+    String(
+      propertyStatus.retrofit_tier,
+    ).trim() !== ''
+
+  return {
+    ...building,
+
+    property2030Status:
+      propertyStatus.status,
+
+    retrofitAvailable:
+      hasRetrofit,
+
+    retrofitTier:
+      propertyStatus.retrofit_tier,
+
+    retrofitEffort:
+      propertyStatus.retrofit_effort,
+
+    retrofitCost:
+      propertyStatus.retrofit_cost_usd,
+
+    retrofitAvoidedPenalty5yr:
+      propertyStatus.retrofit_avoided_penalty_5yr,
+
+    retrofitRemainingPenaltyYr:
+      propertyStatus.retrofit_remaining_penalty_yr,
+
+    retrofitComplies:
+      propertyStatus.retrofit_complies === null ||
+      propertyStatus.retrofit_complies === undefined
+        ? null
+        : Number(
+            propertyStatus.retrofit_complies,
+          ) === 1,
   }
 }
 
@@ -656,8 +720,13 @@ router.get('/:id', (req, res) => {
       historicalEmissions,
     }
 
+    const withProjection =
+      attach2030Projection(withStatus)
+
     res.json(
-      attach2030Projection(withStatus),
+      attachRetrofitData(
+        withProjection,
+      ),
     )
   } catch (error) {
     console.error(

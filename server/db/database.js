@@ -40,11 +40,49 @@ const baseline2030ByPropertyId = new Map(
   ]),
 )
 
+const propertyStatusRows = db
+  .prepare(`
+    SELECT
+      property_id,
+      property_name,
+      pathway,
+      borough,
+      latitude,
+      longitude,
+      main_use_type,
+      building_class,
+      status,
+      baseline_tco2e,
+      cap_tco2e,
+      excess_tco2e,
+      penalty_usd,
+      retrofit_tier,
+      retrofit_effort,
+      retrofit_cost_usd,
+      retrofit_avoided_penalty_5yr,
+      retrofit_remaining_penalty_yr,
+      retrofit_complies
+    FROM PropertyStatus
+  `)
+  .all()
+
+const propertyStatusByPropertyId = new Map(
+  propertyStatusRows.map((row) => [
+    String(row.property_id),
+    row,
+  ]),
+)
+
 console.log(
   `Cached ${baseline2030Rows.length} Baseline2030 records`,
+)
+
+console.log(
+  `Cached ${propertyStatusRows.length} PropertyStatus records`,
 )
 
 module.exports = {
   db,
   baseline2030ByPropertyId,
+  propertyStatusByPropertyId,
 }
