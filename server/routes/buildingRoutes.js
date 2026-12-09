@@ -69,18 +69,35 @@ function getBoroughFromBbl(bbl) {
   return boroughs[boroughCode] || null
 }
 
-function attachBoroughFallback(building) {
-  const existingBorough =
-    typeof building.borough === 'string'
-      ? building.borough.trim()
-      : building.borough
+function normalizeBorough(value, bbl) {
+  const normalized =
+    typeof value === 'string'
+      ? value.trim().toLowerCase()
+      : ''
 
+  const boroughMap = {
+    manhattan: 'MANHATTAN',
+    bronx: 'BRONX',
+    brooklyn: 'BROOKLYN',
+    queens: 'QUEENS',
+    'staten is': 'STATEN ISLAND',
+    'staten island': 'STATEN ISLAND',
+  }
+
+  return (
+    boroughMap[normalized] ||
+    getBoroughFromBbl(bbl)
+  )
+}
+
+function attachBoroughFallback(building) {
   return {
     ...building,
 
-    borough:
-      existingBorough ||
-      getBoroughFromBbl(building.bbl),
+    borough: normalizeBorough(
+      building.borough,
+      building.bbl,
+    ),
   }
 }
 
@@ -194,105 +211,333 @@ function getHistoricalEmissions(bbl) {
   return historicalEmissions
 }
 
+function getPositiveInteger(value, fallback) {
+  const parsed = Number.parseInt(value, 10)
+
+  if (
+    Number.isNaN(parsed) ||
+    parsed < 1
+  ) {
+    return fallback
+  }
+
+  return parsed
+}
+
+const buildingListCte = `
+  WITH ranked_filings AS (
+    SELECT
+      fb.fb_building_bbl,
+      f.filing_id,
+      f.filing_property_id,
+      f.filing_year,
+      f.filing_borough,
+      f.filing_address,
+      f.filing_bin,
+      f.filing_type_self_selected,
+      f.filing_gfa_self_reported,
+
+      ROW_NUMBER() OVER (
+        PARTITION BY fb.fb_building_bbl
+        ORDER BY
+          f.filing_year DESC,
+          f.filing_id DESC
+      ) AS row_num
+
+    FROM FilingBBL fb
+
+    JOIN Filing f
+      ON f.filing_id = fb.fb_filing_id
+  ),
+
+  building_rows AS (
+    SELECT
+      b.building_bbl AS id,
+      b.building_bbl AS bbl,
+
+      COALESCE(
+        b.building_bins,
+        rf.filing_bin
+      ) AS bin,
+
+      COALESCE(
+        b.building_address,
+        rf.filing_address
+      ) AS address,
+
+      b.building_zip AS zip,
+
+      rf.filing_id AS filingId,
+      rf.filing_property_id AS propertyId,
+      rf.filing_year AS year,
+
+      CASE
+        WHEN LOWER(TRIM(COALESCE(
+          rf.filing_borough,
+          ''
+        ))) = 'manhattan'
+          THEN 'MANHATTAN'
+
+        WHEN LOWER(TRIM(COALESCE(
+          rf.filing_borough,
+          ''
+        ))) = 'bronx'
+          THEN 'BRONX'
+
+        WHEN LOWER(TRIM(COALESCE(
+          rf.filing_borough,
+          ''
+        ))) = 'brooklyn'
+          THEN 'BROOKLYN'
+
+        WHEN LOWER(TRIM(COALESCE(
+          rf.filing_borough,
+          ''
+        ))) = 'queens'
+          THEN 'QUEENS'
+
+        WHEN LOWER(TRIM(COALESCE(
+          rf.filing_borough,
+          ''
+        ))) IN (
+          'staten is',
+          'staten island'
+        )
+          THEN 'STATEN ISLAND'
+
+        ELSE
+          CASE SUBSTR(
+            CAST(b.building_bbl AS TEXT),
+            1,
+            1
+          )
+            WHEN '1' THEN 'MANHATTAN'
+            WHEN '2' THEN 'BRONX'
+            WHEN '3' THEN 'BROOKLYN'
+            WHEN '4' THEN 'QUEENS'
+            WHEN '5' THEN 'STATEN ISLAND'
+            ELSE NULL
+          END
+      END AS borough,
+
+      rf.filing_type_self_selected
+        AS filingPropertyType,
+
+      rf.filing_gfa_self_reported
+        AS squareFeet,
+
+      current.ll97_tco2e
+        AS emissions,
+
+      current.cap_tco2e
+        AS "limit",
+
+      current.excess_tco2e
+        AS excessEmissions,
+
+      current.penalty_usd
+        AS currentPenalty,
+
+      current.excluded_reason
+        AS excludedReason,
+
+      CASE
+        WHEN current.excluded_reason IS NOT NULL
+          THEN 'Needs Review'
+
+        WHEN current.penalty_usd IS NULL
+          THEN 'Unknown'
+
+        WHEN current.penalty_usd > 0
+          THEN 'At Risk'
+
+        ELSE 'Compliant'
+      END AS status
+
+    FROM Building b
+
+    JOIN ranked_filings rf
+      ON rf.fb_building_bbl =
+        b.building_bbl
+      AND rf.row_num = 1
+
+    LEFT JOIN FilingPenalty current
+      ON current.filing_id =
+        rf.filing_id
+      AND current.period_start = 2024
+  )
+`
+
+function getListFilters(req) {
+  const search =
+    typeof req.query.search === 'string'
+      ? req.query.search.trim()
+      : ''
+
+  const borough =
+    typeof req.query.borough === 'string'
+      ? req.query.borough.trim()
+      : ''
+
+  const status =
+    typeof req.query.status === 'string'
+      ? req.query.status.trim()
+      : ''
+
+  const conditions = []
+  const parameters = []
+
+  if (search) {
+    const pattern = `%${search}%`
+
+    conditions.push(`
+      (
+        LOWER(address) LIKE LOWER(?)
+        OR CAST(bin AS TEXT) LIKE ?
+        OR CAST(bbl AS TEXT) LIKE ?
+      )
+    `)
+
+    parameters.push(
+      pattern,
+      pattern,
+      pattern,
+    )
+  }
+
+  if (
+    borough &&
+    borough.toLowerCase() !== 'all'
+  ) {
+    conditions.push(
+      'LOWER(borough) = LOWER(?)',
+    )
+
+    parameters.push(borough)
+  }
+
+  if (
+    status &&
+    status.toLowerCase() !== 'all'
+  ) {
+    conditions.push('status = ?')
+    parameters.push(status)
+  }
+
+  return {
+    whereClause:
+      conditions.length > 0
+        ? `WHERE ${conditions.join(' AND ')}`
+        : '',
+
+    parameters,
+  }
+}
+
 /*
  * GET /api/buildings
+ *
+ * Examples:
+ *
+ * /api/buildings?page=1&limit=100
+ * /api/buildings?page=2&limit=150
+ * /api/buildings?page=1&limit=200
+ * /api/buildings?search=madison
+ * /api/buildings?borough=Queens
+ * /api/buildings?status=At%20Risk
  */
 router.get('/', (req, res) => {
   try {
-    const buildings = db
+    const requestedPage =
+      getPositiveInteger(
+        req.query.page,
+        1,
+      )
+
+    const requestedLimit =
+      getPositiveInteger(
+        req.query.limit,
+        100,
+      )
+
+    const limit = Math.min(
+      requestedLimit,
+      200,
+    )
+
+    const {
+      whereClause,
+      parameters,
+    } = getListFilters(req)
+
+    const countResult = db
       .prepare(`
-        WITH ranked_filings AS (
-          SELECT
-            fb.fb_building_bbl,
-            f.filing_id,
-            f.filing_property_id,
-            f.filing_year,
-            f.filing_borough,
-            f.filing_address,
-            f.filing_bin,
-            f.filing_type_self_selected,
-            f.filing_gfa_self_reported,
-
-            ROW_NUMBER() OVER (
-              PARTITION BY fb.fb_building_bbl
-              ORDER BY f.filing_year DESC, f.filing_id DESC
-            ) AS row_num
-
-          FROM FilingBBL fb
-
-          JOIN Filing f
-            ON f.filing_id = fb.fb_filing_id
-        )
+        ${buildingListCte}
 
         SELECT
-          b.building_bbl AS id,
-          b.building_bbl AS bbl,
+          COUNT(*) AS total
 
-          COALESCE(
-            b.building_bins,
-            rf.filing_bin
-          ) AS bin,
+        FROM building_rows
 
-          COALESCE(
-            b.building_address,
-            rf.filing_address
-          ) AS address,
-
-          b.building_zip AS zip,
-
-          rf.filing_id AS filingId,
-          rf.filing_property_id AS propertyId,
-          rf.filing_year AS year,
-          rf.filing_borough AS borough,
-
-          rf.filing_type_self_selected
-            AS filingPropertyType,
-
-          rf.filing_gfa_self_reported
-            AS squareFeet,
-
-          current.ll97_tco2e AS emissions,
-          current.cap_tco2e AS "limit",
-          current.excess_tco2e AS excessEmissions,
-          current.penalty_usd AS currentPenalty,
-          current.excluded_reason AS excludedReason
-
-        FROM Building b
-
-        JOIN ranked_filings rf
-          ON rf.fb_building_bbl = b.building_bbl
-          AND rf.row_num = 1
-
-        LEFT JOIN FilingPenalty current
-          ON current.filing_id = rf.filing_id
-          AND current.period_start = 2024
-
-        ORDER BY COALESCE(
-          b.building_address,
-          rf.filing_address
-        )
-
-        LIMIT 500
+        ${whereClause}
       `)
-      .all()
+      .get(...parameters)
 
-    const result = buildings.map((building) => {
-      const withBorough =
-        attachBoroughFallback(building)
+    const total =
+      Number(countResult?.total) || 0
 
-      const withStatus = {
-        ...withBorough,
+    const totalPages =
+      total === 0
+        ? 1
+        : Math.ceil(total / limit)
 
-        status: getComplianceStatus(
-          withBorough.currentPenalty,
-          withBorough.excludedReason,
-        ),
-      }
+    const page = Math.min(
+      requestedPage,
+      totalPages,
+    )
 
-      return attach2030Projection(withStatus)
+    const offset =
+      (page - 1) * limit
+
+    const buildings = db
+      .prepare(`
+        ${buildingListCte}
+
+        SELECT
+          *
+
+        FROM building_rows
+
+        ${whereClause}
+
+        ORDER BY
+          address,
+          bbl
+
+        LIMIT ?
+        OFFSET ?
+      `)
+      .all(
+        ...parameters,
+        limit,
+        offset,
+      )
+
+    const result = buildings.map(
+      (building) =>
+        attach2030Projection(building),
+    )
+
+    res.json({
+      buildings: result,
+
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages,
+      },
     })
-
-    res.json(result)
   } catch (error) {
     console.error(
       'Failed to load buildings:',
@@ -393,7 +638,9 @@ router.get('/:id', (req, res) => {
     }
 
     const historicalEmissions =
-      getHistoricalEmissions(req.params.id)
+      getHistoricalEmissions(
+        req.params.id,
+      )
 
     const withBorough =
       attachBoroughFallback(building)
