@@ -66,11 +66,21 @@ function formatBorough(value) {
     return 'Unknown Borough'
   }
 
-  return value
+  const normalizedValue = String(value)
+    .trim()
     .toLowerCase()
-    .replace(/\b\w/g, (letter) =>
-      letter.toUpperCase(),
-    )
+
+  if (
+    normalizedValue === 'staten is' ||
+    normalizedValue === 'staten island'
+  ) {
+    return 'Staten Island'
+  }
+
+  return normalizedValue.replace(
+    /\b\w/g,
+    (letter) => letter.toUpperCase(),
+  )
 }
 
 function formatBuildingType(value) {
@@ -78,11 +88,23 @@ function formatBuildingType(value) {
     return 'N/A'
   }
 
-  return value
+  return String(value)
     .toLowerCase()
     .replace(/\b\w/g, (letter) =>
       letter.toUpperCase(),
     )
+}
+
+function formatText(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    String(value).trim() === ''
+  ) {
+    return 'N/A'
+  }
+
+  return String(value)
 }
 
 function BuildingDetail() {
@@ -205,6 +227,19 @@ function BuildingDetail() {
   const projectedPenalty =
     toNumber(building.projectedPenalty)
 
+  const retrofitCost =
+    toNumber(building.retrofitCost)
+
+  const retrofitAvoidedPenalty5yr =
+    toNumber(
+      building.retrofitAvoidedPenalty5yr,
+    )
+
+  const retrofitRemainingPenaltyYr =
+    toNumber(
+      building.retrofitRemainingPenaltyYr,
+    )
+
   const historicalEmissions =
     Array.isArray(
       building.historicalEmissions,
@@ -275,6 +310,12 @@ function BuildingDetail() {
     Number(
       building.projected2030Active,
     ) === 1
+
+  const retrofitAvailable =
+    building.retrofitAvailable === true
+
+  const retrofitComplies =
+    building.retrofitComplies
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -660,23 +701,207 @@ function BuildingDetail() {
             </p>
 
             <h2 className="mt-2 text-xl font-bold sm:text-2xl">
-              Recommended Upgrades
+              Retrofit Recommendation
             </h2>
 
-            <p className="mt-3 max-w-3xl text-gray-700">
-              Cost-efficient retrofit
-              recommendations will be displayed here
-              once the optimization engine is
-              connected to the dashboard.
-            </p>
+            {retrofitAvailable ? (
+              <>
+                <div className="mt-5 border-l-4 border-[#0068A8] bg-[#F7F8F6] p-5">
+                  <p className="text-sm font-bold uppercase tracking-wide text-[#0068A8]">
+                    Recommended Retrofit Tier
+                  </p>
+
+                  <p className="mt-2 text-3xl font-bold">
+                    {formatText(
+                      building.retrofitTier,
+                    )}
+                  </p>
+
+                  <p className="mt-3 max-w-4xl text-sm leading-6 text-gray-700">
+                    The project optimizer recommends
+                    the{' '}
+                    <span className="font-bold">
+                      {formatText(
+                        building.retrofitTier,
+                      )}
+                    </span>{' '}
+                    retrofit tier for this property
+                    based on the modeled 2030
+                    compliance gap and available
+                    retrofit options.
+                  </p>
+                </div>
+
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="border border-gray-200 bg-white p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-gray-600">
+                      Retrofit Effort
+                    </p>
+
+                    <p className="mt-2 text-xl font-bold">
+                      {formatText(
+                        building.retrofitEffort,
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="border border-gray-200 bg-white p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-gray-600">
+                      Estimated Cost
+                    </p>
+
+                    <p className="mt-2 text-xl font-bold">
+                      {formatCurrency(
+                        retrofitCost,
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="border border-gray-200 bg-white p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-gray-600">
+                      Avoided Penalty Over 5 Years
+                    </p>
+
+                    <p className="mt-2 text-xl font-bold text-[#006B3C]">
+                      {formatCurrency(
+                        retrofitAvoidedPenalty5yr,
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="border border-gray-200 bg-white p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-gray-600">
+                      Remaining Annual Penalty
+                    </p>
+
+                    <p className="mt-2 text-xl font-bold">
+                      {formatCurrency(
+                        retrofitRemainingPenaltyYr,
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="border border-gray-200 bg-white p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-gray-600">
+                      Meets 2030 Cap
+                    </p>
+
+                    <p
+                      className={`mt-2 text-xl font-bold ${
+                        retrofitComplies === true
+                          ? 'text-green-700'
+                          : retrofitComplies === false
+                            ? 'text-red-700'
+                            : 'text-gray-700'
+                      }`}
+                    >
+                      {retrofitComplies === true
+                        ? 'Yes'
+                        : retrofitComplies === false
+                          ? 'No'
+                          : 'N/A'}
+                    </p>
+                  </div>
+
+                  <div className="border border-gray-200 bg-white p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-gray-600">
+                      Property 2030 Status
+                    </p>
+
+                    <p className="mt-2 text-xl font-bold">
+                      {formatText(
+                        building.property2030Status,
+                      )}
+                    </p>
+                  </div>
+                </div>
+
+                {retrofitComplies === false && (
+                  <div className="mt-5 border-l-4 border-amber-600 bg-amber-50 px-4 py-4">
+                    <p className="font-bold text-amber-900">
+                      The modeled retrofit does not
+                      fully reach the 2030 emissions
+                      cap.
+                    </p>
+
+                    <p className="mt-2 text-sm leading-6 text-amber-800">
+                      The optimizer recommends the{' '}
+                      <span className="font-bold">
+                        {formatText(
+                          building.retrofitTier,
+                        )}
+                      </span>{' '}
+                      tier as the strongest modeled
+                      option for this property, but a
+                      remaining annual penalty is
+                      still projected after the
+                      modeled improvements.
+                    </p>
+                  </div>
+                )}
+
+                {retrofitComplies === true && (
+                  <div className="mt-5 border-l-4 border-green-700 bg-green-50 px-4 py-4">
+                    <p className="font-bold text-green-900">
+                      The modeled retrofit reaches
+                      the 2030 emissions cap.
+                    </p>
+
+                    <p className="mt-2 text-sm leading-6 text-green-800">
+                      The optimizer recommends the{' '}
+                      <span className="font-bold">
+                        {formatText(
+                          building.retrofitTier,
+                        )}
+                      </span>{' '}
+                      tier as sufficient to eliminate
+                      the modeled 2030 excess
+                      emissions penalty for this
+                      property.
+                    </p>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="mt-5 border-l-4 border-gray-400 bg-[#F7F8F6] px-4 py-4">
+                <p className="font-bold text-gray-800">
+                  Retrofit recommendation unavailable
+                </p>
+
+                <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-600">
+                  Retrofit recommendations are only
+                  available for properties with
+                  sufficient optimizer input data and
+                  a modeled need for 2030 compliance
+                  improvements. This property does
+                  not currently have an optimizer
+                  recommendation.
+                </p>
+
+                {building.property2030Status && (
+                  <p className="mt-2 text-sm text-gray-600">
+                    Property 2030 status:{' '}
+                    <span className="font-semibold text-gray-800">
+                      {formatText(
+                        building.property2030Status,
+                      )}
+                    </span>
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           <p className="mt-5 text-xs leading-5 text-gray-500">
-            Building, emissions, compliance, and
-            projection values are loaded from the
-            project database through the dashboard
-            API. Retrofit recommendations are not yet
-            available.
+            Building, emissions, compliance,
+            projection, and retrofit values are
+            loaded from the project database through
+            the dashboard API. Retrofit results
+            reflect the project optimization model
+            and represent modeled retrofit tiers,
+            costs, and compliance outcomes rather
+            than specific equipment or construction
+            recommendations.
           </p>
         </section>
       </main>
