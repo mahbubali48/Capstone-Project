@@ -1,0 +1,80 @@
+=== TEST 1: MISSING BUILDING INFORMATION ===
+Total building records: 16459
+Missing building addresses: 277
+Missing building BINs: 277
+Total filing records: 78368
+Filings with missing borough: 2308
+
+=== TEST 2: MULTIPLE BINs ===
+Records with multiple BINs: 1963
+Invalid BIN formats: 7
+
+Examples of multiple BINs:
+BBL: 3060340001 | BINs: 3153100, 3424493
+BBL: 4090450117 | BINs: 4439332, 4439337, 4590244
+BBL: 1012200005 | BINs: 1032433, 1032434
+BBL: 1012690009 | BINs: 1034527, 1088174
+BBL: 2032150014 | BINs: 2014672, 2014673
+
+Invalid BIN details:
+BBL: 1013609002 | Invalid BIN: 'No BIN Found'
+BBL: 1014759005 | Invalid BIN: 'No BIN Found'
+BBL: 1013609001 | Invalid BIN: 'No BIN Found'
+BBL: 4035630001 | Invalid BIN: 'No BIN Found'
+BBL: 3037040036 | Invalid BIN: 'No BIN Found'
+BBL: 1014829020 | Invalid BIN: 'No BIN Found'
+BBL: 4158437501 | Invalid BIN: 'No BIN Found'
+
+Missing BIN placeholders: 7
+Total records with missing BIN information: 284
+
+=== TEST 3: NEEDS REVIEW BUILDINGS ===
+Filing penalty records requiring review: 2045
+
+Reasons for review:
+fuel without a coefficient: 207
+implausible energy use (site EUI > 1,000): 55
+no energy data: 1204
+unmapped use type or missing floor area: 579
+
+=== TEST 4: UNKNOWN/INACTIVE 2030 PROJECTIONS ===
+Total projection records: 24746
+Inactive properties: 4909
+Missing activity status: 0
+Missing projected emissions: 0
+Missing projected emissions cap: 0
+Missing projected penalty: 0
+Expected Unknown status: 4909
+
+=== TEST 5: HISTORICAL EMISSIONS ===
+
+No historical data: 88
+Example BBLs: ['1000057501', '1000160140', '1001640026']
+
+One year: 679
+Example BBLs: ['1000190024', '1000300005', '1000370001']
+
+Two years: 718
+Example BBLs: ['1000110029', '1000200012', '1000237501']
+
+Three or more years: 14974
+Example BBLs: ['1000010010', '1000047501', '1000050010']
+
+=== TEST 6: CURRENT COMPLIANCE STATUS ===
+Total building records checked: 16459
+Compliant: 14797
+At Risk: 1342
+Needs Review: 320
+Unknown: 0
+Negative penalties: 0
+Penalty calculation mismatches: 0
+
+=== TEST 7: 2030 STATUS AND PENALTY CONSISTENCY ===
+Total projection records checked: 24746
+Compliant: 8645
+At Risk: 11192
+Unknown: 4909
+Negative penalties: 0
+Excess emissions mismatches: 0
+Penalty calculation mismatches: 0
+Activity status mismatches: 0
