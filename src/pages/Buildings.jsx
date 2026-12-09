@@ -20,9 +20,21 @@ function formatBorough(value) {
     return 'N/A'
   }
 
-  return value
+  const normalizedValue = String(value)
+    .trim()
     .toLowerCase()
-    .replace(/\b\w/g, (letter) => letter.toUpperCase())
+
+  if (
+    normalizedValue === 'staten is' ||
+    normalizedValue === 'staten island'
+  ) {
+    return 'Staten Island'
+  }
+
+  return normalizedValue.replace(
+    /\b\w/g,
+    (letter) => letter.toUpperCase(),
+  )
 }
 
 function formatEmissions(value) {
@@ -39,36 +51,124 @@ function formatEmissions(value) {
   })
 }
 
+function getBinValues(value) {
+  if (!value) {
+    return []
+  }
+
+  return String(value)
+    .split(',')
+    .map((bin) => bin.trim())
+    .filter(Boolean)
+}
+
+function formatBinSummary(value) {
+  const bins = getBinValues(value)
+
+  if (bins.length === 0) {
+    return 'N/A'
+  }
+
+  if (bins.length <= 3) {
+    return bins.join(', ')
+  }
+
+  return `${bins.slice(0, 3).join(', ')} +${
+    bins.length - 3
+  } more`
+}
+
 function Buildings() {
   const [buildings, setBuildings] = useState([])
 
   const [search, setSearch] = useState('')
+  const [debouncedSearch, setDebouncedSearch] =
+    useState('')
+
   const [borough, setBorough] = useState('All')
   const [status, setStatus] = useState('All')
 
   const [currentPage, setCurrentPage] = useState(1)
   const [buildingsPerPage, setBuildingsPerPage] =
-    useState(25)
+    useState(100)
+
+  const [totalBuildings, setTotalBuildings] =
+    useState(0)
+
+  const [totalPages, setTotalPages] =
+    useState(1)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      setDebouncedSearch(search.trim())
+      setCurrentPage(1)
+    }, 300)
+
+    return () => {
+      window.clearTimeout(timeout)
+    }
+  }, [search])
+
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [
+    borough,
+    status,
+    buildingsPerPage,
+  ])
 
   const loadBuildings = useCallback(async () => {
     try {
       setLoading(true)
       setError('')
 
-      const data = await getBuildings()
+      const data = await getBuildings({
+        page: currentPage,
+        limit: buildingsPerPage,
+        search: debouncedSearch,
+        borough,
+        status,
+      })
 
-      if (!Array.isArray(data)) {
+      if (
+        !data ||
+        !Array.isArray(data.buildings) ||
+        !data.pagination
+      ) {
         throw new Error(
           'Building data is not in the expected format.',
         )
       }
 
-      setBuildings(data)
+      setBuildings(data.buildings)
+
+      setTotalBuildings(
+        Number(data.pagination.total) || 0,
+      )
+
+      setTotalPages(
+        Math.max(
+          1,
+          Number(data.pagination.totalPages) || 1,
+        ),
+      )
+
+      if (
+        Number(data.pagination.page) &&
+        Number(data.pagination.page) !==
+          currentPage
+      ) {
+        setCurrentPage(
+          Number(data.pagination.page),
+        )
+      }
     } catch {
       setBuildings([])
+      setTotalBuildings(0)
+      setTotalPages(1)
 
       setError(
         'Unable to load building data. Please try again.',
@@ -76,93 +176,20 @@ function Buildings() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [
+    currentPage,
+    buildingsPerPage,
+    debouncedSearch,
+    borough,
+    status,
+  ])
 
   useEffect(() => {
     loadBuildings()
   }, [loadBuildings])
 
-  const filteredBuildings = useMemo(() => {
-    const normalizedSearch =
-      search.trim().toLowerCase()
-
-    return buildings.filter((building) => {
-      const address =
-        building.address?.toLowerCase() || ''
-
-      const bin = String(building.bin || '')
-      const bbl = String(building.bbl || '')
-
-      const buildingBorough =
-        formatBorough(building.borough)
-
-      const matchesSearch =
-        address.includes(normalizedSearch) ||
-        bin.includes(search.trim()) ||
-        bbl.includes(search.trim())
-
-      const matchesBorough =
-        borough === 'All' ||
-        buildingBorough === borough
-
-      const matchesStatus =
-        status === 'All' ||
-        building.status === status
-
-      return (
-        matchesSearch &&
-        matchesBorough &&
-        matchesStatus
-      )
-    })
-  }, [
-    buildings,
-    search,
-    borough,
-    status,
-  ])
-
-  useEffect(() => {
-    setCurrentPage(1)
-  }, [
-    search,
-    borough,
-    status,
-    buildingsPerPage,
-  ])
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(
-      filteredBuildings.length / buildingsPerPage,
-    ),
-  )
-
-  useEffect(() => {
-    if (currentPage > totalPages) {
-      setCurrentPage(totalPages)
-    }
-  }, [
-    currentPage,
-    totalPages,
-  ])
-
-  const paginatedBuildings = useMemo(() => {
-    const startIndex =
-      (currentPage - 1) * buildingsPerPage
-
-    return filteredBuildings.slice(
-      startIndex,
-      startIndex + buildingsPerPage,
-    )
-  }, [
-    filteredBuildings,
-    currentPage,
-    buildingsPerPage,
-  ])
-
   const firstBuildingNumber =
-    filteredBuildings.length === 0
+    totalBuildings === 0
       ? 0
       : (currentPage - 1) *
           buildingsPerPage +
@@ -170,44 +197,40 @@ function Buildings() {
 
   const lastBuildingNumber = Math.min(
     currentPage * buildingsPerPage,
-    filteredBuildings.length,
+    totalBuildings,
   )
 
-  const visiblePages = useMemo(() => {
-    const maxVisiblePages = 5
+  const pageBlockSize = 10
 
-    let startPage = Math.max(
-      1,
-      currentPage -
-        Math.floor(maxVisiblePages / 2),
-    )
+  const pageBlockStart =
+    Math.floor(
+      (currentPage - 1) / pageBlockSize,
+    ) *
+      pageBlockSize +
+    1
 
-    let endPage = Math.min(
-      totalPages,
-      startPage + maxVisiblePages - 1,
-    )
-
-    if (
-      endPage - startPage + 1 <
-      maxVisiblePages
-    ) {
-      startPage = Math.max(
-        1,
-        endPage - maxVisiblePages + 1,
-      )
-    }
-
-    return Array.from(
-      {
-        length:
-          endPage - startPage + 1,
-      },
-      (_, index) => startPage + index,
-    )
-  }, [
-    currentPage,
+  const pageBlockEnd = Math.min(
+    pageBlockStart + pageBlockSize - 1,
     totalPages,
-  ])
+  )
+
+  const visiblePages = useMemo(
+    () =>
+      Array.from(
+        {
+          length:
+            pageBlockEnd -
+            pageBlockStart +
+            1,
+        },
+        (_, index) =>
+          pageBlockStart + index,
+      ),
+    [
+      pageBlockStart,
+      pageBlockEnd,
+    ],
+  )
 
   const scrollToResults = () => {
     window.scrollTo({
@@ -221,19 +244,23 @@ function Buildings() {
     scrollToResults()
   }
 
-  const goToPreviousPage = () => {
-    setCurrentPage((page) =>
-      Math.max(page - 1, 1),
+  const goToPreviousPageBlock = () => {
+    const previousBlockStart = Math.max(
+      1,
+      pageBlockStart - pageBlockSize,
     )
 
+    setCurrentPage(previousBlockStart)
     scrollToResults()
   }
 
-  const goToNextPage = () => {
-    setCurrentPage((page) =>
-      Math.min(page + 1, totalPages),
+  const goToNextPageBlock = () => {
+    const nextBlockStart = Math.min(
+      totalPages,
+      pageBlockEnd + 1,
     )
 
+    setCurrentPage(nextBlockStart)
     scrollToResults()
   }
 
@@ -347,13 +374,13 @@ function Buildings() {
 
             {!loading &&
               !error &&
-              filteredBuildings.length > 0 && (
+              totalBuildings > 0 && (
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                   <p className="text-sm text-gray-600">
                     Showing{' '}
                     {firstBuildingNumber}–
                     {lastBuildingNumber} of{' '}
-                    {filteredBuildings.length}
+                    {totalBuildings.toLocaleString()}
                   </p>
 
                   <div className="flex items-center gap-2">
@@ -374,16 +401,16 @@ function Buildings() {
                       }
                       className="border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#0068A8]"
                     >
-                      <option value={20}>
-                        20
+                      <option value={100}>
+                        100
                       </option>
 
-                      <option value={25}>
-                        25
+                      <option value={150}>
+                        150
                       </option>
 
-                      <option value={50}>
-                        50
+                      <option value={200}>
+                        200
                       </option>
                     </select>
                   </div>
@@ -426,7 +453,7 @@ function Buildings() {
           {!loading && !error && (
             <>
               <div className="mt-5 space-y-4 md:hidden">
-                {paginatedBuildings.map(
+                {buildings.map(
                   (building) => (
                     <article
                       key={building.id}
@@ -457,9 +484,19 @@ function Buildings() {
                             BIN
                           </dt>
 
-                          <dd className="text-right font-semibold">
-                            {building.bin ||
-                              'N/A'}
+                          <dd
+                            className="max-w-[70%] text-right font-semibold"
+                            title={
+                              building.bin
+                                ? String(
+                                    building.bin,
+                                  )
+                                : undefined
+                            }
+                          >
+                            {formatBinSummary(
+                              building.bin,
+                            )}
                           </dd>
                         </div>
 
@@ -542,7 +579,7 @@ function Buildings() {
                   </thead>
 
                   <tbody>
-                    {paginatedBuildings.map(
+                    {buildings.map(
                       (building) => (
                         <tr
                           key={building.id}
@@ -561,9 +598,21 @@ function Buildings() {
                             )}
                           </td>
 
-                          <td className="break-words px-4 py-5 align-top text-sm text-gray-700">
-                            {building.bin ||
-                              'N/A'}
+                          <td
+                            className="px-4 py-5 align-top text-sm text-gray-700"
+                            title={
+                              building.bin
+                                ? String(
+                                    building.bin,
+                                  )
+                                : undefined
+                            }
+                          >
+                            <span className="block break-words">
+                              {formatBinSummary(
+                                building.bin,
+                              )}
+                            </span>
                           </td>
 
                           <td className="px-4 py-5 align-top text-sm text-gray-700">
@@ -603,7 +652,7 @@ function Buildings() {
                 </table>
               </div>
 
-              {filteredBuildings.length === 0 && (
+              {buildings.length === 0 && (
                 <div className="mt-5 border border-gray-300 px-6 py-12 text-center">
                   <p className="font-bold">
                     No buildings found
@@ -615,8 +664,7 @@ function Buildings() {
                 </div>
               )}
 
-              {filteredBuildings.length >
-                buildingsPerPage && (
+              {totalPages > 1 && (
                 <div className="mt-6 flex flex-col items-center gap-4 border-t border-gray-200 pt-6">
                   <p className="text-sm text-gray-600">
                     Page {currentPage} of{' '}
@@ -626,13 +674,15 @@ function Buildings() {
                   <div className="flex flex-wrap items-center justify-center gap-2">
                     <button
                       type="button"
-                      onClick={goToPreviousPage}
+                      onClick={
+                        goToPreviousPageBlock
+                      }
                       disabled={
-                        currentPage === 1
+                        pageBlockStart === 1
                       }
                       className="border border-[#0068A8] px-3 py-2 text-sm font-bold text-[#0068A8] transition hover:bg-[#0068A8] hover:text-white disabled:cursor-not-allowed disabled:border-gray-300 disabled:text-gray-400 disabled:hover:bg-white"
                     >
-                      ← Previous
+                      ← Previous 10
                     </button>
 
                     {visiblePages.map(
@@ -661,14 +711,16 @@ function Buildings() {
 
                     <button
                       type="button"
-                      onClick={goToNextPage}
+                      onClick={
+                        goToNextPageBlock
+                      }
                       disabled={
-                        currentPage ===
+                        pageBlockEnd ===
                         totalPages
                       }
                       className="border border-[#0068A8] px-3 py-2 text-sm font-bold text-[#0068A8] transition hover:bg-[#0068A8] hover:text-white disabled:cursor-not-allowed disabled:border-gray-300 disabled:text-gray-400 disabled:hover:bg-white"
                     >
-                      Next →
+                      Next 10 →
                     </button>
                   </div>
                 </div>
