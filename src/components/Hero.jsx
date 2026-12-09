@@ -1,4 +1,36 @@
+import {
+  useState,
+} from 'react'
+
+import {
+  Link,
+  useNavigate,
+} from 'react-router-dom'
+
 function Hero() {
+  const navigate = useNavigate()
+
+  const [search, setSearch] = useState('')
+
+  const submitSearch = () => {
+    const value = search.trim()
+
+    if (!value) {
+      navigate('/buildings')
+      return
+    }
+
+    navigate(
+      `/buildings?search=${encodeURIComponent(value)}`,
+    )
+  }
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter') {
+      submitSearch()
+    }
+  }
+
   return (
     <section className="mx-auto max-w-7xl px-6 py-14">
       <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
@@ -17,13 +49,19 @@ function Hero() {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-5 text-sm font-semibold">
-            <a href="/map" className="text-[#0068A8] hover:underline">
+            <Link
+              to="/map"
+              className="text-[#0068A8] hover:underline"
+            >
               Explore Compliance Map →
-            </a>
+            </Link>
 
-            <a href="/about-ll97" className="text-[#0068A8] hover:underline">
+            <Link
+              to="/about-ll97"
+              className="text-[#0068A8] hover:underline"
+            >
               Learn about Local Law 97 →
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -43,12 +81,18 @@ function Hero() {
           <div className="mt-5">
             <input
               type="text"
+              value={search}
+              onChange={(event) =>
+                setSearch(event.target.value)
+              }
+              onKeyDown={handleKeyDown}
               placeholder="Enter address, BIN, or BBL"
               className="w-full border border-gray-400 bg-white px-4 py-3 text-base text-black outline-none focus:border-[#0068A8]"
             />
 
             <button
               type="button"
+              onClick={submitSearch}
               className="mt-3 w-full bg-[#006B3C] px-6 py-3 font-bold text-white transition hover:bg-[#004F2D]"
             >
               Search Buildings
