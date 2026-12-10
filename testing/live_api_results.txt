@@ -1,0 +1,107 @@
+=== FULL LIVE API VALIDATION ===
+Page 1/83 retrieved
+Page 2/83 retrieved
+Page 3/83 retrieved
+Page 4/83 retrieved
+Page 5/83 retrieved
+Page 6/83 retrieved
+Page 7/83 retrieved
+Page 8/83 retrieved
+Page 9/83 retrieved
+Page 10/83 retrieved
+Page 11/83 retrieved
+Page 12/83 retrieved
+Page 13/83 retrieved
+Page 14/83 retrieved
+Page 15/83 retrieved
+Page 16/83 retrieved
+Page 17/83 retrieved
+Page 18/83 retrieved
+Page 19/83 retrieved
+Page 20/83 retrieved
+Page 21/83 retrieved
+Page 22/83 retrieved
+Page 23/83 retrieved
+Page 24/83 retrieved
+Page 25/83 retrieved
+Page 26/83 retrieved
+Page 27/83 retrieved
+Page 28/83 retrieved
+Page 29/83 retrieved
+Page 30/83 retrieved
+Page 31/83 retrieved
+Page 32/83 retrieved
+Page 33/83 retrieved
+Page 34/83 retrieved
+Page 35/83 retrieved
+Page 36/83 retrieved
+Page 37/83 retrieved
+Page 38/83 retrieved
+Page 39/83 retrieved
+Page 40/83 retrieved
+Page 41/83 retrieved
+Page 42/83 retrieved
+Page 43/83 retrieved
+Page 44/83 retrieved
+Page 45/83 retrieved
+Page 46/83 retrieved
+Page 47/83 retrieved
+Page 48/83 retrieved
+Page 49/83 retrieved
+Page 50/83 retrieved
+Page 51/83 retrieved
+Page 52/83 retrieved
+Page 53/83 retrieved
+Page 54/83 retrieved
+Page 55/83 retrieved
+Page 56/83 retrieved
+Page 57/83 retrieved
+Page 58/83 retrieved
+Page 59/83 retrieved
+Page 60/83 retrieved
+Page 61/83 retrieved
+Page 62/83 retrieved
+Page 63/83 retrieved
+Page 64/83 retrieved
+Page 65/83 retrieved
+Page 66/83 retrieved
+Page 67/83 retrieved
+Page 68/83 retrieved
+Page 69/83 retrieved
+Page 70/83 retrieved
+Page 71/83 retrieved
+Page 72/83 retrieved
+Page 73/83 retrieved
+Page 74/83 retrieved
+Page 75/83 retrieved
+Page 76/83 retrieved
+Page 77/83 retrieved
+Page 78/83 retrieved
+Page 79/83 retrieved
+Page 80/83 retrieved
+Page 81/83 retrieved
+Page 82/83 retrieved
+Page 83/83 retrieved
+
+=== DATASET COVERAGE ===
+Database buildings: 16459
+API reported total: 16459
+API records retrieved: 16459
+Unique API BBLs: 16459
+Duplicate BBLs: 0
+Missing buildings: 0
+Unexpected buildings: 0
+
+=== COMPLIANCE VALIDATION ===
+Current status mismatches: 0
+2030 status mismatches: 0
+Penalty calculation mismatches: 0
+Negative penalties: 0
+
+Current status distribution:
+{'Compliant': 14797, 'At Risk': 1342, 'Needs Review': 320}
+
+2030 status distribution:
+{'Compliant': 6771, 'At Risk': 9168, 'Unknown': 520}
+
+=== VALIDATION COMPLETE ===
