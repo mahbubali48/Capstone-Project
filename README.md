@@ -41,7 +41,7 @@ Then after building the database run these commands to create the list of buildi
 
 ```bash
 python3 export_optimizer_input.py                         # active buildings over their 2030 cap outputs to -> cleaned/optimizer_input.csv
-g++ -std=c++17 -O2 retrofit.cpp -o retrofit && ./retrofit # cheapest compliant tier per building outputs to -> cleaned/retrofit_results.csv
+g++ -std=c++17 -O2 retrofit_optimizer.cpp -o retrofit && ./retrofit # cheapest compliant tier per building outputs to -> cleaned/retrofit_results.csv
 python3 load_retrofit_results.py                          # loads the results into ll97.db as RetrofitResult table rows
 sqlite3 -header -column ll97.db < slide_summary.sql       # summary tables for the slides
 ```
@@ -68,7 +68,7 @@ For each building, the optimizer picks the cheapest retrofit tier from (`referen
 | `checks.sql` | Sanity-check queries |
 | `export_optimizer_input.py` | Exports active buildings over their 2030 cap to `cleaned/optimizer_input.csv` |
 | `reference/retrofit_tiers.csv` | Retrofit tiers: savings and cost per sq ft (Urban Green Council, 2019) |
-| `retrofit.cpp` | C++ optimizer: cheapest retrofit tier that brings each building under its 2030 cap, written to `cleaned/retrofit_results.csv` |
+| `retrofit_optimizer.cpp` | C++ optimizer: cheapest retrofit tier that brings each building under its 2030 cap, written to `cleaned/retrofit_results.csv` |
 | `load_retrofit_results.py` | Loads the optimizer results into `ll97.db` as the `RetrofitResult` table |
 | `slide_summary.sql` | Summary tables for the presentation |
 
