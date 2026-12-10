@@ -106,6 +106,26 @@ function formatText(value) {
 
   return String(value)
 }
+function formatIdList(value, maxShown = 3) {
+  if (value === null || value === undefined || String(value).trim() === '') {
+    return 'N/A'
+  }
+
+  const parts = String(value)
+    .split(/[;,]/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+
+  if (parts.length === 0) {
+    return 'N/A'
+  }
+
+  const shown = parts.slice(0, maxShown).join(', ')
+
+  return parts.length > maxShown
+    ? `${shown} +${parts.length - maxShown} more`
+    : shown
+}
 
 function BuildingDetail() {
   const { id } = useParams()
@@ -342,12 +362,12 @@ function BuildingDetail() {
                     'Unknown Address'}
                 </h1>
 
-                <p className="mt-2 text-sm leading-6 text-gray-700 sm:text-base">
+                <p className="mt-2 break-words text-sm leading-6 text-gray-700 sm:text-base">
                   {formatBorough(
                     building.borough,
                   )}{' '}
-                  · BIN {building.bin || 'N/A'} ·
-                  BBL {building.bbl || 'N/A'}
+                  · BIN {formatIdList(building.bin)} ·
+                  BBL {formatIdList(building.bbl)}
                 </p>
               </div>
 
