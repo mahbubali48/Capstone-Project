@@ -60,7 +60,7 @@ function getBinValues(value) {
   }
 
   return String(value)
-    .split(',')
+    .split(/[;,]/)
     .map((bin) => bin.trim())
     .filter(Boolean)
 }
@@ -539,7 +539,7 @@ function Buildings() {
                             </dt>
 
                             <dd
-                              className="max-w-[70%] text-right font-semibold"
+                              className="min-w-0 max-w-[70%] break-words text-right font-semibold"
                               title={
                                 building.bin
                                   ? String(
