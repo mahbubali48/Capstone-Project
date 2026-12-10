@@ -1,0 +1,5116 @@
+{
+  "generatedAt": "2026-12-10T08:59:38.304Z",
+  "source": "NYC Open Data BUILDING dataset 5zhs-2jue",
+  "totalSourceRecords": 1082865,
+  "ll97FootprintsExcluded": 32161,
+  "invalidOrOutsideBounds": 0,
+  "contextBuildingCount": 1050704,
+  "chunkCount": 364,
+  "totalSizeBytes": 299600360,
+  "cellLongitudeSize": 0.02,
+  "cellLatitudeSize": 0.015,
+  "bounds": {
+    "minLongitude": -74.3,
+    "maxLongitude": -73.65,
+    "minLatitude": 40.47,
+    "maxLatitude": 40.94
+  },
+  "chunks": [
+    {
+      "id": "2_1",
+      "column": 2,
+      "row": 1,
+      "bounds": {
+        "minLongitude": -74.25999999999999,
+        "maxLongitude": -74.24,
+        "minLatitude": 40.485,
+        "maxLatitude": 40.5
+      },
+      "count": 72,
+      "sizeBytes": 19847,
+      "file": "2_1.json"
+    },
+    {
+      "id": "3_1",
+      "column": 3,
+      "row": 1,
+      "bounds": {
+        "minLongitude": -74.24,
+        "maxLongitude": -74.22,
+        "minLatitude": 40.485,
+        "maxLatitude": 40.5
+      },
+      "count": 29,
+      "sizeBytes": 8051,
+      "file": "3_1.json"
+    },
+    {
+      "id": "2_2",
+      "column": 2,
+      "row": 2,
+      "bounds": {
+        "minLongitude": -74.25999999999999,
+        "maxLongitude": -74.24,
+        "minLatitude": 40.5,
+        "maxLatitude": 40.515
+      },
+      "count": 2913,
+      "sizeBytes": 838815,
+      "file": "2_2.json"
+    },
+    {
+      "id": "3_2",
+      "column": 3,
+      "row": 2,
+      "bounds": {
+        "minLongitude": -74.24,
+        "maxLongitude": -74.22,
+        "minLatitude": 40.5,
+        "maxLatitude": 40.515
+      },
+      "count": 1769,
+      "sizeBytes": 521127,
+      "file": "3_2.json"
+    },
+    {
+      "id": "4_2",
+      "column": 4,
+      "row": 2,
+      "bounds": {
+        "minLongitude": -74.22,
+        "maxLongitude": -74.2,
+        "minLatitude": 40.5,
+        "maxLatitude": 40.515
+      },
+      "count": 301,
+      "sizeBytes": 85234,
+      "file": "4_2.json"
+    },
+    {
+      "id": "5_2",
+      "column": 5,
+      "row": 2,
+      "bounds": {
+        "minLongitude": -74.2,
+        "maxLongitude": -74.18,
+        "minLatitude": 40.5,
+        "maxLatitude": 40.515
+      },
+      "count": 131,
+      "sizeBytes": 37120,
+      "file": "5_2.json"
+    },
+    {
+      "id": "2_3",
+      "column": 2,
+      "row": 3,
+      "bounds": {
+        "minLongitude": -74.25999999999999,
+        "maxLongitude": -74.24,
+        "minLatitude": 40.515,
+        "maxLatitude": 40.53
+      },
+      "count": 201,
+      "sizeBytes": 68662,
+      "file": "2_3.json"
+    },
+    {
+      "id": "3_3",
+      "column": 3,
+      "row": 3,
+      "bounds": {
+        "minLongitude": -74.24,
+        "maxLongitude": -74.22,
+        "minLatitude": 40.515,
+        "maxLatitude": 40.53
+      },
+      "count": 802,
+      "sizeBytes": 238980,
+      "file": "3_3.json"
+    },
+    {
+      "id": "4_3",
+      "column": 4,
+      "row": 3,
+      "bounds": {
+        "minLongitude": -74.22,
+        "maxLongitude": -74.2,
+        "minLatitude": 40.515,
+        "maxLatitude": 40.53
+      },
+      "count": 2118,
+      "sizeBytes": 642661,
+      "file": "4_3.json"
+    },
+    {
+      "id": "5_3",
+      "column": 5,
+      "row": 3,
+      "bounds": {
+        "minLongitude": -74.2,
+        "maxLongitude": -74.18,
+        "minLatitude": 40.515,
+        "maxLatitude": 40.53
+      },
+      "count": 948,
+      "sizeBytes": 284770,
+      "file": "5_3.json"
+    },
+    {
+      "id": "6_3",
+      "column": 6,
+      "row": 3,
+      "bounds": {
+        "minLongitude": -74.17999999999999,
+        "maxLongitude": -74.16,
+        "minLatitude": 40.515,
+        "maxLatitude": 40.53
+      },
+      "count": 677,
+      "sizeBytes": 208878,
+      "file": "6_3.json"
+    },
+    {
+      "id": "7_3",
+      "column": 7,
+      "row": 3,
+      "bounds": {
+        "minLongitude": -74.16,
+        "maxLongitude": -74.14,
+        "minLatitude": 40.515,
+        "maxLatitude": 40.53
+      },
+      "count": 126,
+      "sizeBytes": 34296,
+      "file": "7_3.json"
+    },
+    {
+      "id": "2_4",
+      "column": 2,
+      "row": 4,
+      "bounds": {
+        "minLongitude": -74.25999999999999,
+        "maxLongitude": -74.24,
+        "minLatitude": 40.53,
+        "maxLatitude": 40.545
+      },
+      "count": 109,
+      "sizeBytes": 40079,
+      "file": "2_4.json"
+    },
+    {
+      "id": "3_4",
+      "column": 3,
+      "row": 4,
+      "bounds": {
+        "minLongitude": -74.24,
+        "maxLongitude": -74.22,
+        "minLatitude": 40.53,
+        "maxLatitude": 40.545
+      },
+      "count": 1064,
+      "sizeBytes": 307816,
+      "file": "3_4.json"
+    },
+    {
+      "id": "4_4",
+      "column": 4,
+      "row": 4,
+      "bounds": {
+        "minLongitude": -74.22,
+        "maxLongitude": -74.2,
+        "minLatitude": 40.53,
+        "maxLatitude": 40.545
+      },
+      "count": 3187,
+      "sizeBytes": 904104,
+      "file": "4_4.json"
+    },
+    {
+      "id": "5_4",
+      "column": 5,
+      "row": 4,
+      "bounds": {
+        "minLongitude": -74.2,
+        "maxLongitude": -74.18,
+        "minLatitude": 40.53,
+        "maxLatitude": 40.545
+      },
+      "count": 2625,
+      "sizeBytes": 767160,
+      "file": "5_4.json"
+    },
+    {
+      "id": "6_4",
+      "column": 6,
+      "row": 4,
+      "bounds": {
+        "minLongitude": -74.17999999999999,
+        "maxLongitude": -74.16,
+        "minLatitude": 40.53,
+        "maxLatitude": 40.545
+      },
+      "count": 3138,
+      "sizeBytes": 904224,
+      "file": "6_4.json"
+    },
+    {
+      "id": "7_4",
+      "column": 7,
+      "row": 4,
+      "bounds": {
+        "minLongitude": -74.16,
+        "maxLongitude": -74.14,
+        "minLatitude": 40.53,
+        "maxLatitude": 40.545
+      },
+      "count": 3732,
+      "sizeBytes": 1059594,
+      "file": "7_4.json"
+    },
+    {
+      "id": "8_4",
+      "column": 8,
+      "row": 4,
+      "bounds": {
+        "minLongitude": -74.14,
+        "maxLongitude": -74.12,
+        "minLatitude": 40.53,
+        "maxLatitude": 40.545
+      },
+      "count": 6,
+      "sizeBytes": 1644,
+      "file": "8_4.json"
+    },
+    {
+      "id": "2_5",
+      "column": 2,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -74.25999999999999,
+        "maxLongitude": -74.24,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 2,
+      "sizeBytes": 562,
+      "file": "2_5.json"
+    },
+    {
+      "id": "3_5",
+      "column": 3,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -74.24,
+        "maxLongitude": -74.22,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 210,
+      "sizeBytes": 58088,
+      "file": "3_5.json"
+    },
+    {
+      "id": "4_5",
+      "column": 4,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -74.22,
+        "maxLongitude": -74.2,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 2564,
+      "sizeBytes": 701484,
+      "file": "4_5.json"
+    },
+    {
+      "id": "5_5",
+      "column": 5,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -74.2,
+        "maxLongitude": -74.18,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 4267,
+      "sizeBytes": 1192212,
+      "file": "5_5.json"
+    },
+    {
+      "id": "6_5",
+      "column": 6,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -74.17999999999999,
+        "maxLongitude": -74.16,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 5099,
+      "sizeBytes": 1398721,
+      "file": "6_5.json"
+    },
+    {
+      "id": "7_5",
+      "column": 7,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -74.16,
+        "maxLongitude": -74.14,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 4896,
+      "sizeBytes": 1369436,
+      "file": "7_5.json"
+    },
+    {
+      "id": "8_5",
+      "column": 8,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -74.14,
+        "maxLongitude": -74.12,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 2148,
+      "sizeBytes": 589734,
+      "file": "8_5.json"
+    },
+    {
+      "id": "9_5",
+      "column": 9,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -74.11999999999999,
+        "maxLongitude": -74.1,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 768,
+      "sizeBytes": 207057,
+      "file": "9_5.json"
+    },
+    {
+      "id": "18_5",
+      "column": 18,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 966,
+      "sizeBytes": 277358,
+      "file": "18_5.json"
+    },
+    {
+      "id": "19_5",
+      "column": 19,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 851,
+      "sizeBytes": 232619,
+      "file": "19_5.json"
+    },
+    {
+      "id": "20_5",
+      "column": 20,
+      "row": 5,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.545,
+        "maxLatitude": 40.56
+      },
+      "count": 4,
+      "sizeBytes": 1095,
+      "file": "20_5.json"
+    },
+    {
+      "id": "5_6",
+      "column": 5,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -74.2,
+        "maxLongitude": -74.18,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 1350,
+      "sizeBytes": 370949,
+      "file": "5_6.json"
+    },
+    {
+      "id": "6_6",
+      "column": 6,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -74.17999999999999,
+        "maxLongitude": -74.16,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 648,
+      "sizeBytes": 178921,
+      "file": "6_6.json"
+    },
+    {
+      "id": "7_6",
+      "column": 7,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -74.16,
+        "maxLongitude": -74.14,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 2052,
+      "sizeBytes": 572983,
+      "file": "7_6.json"
+    },
+    {
+      "id": "8_6",
+      "column": 8,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -74.14,
+        "maxLongitude": -74.12,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 4069,
+      "sizeBytes": 1154979,
+      "file": "8_6.json"
+    },
+    {
+      "id": "9_6",
+      "column": 9,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -74.11999999999999,
+        "maxLongitude": -74.1,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 4398,
+      "sizeBytes": 1218732,
+      "file": "9_6.json"
+    },
+    {
+      "id": "10_6",
+      "column": 10,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -74.1,
+        "maxLongitude": -74.08,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 1743,
+      "sizeBytes": 467619,
+      "file": "10_6.json"
+    },
+    {
+      "id": "14_6",
+      "column": 14,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 186,
+      "sizeBytes": 55495,
+      "file": "14_6.json"
+    },
+    {
+      "id": "15_6",
+      "column": 15,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 138,
+      "sizeBytes": 49899,
+      "file": "15_6.json"
+    },
+    {
+      "id": "16_6",
+      "column": 16,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 48,
+      "sizeBytes": 17081,
+      "file": "16_6.json"
+    },
+    {
+      "id": "17_6",
+      "column": 17,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 23,
+      "sizeBytes": 7448,
+      "file": "17_6.json"
+    },
+    {
+      "id": "18_6",
+      "column": 18,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 20,
+      "sizeBytes": 5569,
+      "file": "18_6.json"
+    },
+    {
+      "id": "19_6",
+      "column": 19,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 120,
+      "sizeBytes": 34072,
+      "file": "19_6.json"
+    },
+    {
+      "id": "20_6",
+      "column": 20,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 468,
+      "sizeBytes": 129489,
+      "file": "20_6.json"
+    },
+    {
+      "id": "21_6",
+      "column": 21,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 711,
+      "sizeBytes": 214102,
+      "file": "21_6.json"
+    },
+    {
+      "id": "22_6",
+      "column": 22,
+      "row": 6,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.56,
+        "maxLatitude": 40.575
+      },
+      "count": 1147,
+      "sizeBytes": 337209,
+      "file": "22_6.json"
+    },
+    {
+      "id": "5_7",
+      "column": 5,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -74.2,
+        "maxLongitude": -74.18,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 353,
+      "sizeBytes": 96847,
+      "file": "5_7.json"
+    },
+    {
+      "id": "6_7",
+      "column": 6,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -74.17999999999999,
+        "maxLongitude": -74.16,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 1149,
+      "sizeBytes": 310139,
+      "file": "6_7.json"
+    },
+    {
+      "id": "7_7",
+      "column": 7,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -74.16,
+        "maxLongitude": -74.14,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 2790,
+      "sizeBytes": 771183,
+      "file": "7_7.json"
+    },
+    {
+      "id": "8_7",
+      "column": 8,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -74.14,
+        "maxLongitude": -74.12,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 989,
+      "sizeBytes": 308072,
+      "file": "8_7.json"
+    },
+    {
+      "id": "9_7",
+      "column": 9,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -74.11999999999999,
+        "maxLongitude": -74.1,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 3122,
+      "sizeBytes": 904819,
+      "file": "9_7.json"
+    },
+    {
+      "id": "10_7",
+      "column": 10,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -74.1,
+        "maxLongitude": -74.08,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 3265,
+      "sizeBytes": 892887,
+      "file": "10_7.json"
+    },
+    {
+      "id": "11_7",
+      "column": 11,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -74.08,
+        "maxLongitude": -74.06,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 301,
+      "sizeBytes": 82943,
+      "file": "11_7.json"
+    },
+    {
+      "id": "14_7",
+      "column": 14,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 1511,
+      "sizeBytes": 428458,
+      "file": "14_7.json"
+    },
+    {
+      "id": "15_7",
+      "column": 15,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 2315,
+      "sizeBytes": 646278,
+      "file": "15_7.json"
+    },
+    {
+      "id": "16_7",
+      "column": 16,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 2775,
+      "sizeBytes": 807635,
+      "file": "16_7.json"
+    },
+    {
+      "id": "17_7",
+      "column": 17,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 4284,
+      "sizeBytes": 1211012,
+      "file": "17_7.json"
+    },
+    {
+      "id": "18_7",
+      "column": 18,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 1970,
+      "sizeBytes": 578326,
+      "file": "18_7.json"
+    },
+    {
+      "id": "19_7",
+      "column": 19,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 78,
+      "sizeBytes": 22277,
+      "file": "19_7.json"
+    },
+    {
+      "id": "20_7",
+      "column": 20,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 48,
+      "sizeBytes": 18552,
+      "file": "20_7.json"
+    },
+    {
+      "id": "21_7",
+      "column": 21,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 110,
+      "sizeBytes": 31742,
+      "file": "21_7.json"
+    },
+    {
+      "id": "22_7",
+      "column": 22,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 2757,
+      "sizeBytes": 785142,
+      "file": "22_7.json"
+    },
+    {
+      "id": "23_7",
+      "column": 23,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 909,
+      "sizeBytes": 267896,
+      "file": "23_7.json"
+    },
+    {
+      "id": "24_7",
+      "column": 24,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 1127,
+      "sizeBytes": 325083,
+      "file": "24_7.json"
+    },
+    {
+      "id": "25_7",
+      "column": 25,
+      "row": 7,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.574999999999996,
+        "maxLatitude": 40.589999999999996
+      },
+      "count": 349,
+      "sizeBytes": 97856,
+      "file": "25_7.json"
+    },
+    {
+      "id": "4_8",
+      "column": 4,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74.22,
+        "maxLongitude": -74.2,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 15,
+      "sizeBytes": 5209,
+      "file": "4_8.json"
+    },
+    {
+      "id": "5_8",
+      "column": 5,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74.2,
+        "maxLongitude": -74.18,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 1040,
+      "sizeBytes": 290485,
+      "file": "5_8.json"
+    },
+    {
+      "id": "6_8",
+      "column": 6,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74.17999999999999,
+        "maxLongitude": -74.16,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 1614,
+      "sizeBytes": 440785,
+      "file": "6_8.json"
+    },
+    {
+      "id": "7_8",
+      "column": 7,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74.16,
+        "maxLongitude": -74.14,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 1484,
+      "sizeBytes": 421654,
+      "file": "7_8.json"
+    },
+    {
+      "id": "8_8",
+      "column": 8,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74.14,
+        "maxLongitude": -74.12,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 2726,
+      "sizeBytes": 776200,
+      "file": "8_8.json"
+    },
+    {
+      "id": "9_8",
+      "column": 9,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74.11999999999999,
+        "maxLongitude": -74.1,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 1401,
+      "sizeBytes": 478067,
+      "file": "9_8.json"
+    },
+    {
+      "id": "10_8",
+      "column": 10,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74.1,
+        "maxLongitude": -74.08,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 4534,
+      "sizeBytes": 1298568,
+      "file": "10_8.json"
+    },
+    {
+      "id": "11_8",
+      "column": 11,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74.08,
+        "maxLongitude": -74.06,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 4242,
+      "sizeBytes": 1199703,
+      "file": "11_8.json"
+    },
+    {
+      "id": "12_8",
+      "column": 12,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74.06,
+        "maxLongitude": -74.04,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 79,
+      "sizeBytes": 25653,
+      "file": "12_8.json"
+    },
+    {
+      "id": "14_8",
+      "column": 14,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 2188,
+      "sizeBytes": 595971,
+      "file": "14_8.json"
+    },
+    {
+      "id": "15_8",
+      "column": 15,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 6883,
+      "sizeBytes": 1890175,
+      "file": "15_8.json"
+    },
+    {
+      "id": "16_8",
+      "column": 16,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 7889,
+      "sizeBytes": 2171943,
+      "file": "16_8.json"
+    },
+    {
+      "id": "17_8",
+      "column": 17,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 8945,
+      "sizeBytes": 2438417,
+      "file": "17_8.json"
+    },
+    {
+      "id": "18_8",
+      "column": 18,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 2874,
+      "sizeBytes": 818335,
+      "file": "18_8.json"
+    },
+    {
+      "id": "19_8",
+      "column": 19,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 126,
+      "sizeBytes": 38603,
+      "file": "19_8.json"
+    },
+    {
+      "id": "20_8",
+      "column": 20,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 23,
+      "sizeBytes": 8419,
+      "file": "20_8.json"
+    },
+    {
+      "id": "23_8",
+      "column": 23,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 379,
+      "sizeBytes": 111594,
+      "file": "23_8.json"
+    },
+    {
+      "id": "24_8",
+      "column": 24,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 652,
+      "sizeBytes": 183019,
+      "file": "24_8.json"
+    },
+    {
+      "id": "25_8",
+      "column": 25,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 1668,
+      "sizeBytes": 482515,
+      "file": "25_8.json"
+    },
+    {
+      "id": "26_8",
+      "column": 26,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 2077,
+      "sizeBytes": 598852,
+      "file": "26_8.json"
+    },
+    {
+      "id": "27_8",
+      "column": 27,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 2751,
+      "sizeBytes": 822595,
+      "file": "27_8.json"
+    },
+    {
+      "id": "28_8",
+      "column": 28,
+      "row": 8,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.589999999999996,
+        "maxLatitude": 40.605
+      },
+      "count": 210,
+      "sizeBytes": 62831,
+      "file": "28_8.json"
+    },
+    {
+      "id": "5_9",
+      "column": 5,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74.2,
+        "maxLongitude": -74.18,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 49,
+      "sizeBytes": 13358,
+      "file": "5_9.json"
+    },
+    {
+      "id": "6_9",
+      "column": 6,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74.17999999999999,
+        "maxLongitude": -74.16,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 2318,
+      "sizeBytes": 635286,
+      "file": "6_9.json"
+    },
+    {
+      "id": "7_9",
+      "column": 7,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74.16,
+        "maxLongitude": -74.14,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 3877,
+      "sizeBytes": 1072270,
+      "file": "7_9.json"
+    },
+    {
+      "id": "8_9",
+      "column": 8,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74.14,
+        "maxLongitude": -74.12,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 5762,
+      "sizeBytes": 1651704,
+      "file": "8_9.json"
+    },
+    {
+      "id": "9_9",
+      "column": 9,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74.11999999999999,
+        "maxLongitude": -74.1,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 2519,
+      "sizeBytes": 747688,
+      "file": "9_9.json"
+    },
+    {
+      "id": "10_9",
+      "column": 10,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74.1,
+        "maxLongitude": -74.08,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 3272,
+      "sizeBytes": 945342,
+      "file": "10_9.json"
+    },
+    {
+      "id": "11_9",
+      "column": 11,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74.08,
+        "maxLongitude": -74.06,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 4690,
+      "sizeBytes": 1309502,
+      "file": "11_9.json"
+    },
+    {
+      "id": "12_9",
+      "column": 12,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74.06,
+        "maxLongitude": -74.04,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 58,
+      "sizeBytes": 20490,
+      "file": "12_9.json"
+    },
+    {
+      "id": "13_9",
+      "column": 13,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74.03999999999999,
+        "maxLongitude": -74.02,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 2788,
+      "sizeBytes": 826117,
+      "file": "13_9.json"
+    },
+    {
+      "id": "14_9",
+      "column": 14,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 7861,
+      "sizeBytes": 2150385,
+      "file": "14_9.json"
+    },
+    {
+      "id": "15_9",
+      "column": 15,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 9698,
+      "sizeBytes": 2665515,
+      "file": "15_9.json"
+    },
+    {
+      "id": "16_9",
+      "column": 16,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 7736,
+      "sizeBytes": 2109078,
+      "file": "16_9.json"
+    },
+    {
+      "id": "17_9",
+      "column": 17,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 8595,
+      "sizeBytes": 2387335,
+      "file": "17_9.json"
+    },
+    {
+      "id": "18_9",
+      "column": 18,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 9004,
+      "sizeBytes": 2415965,
+      "file": "18_9.json"
+    },
+    {
+      "id": "19_9",
+      "column": 19,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 4423,
+      "sizeBytes": 1216839,
+      "file": "19_9.json"
+    },
+    {
+      "id": "20_9",
+      "column": 20,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 108,
+      "sizeBytes": 31096,
+      "file": "20_9.json"
+    },
+    {
+      "id": "23_9",
+      "column": 23,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 174,
+      "sizeBytes": 50844,
+      "file": "23_9.json"
+    },
+    {
+      "id": "24_9",
+      "column": 24,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 451,
+      "sizeBytes": 126628,
+      "file": "24_9.json"
+    },
+    {
+      "id": "26_9",
+      "column": 26,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 878,
+      "sizeBytes": 271705,
+      "file": "26_9.json"
+    },
+    {
+      "id": "27_9",
+      "column": 27,
+      "row": 9,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.605,
+        "maxLatitude": 40.62
+      },
+      "count": 1363,
+      "sizeBytes": 421069,
+      "file": "27_9.json"
+    },
+    {
+      "id": "4_10",
+      "column": 4,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.22,
+        "maxLongitude": -74.2,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 6,
+      "sizeBytes": 1827,
+      "file": "4_10.json"
+    },
+    {
+      "id": "5_10",
+      "column": 5,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.2,
+        "maxLongitude": -74.18,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 40,
+      "sizeBytes": 11952,
+      "file": "5_10.json"
+    },
+    {
+      "id": "6_10",
+      "column": 6,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.17999999999999,
+        "maxLongitude": -74.16,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 1996,
+      "sizeBytes": 543938,
+      "file": "6_10.json"
+    },
+    {
+      "id": "7_10",
+      "column": 7,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.16,
+        "maxLongitude": -74.14,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 4914,
+      "sizeBytes": 1355723,
+      "file": "7_10.json"
+    },
+    {
+      "id": "8_10",
+      "column": 8,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.14,
+        "maxLongitude": -74.12,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 5741,
+      "sizeBytes": 1631765,
+      "file": "8_10.json"
+    },
+    {
+      "id": "9_10",
+      "column": 9,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.11999999999999,
+        "maxLongitude": -74.1,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 4914,
+      "sizeBytes": 1442551,
+      "file": "9_10.json"
+    },
+    {
+      "id": "10_10",
+      "column": 10,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.1,
+        "maxLongitude": -74.08,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 2696,
+      "sizeBytes": 818916,
+      "file": "10_10.json"
+    },
+    {
+      "id": "11_10",
+      "column": 11,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.08,
+        "maxLongitude": -74.06,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 1266,
+      "sizeBytes": 374346,
+      "file": "11_10.json"
+    },
+    {
+      "id": "12_10",
+      "column": 12,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.06,
+        "maxLongitude": -74.04,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 26,
+      "sizeBytes": 9015,
+      "file": "12_10.json"
+    },
+    {
+      "id": "13_10",
+      "column": 13,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.03999999999999,
+        "maxLongitude": -74.02,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 8495,
+      "sizeBytes": 2435573,
+      "file": "13_10.json"
+    },
+    {
+      "id": "14_10",
+      "column": 14,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 9104,
+      "sizeBytes": 2491002,
+      "file": "14_10.json"
+    },
+    {
+      "id": "15_10",
+      "column": 15,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 7385,
+      "sizeBytes": 2048726,
+      "file": "15_10.json"
+    },
+    {
+      "id": "16_10",
+      "column": 16,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 6290,
+      "sizeBytes": 1773052,
+      "file": "16_10.json"
+    },
+    {
+      "id": "17_10",
+      "column": 17,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 7665,
+      "sizeBytes": 2134696,
+      "file": "17_10.json"
+    },
+    {
+      "id": "18_10",
+      "column": 18,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 9423,
+      "sizeBytes": 2524498,
+      "file": "18_10.json"
+    },
+    {
+      "id": "19_10",
+      "column": 19,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 4840,
+      "sizeBytes": 1271044,
+      "file": "19_10.json"
+    },
+    {
+      "id": "20_10",
+      "column": 20,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 1635,
+      "sizeBytes": 447197,
+      "file": "20_10.json"
+    },
+    {
+      "id": "23_10",
+      "column": 23,
+      "row": 10,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.62,
+        "maxLatitude": 40.635
+      },
+      "count": 4,
+      "sizeBytes": 1135,
+      "file": "23_10.json"
+    },
+    {
+      "id": "5_11",
+      "column": 5,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -74.2,
+        "maxLongitude": -74.18,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 15,
+      "sizeBytes": 4564,
+      "file": "5_11.json"
+    },
+    {
+      "id": "6_11",
+      "column": 6,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -74.17999999999999,
+        "maxLongitude": -74.16,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 1236,
+      "sizeBytes": 339201,
+      "file": "6_11.json"
+    },
+    {
+      "id": "7_11",
+      "column": 7,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -74.16,
+        "maxLongitude": -74.14,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 1009,
+      "sizeBytes": 285028,
+      "file": "7_11.json"
+    },
+    {
+      "id": "8_11",
+      "column": 8,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -74.14,
+        "maxLongitude": -74.12,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 1648,
+      "sizeBytes": 485016,
+      "file": "8_11.json"
+    },
+    {
+      "id": "9_11",
+      "column": 9,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -74.11999999999999,
+        "maxLongitude": -74.1,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 2272,
+      "sizeBytes": 660963,
+      "file": "9_11.json"
+    },
+    {
+      "id": "10_11",
+      "column": 10,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -74.1,
+        "maxLongitude": -74.08,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 3157,
+      "sizeBytes": 948318,
+      "file": "10_11.json"
+    },
+    {
+      "id": "11_11",
+      "column": 11,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -74.08,
+        "maxLongitude": -74.06,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 523,
+      "sizeBytes": 167461,
+      "file": "11_11.json"
+    },
+    {
+      "id": "13_11",
+      "column": 13,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -74.03999999999999,
+        "maxLongitude": -74.02,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 2242,
+      "sizeBytes": 652711,
+      "file": "13_11.json"
+    },
+    {
+      "id": "14_11",
+      "column": 14,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 8143,
+      "sizeBytes": 2352849,
+      "file": "14_11.json"
+    },
+    {
+      "id": "15_11",
+      "column": 15,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 5725,
+      "sizeBytes": 1652744,
+      "file": "15_11.json"
+    },
+    {
+      "id": "16_11",
+      "column": 16,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 5542,
+      "sizeBytes": 1661626,
+      "file": "16_11.json"
+    },
+    {
+      "id": "17_11",
+      "column": 17,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 7127,
+      "sizeBytes": 2048906,
+      "file": "17_11.json"
+    },
+    {
+      "id": "18_11",
+      "column": 18,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 7968,
+      "sizeBytes": 2133982,
+      "file": "18_11.json"
+    },
+    {
+      "id": "19_11",
+      "column": 19,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 6129,
+      "sizeBytes": 1654756,
+      "file": "19_11.json"
+    },
+    {
+      "id": "20_11",
+      "column": 20,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 4869,
+      "sizeBytes": 1325197,
+      "file": "20_11.json"
+    },
+    {
+      "id": "21_11",
+      "column": 21,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 30,
+      "sizeBytes": 17895,
+      "file": "21_11.json"
+    },
+    {
+      "id": "22_11",
+      "column": 22,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 196,
+      "sizeBytes": 55215,
+      "file": "22_11.json"
+    },
+    {
+      "id": "23_11",
+      "column": 23,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 81,
+      "sizeBytes": 22205,
+      "file": "23_11.json"
+    },
+    {
+      "id": "24_11",
+      "column": 24,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 9,
+      "sizeBytes": 3700,
+      "file": "24_11.json"
+    },
+    {
+      "id": "25_11",
+      "column": 25,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 39,
+      "sizeBytes": 32274,
+      "file": "25_11.json"
+    },
+    {
+      "id": "26_11",
+      "column": 26,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 13,
+      "sizeBytes": 11751,
+      "file": "26_11.json"
+    },
+    {
+      "id": "27_11",
+      "column": 27,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 124,
+      "sizeBytes": 36628,
+      "file": "27_11.json"
+    },
+    {
+      "id": "28_11",
+      "column": 28,
+      "row": 11,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.635,
+        "maxLatitude": 40.65
+      },
+      "count": 20,
+      "sizeBytes": 5744,
+      "file": "28_11.json"
+    },
+    {
+      "id": "13_12",
+      "column": 13,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -74.03999999999999,
+        "maxLongitude": -74.02,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 20,
+      "sizeBytes": 6031,
+      "file": "13_12.json"
+    },
+    {
+      "id": "14_12",
+      "column": 14,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 1539,
+      "sizeBytes": 437403,
+      "file": "14_12.json"
+    },
+    {
+      "id": "15_12",
+      "column": 15,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 3661,
+      "sizeBytes": 1062950,
+      "file": "15_12.json"
+    },
+    {
+      "id": "16_12",
+      "column": 16,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 2293,
+      "sizeBytes": 711642,
+      "file": "16_12.json"
+    },
+    {
+      "id": "17_12",
+      "column": 17,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 5936,
+      "sizeBytes": 1779583,
+      "file": "17_12.json"
+    },
+    {
+      "id": "18_12",
+      "column": 18,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 7318,
+      "sizeBytes": 2034349,
+      "file": "18_12.json"
+    },
+    {
+      "id": "19_12",
+      "column": 19,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 5125,
+      "sizeBytes": 1414545,
+      "file": "19_12.json"
+    },
+    {
+      "id": "20_12",
+      "column": 20,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 3561,
+      "sizeBytes": 1013320,
+      "file": "20_12.json"
+    },
+    {
+      "id": "21_12",
+      "column": 21,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 1477,
+      "sizeBytes": 404867,
+      "file": "21_12.json"
+    },
+    {
+      "id": "22_12",
+      "column": 22,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 2772,
+      "sizeBytes": 764499,
+      "file": "22_12.json"
+    },
+    {
+      "id": "23_12",
+      "column": 23,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 2785,
+      "sizeBytes": 777071,
+      "file": "23_12.json"
+    },
+    {
+      "id": "24_12",
+      "column": 24,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 304,
+      "sizeBytes": 95173,
+      "file": "24_12.json"
+    },
+    {
+      "id": "25_12",
+      "column": 25,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 123,
+      "sizeBytes": 39696,
+      "file": "25_12.json"
+    },
+    {
+      "id": "26_12",
+      "column": 26,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 1546,
+      "sizeBytes": 437959,
+      "file": "26_12.json"
+    },
+    {
+      "id": "27_12",
+      "column": 27,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 4043,
+      "sizeBytes": 1142260,
+      "file": "27_12.json"
+    },
+    {
+      "id": "28_12",
+      "column": 28,
+      "row": 12,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.65,
+        "maxLatitude": 40.665
+      },
+      "count": 4387,
+      "sizeBytes": 1212701,
+      "file": "28_12.json"
+    },
+    {
+      "id": "14_13",
+      "column": 14,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 1145,
+      "sizeBytes": 340972,
+      "file": "14_13.json"
+    },
+    {
+      "id": "15_13",
+      "column": 15,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 5353,
+      "sizeBytes": 1517192,
+      "file": "15_13.json"
+    },
+    {
+      "id": "16_13",
+      "column": 16,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 4524,
+      "sizeBytes": 1371281,
+      "file": "16_13.json"
+    },
+    {
+      "id": "17_13",
+      "column": 17,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 5922,
+      "sizeBytes": 1829027,
+      "file": "17_13.json"
+    },
+    {
+      "id": "18_13",
+      "column": 18,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 4937,
+      "sizeBytes": 1511077,
+      "file": "18_13.json"
+    },
+    {
+      "id": "19_13",
+      "column": 19,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 4262,
+      "sizeBytes": 1232204,
+      "file": "19_13.json"
+    },
+    {
+      "id": "20_13",
+      "column": 20,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 6432,
+      "sizeBytes": 1794136,
+      "file": "20_13.json"
+    },
+    {
+      "id": "21_13",
+      "column": 21,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 5607,
+      "sizeBytes": 1555927,
+      "file": "21_13.json"
+    },
+    {
+      "id": "22_13",
+      "column": 22,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 5696,
+      "sizeBytes": 1534713,
+      "file": "22_13.json"
+    },
+    {
+      "id": "23_13",
+      "column": 23,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 5673,
+      "sizeBytes": 1557503,
+      "file": "23_13.json"
+    },
+    {
+      "id": "24_13",
+      "column": 24,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 8092,
+      "sizeBytes": 2204852,
+      "file": "24_13.json"
+    },
+    {
+      "id": "25_13",
+      "column": 25,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 5414,
+      "sizeBytes": 1479312,
+      "file": "25_13.json"
+    },
+    {
+      "id": "26_13",
+      "column": 26,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 4929,
+      "sizeBytes": 1370948,
+      "file": "26_13.json"
+    },
+    {
+      "id": "27_13",
+      "column": 27,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 6262,
+      "sizeBytes": 1781699,
+      "file": "27_13.json"
+    },
+    {
+      "id": "28_13",
+      "column": 28,
+      "row": 13,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.665,
+        "maxLatitude": 40.68
+      },
+      "count": 3727,
+      "sizeBytes": 1057435,
+      "file": "28_13.json"
+    },
+    {
+      "id": "12_14",
+      "column": 12,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -74.06,
+        "maxLongitude": -74.04,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 10,
+      "sizeBytes": 4048,
+      "file": "12_14.json"
+    },
+    {
+      "id": "14_14",
+      "column": 14,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 878,
+      "sizeBytes": 243933,
+      "file": "14_14.json"
+    },
+    {
+      "id": "15_14",
+      "column": 15,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 5183,
+      "sizeBytes": 1467360,
+      "file": "15_14.json"
+    },
+    {
+      "id": "16_14",
+      "column": 16,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 4515,
+      "sizeBytes": 1279937,
+      "file": "16_14.json"
+    },
+    {
+      "id": "17_14",
+      "column": 17,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 7044,
+      "sizeBytes": 2016994,
+      "file": "17_14.json"
+    },
+    {
+      "id": "18_14",
+      "column": 18,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 7565,
+      "sizeBytes": 2166352,
+      "file": "18_14.json"
+    },
+    {
+      "id": "19_14",
+      "column": 19,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 6118,
+      "sizeBytes": 1745816,
+      "file": "19_14.json"
+    },
+    {
+      "id": "20_14",
+      "column": 20,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 2343,
+      "sizeBytes": 671971,
+      "file": "20_14.json"
+    },
+    {
+      "id": "21_14",
+      "column": 21,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 7824,
+      "sizeBytes": 2176162,
+      "file": "21_14.json"
+    },
+    {
+      "id": "22_14",
+      "column": 22,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 9064,
+      "sizeBytes": 2501935,
+      "file": "22_14.json"
+    },
+    {
+      "id": "23_14",
+      "column": 23,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 11480,
+      "sizeBytes": 3125348,
+      "file": "23_14.json"
+    },
+    {
+      "id": "24_14",
+      "column": 24,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 10158,
+      "sizeBytes": 2730103,
+      "file": "24_14.json"
+    },
+    {
+      "id": "25_14",
+      "column": 25,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 7575,
+      "sizeBytes": 2048924,
+      "file": "25_14.json"
+    },
+    {
+      "id": "26_14",
+      "column": 26,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 5976,
+      "sizeBytes": 1655127,
+      "file": "26_14.json"
+    },
+    {
+      "id": "27_14",
+      "column": 27,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 7538,
+      "sizeBytes": 2073182,
+      "file": "27_14.json"
+    },
+    {
+      "id": "28_14",
+      "column": 28,
+      "row": 14,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.68,
+        "maxLatitude": 40.695
+      },
+      "count": 4811,
+      "sizeBytes": 1338898,
+      "file": "28_14.json"
+    },
+    {
+      "id": "12_15",
+      "column": 12,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -74.06,
+        "maxLongitude": -74.04,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 11,
+      "sizeBytes": 12027,
+      "file": "12_15.json"
+    },
+    {
+      "id": "13_15",
+      "column": 13,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -74.03999999999999,
+        "maxLongitude": -74.02,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 2,
+      "sizeBytes": 511,
+      "file": "13_15.json"
+    },
+    {
+      "id": "14_15",
+      "column": 14,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 274,
+      "sizeBytes": 87431,
+      "file": "14_15.json"
+    },
+    {
+      "id": "15_15",
+      "column": 15,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 835,
+      "sizeBytes": 269323,
+      "file": "15_15.json"
+    },
+    {
+      "id": "16_15",
+      "column": 16,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 1390,
+      "sizeBytes": 421191,
+      "file": "16_15.json"
+    },
+    {
+      "id": "17_15",
+      "column": 17,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 3748,
+      "sizeBytes": 1113485,
+      "file": "17_15.json"
+    },
+    {
+      "id": "18_15",
+      "column": 18,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 4297,
+      "sizeBytes": 1231541,
+      "file": "18_15.json"
+    },
+    {
+      "id": "19_15",
+      "column": 19,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 7844,
+      "sizeBytes": 2224036,
+      "file": "19_15.json"
+    },
+    {
+      "id": "20_15",
+      "column": 20,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 7325,
+      "sizeBytes": 2022270,
+      "file": "20_15.json"
+    },
+    {
+      "id": "21_15",
+      "column": 21,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 4709,
+      "sizeBytes": 1297725,
+      "file": "21_15.json"
+    },
+    {
+      "id": "22_15",
+      "column": 22,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 4069,
+      "sizeBytes": 1128415,
+      "file": "22_15.json"
+    },
+    {
+      "id": "23_15",
+      "column": 23,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 5275,
+      "sizeBytes": 1495630,
+      "file": "23_15.json"
+    },
+    {
+      "id": "24_15",
+      "column": 24,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 4718,
+      "sizeBytes": 1343074,
+      "file": "24_15.json"
+    },
+    {
+      "id": "25_15",
+      "column": 25,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 5147,
+      "sizeBytes": 1423533,
+      "file": "25_15.json"
+    },
+    {
+      "id": "26_15",
+      "column": 26,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 6700,
+      "sizeBytes": 1867841,
+      "file": "26_15.json"
+    },
+    {
+      "id": "27_15",
+      "column": 27,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 10027,
+      "sizeBytes": 2737594,
+      "file": "27_15.json"
+    },
+    {
+      "id": "28_15",
+      "column": 28,
+      "row": 15,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.695,
+        "maxLatitude": 40.71
+      },
+      "count": 5551,
+      "sizeBytes": 1524932,
+      "file": "28_15.json"
+    },
+    {
+      "id": "14_16",
+      "column": 14,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 1012,
+      "sizeBytes": 300512,
+      "file": "14_16.json"
+    },
+    {
+      "id": "15_16",
+      "column": 15,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 3024,
+      "sizeBytes": 957176,
+      "file": "15_16.json"
+    },
+    {
+      "id": "16_16",
+      "column": 16,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 1212,
+      "sizeBytes": 388901,
+      "file": "16_16.json"
+    },
+    {
+      "id": "17_16",
+      "column": 17,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 5455,
+      "sizeBytes": 1578749,
+      "file": "17_16.json"
+    },
+    {
+      "id": "18_16",
+      "column": 18,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 1036,
+      "sizeBytes": 304632,
+      "file": "18_16.json"
+    },
+    {
+      "id": "19_16",
+      "column": 19,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 5341,
+      "sizeBytes": 1482601,
+      "file": "19_16.json"
+    },
+    {
+      "id": "20_16",
+      "column": 20,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 5521,
+      "sizeBytes": 1508931,
+      "file": "20_16.json"
+    },
+    {
+      "id": "21_16",
+      "column": 21,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 7059,
+      "sizeBytes": 1941973,
+      "file": "21_16.json"
+    },
+    {
+      "id": "22_16",
+      "column": 22,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 6658,
+      "sizeBytes": 1870809,
+      "file": "22_16.json"
+    },
+    {
+      "id": "23_16",
+      "column": 23,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 2170,
+      "sizeBytes": 662302,
+      "file": "23_16.json"
+    },
+    {
+      "id": "24_16",
+      "column": 24,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 6173,
+      "sizeBytes": 1737647,
+      "file": "24_16.json"
+    },
+    {
+      "id": "25_16",
+      "column": 25,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 4207,
+      "sizeBytes": 1233641,
+      "file": "25_16.json"
+    },
+    {
+      "id": "26_16",
+      "column": 26,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 5438,
+      "sizeBytes": 1560953,
+      "file": "26_16.json"
+    },
+    {
+      "id": "27_16",
+      "column": 27,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 9796,
+      "sizeBytes": 2650620,
+      "file": "27_16.json"
+    },
+    {
+      "id": "28_16",
+      "column": 28,
+      "row": 16,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.71,
+        "maxLatitude": 40.725
+      },
+      "count": 3981,
+      "sizeBytes": 1082458,
+      "file": "28_16.json"
+    },
+    {
+      "id": "14_17",
+      "column": 14,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 2409,
+      "sizeBytes": 723193,
+      "file": "14_17.json"
+    },
+    {
+      "id": "15_17",
+      "column": 15,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 2974,
+      "sizeBytes": 896379,
+      "file": "15_17.json"
+    },
+    {
+      "id": "16_17",
+      "column": 16,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 423,
+      "sizeBytes": 175063,
+      "file": "16_17.json"
+    },
+    {
+      "id": "17_17",
+      "column": 17,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 3388,
+      "sizeBytes": 979585,
+      "file": "17_17.json"
+    },
+    {
+      "id": "18_17",
+      "column": 18,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 1491,
+      "sizeBytes": 432543,
+      "file": "18_17.json"
+    },
+    {
+      "id": "19_17",
+      "column": 19,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 2492,
+      "sizeBytes": 702778,
+      "file": "19_17.json"
+    },
+    {
+      "id": "20_17",
+      "column": 20,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 6730,
+      "sizeBytes": 1869321,
+      "file": "20_17.json"
+    },
+    {
+      "id": "21_17",
+      "column": 21,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 5660,
+      "sizeBytes": 1581332,
+      "file": "21_17.json"
+    },
+    {
+      "id": "22_17",
+      "column": 22,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 3033,
+      "sizeBytes": 892902,
+      "file": "22_17.json"
+    },
+    {
+      "id": "23_17",
+      "column": 23,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 2460,
+      "sizeBytes": 687582,
+      "file": "23_17.json"
+    },
+    {
+      "id": "24_17",
+      "column": 24,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 3878,
+      "sizeBytes": 1094697,
+      "file": "24_17.json"
+    },
+    {
+      "id": "25_17",
+      "column": 25,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 5971,
+      "sizeBytes": 1657106,
+      "file": "25_17.json"
+    },
+    {
+      "id": "26_17",
+      "column": 26,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 2099,
+      "sizeBytes": 592581,
+      "file": "26_17.json"
+    },
+    {
+      "id": "27_17",
+      "column": 27,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 3786,
+      "sizeBytes": 1112046,
+      "file": "27_17.json"
+    },
+    {
+      "id": "28_17",
+      "column": 28,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 6057,
+      "sizeBytes": 1691899,
+      "file": "28_17.json"
+    },
+    {
+      "id": "29_17",
+      "column": 29,
+      "row": 17,
+      "bounds": {
+        "minLongitude": -73.72,
+        "maxLongitude": -73.7,
+        "minLatitude": 40.725,
+        "maxLatitude": 40.74
+      },
+      "count": 5746,
+      "sizeBytes": 1572780,
+      "file": "29_17.json"
+    },
+    {
+      "id": "14_18",
+      "column": 14,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 792,
+      "sizeBytes": 233720,
+      "file": "14_18.json"
+    },
+    {
+      "id": "15_18",
+      "column": 15,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 1571,
+      "sizeBytes": 465199,
+      "file": "15_18.json"
+    },
+    {
+      "id": "16_18",
+      "column": 16,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 936,
+      "sizeBytes": 274183,
+      "file": "16_18.json"
+    },
+    {
+      "id": "17_18",
+      "column": 17,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 1135,
+      "sizeBytes": 340202,
+      "file": "17_18.json"
+    },
+    {
+      "id": "18_18",
+      "column": 18,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 1610,
+      "sizeBytes": 498030,
+      "file": "18_18.json"
+    },
+    {
+      "id": "19_18",
+      "column": 19,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 4465,
+      "sizeBytes": 1271055,
+      "file": "19_18.json"
+    },
+    {
+      "id": "20_18",
+      "column": 20,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 5194,
+      "sizeBytes": 1500720,
+      "file": "20_18.json"
+    },
+    {
+      "id": "21_18",
+      "column": 21,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 8074,
+      "sizeBytes": 2251915,
+      "file": "21_18.json"
+    },
+    {
+      "id": "22_18",
+      "column": 22,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 3631,
+      "sizeBytes": 1022062,
+      "file": "22_18.json"
+    },
+    {
+      "id": "23_18",
+      "column": 23,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 3590,
+      "sizeBytes": 996588,
+      "file": "23_18.json"
+    },
+    {
+      "id": "24_18",
+      "column": 24,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 4947,
+      "sizeBytes": 1349575,
+      "file": "24_18.json"
+    },
+    {
+      "id": "25_18",
+      "column": 25,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 5782,
+      "sizeBytes": 1609012,
+      "file": "25_18.json"
+    },
+    {
+      "id": "26_18",
+      "column": 26,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 5335,
+      "sizeBytes": 1497880,
+      "file": "26_18.json"
+    },
+    {
+      "id": "27_18",
+      "column": 27,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 2491,
+      "sizeBytes": 679024,
+      "file": "27_18.json"
+    },
+    {
+      "id": "28_18",
+      "column": 28,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 1439,
+      "sizeBytes": 424288,
+      "file": "28_18.json"
+    },
+    {
+      "id": "29_18",
+      "column": 29,
+      "row": 18,
+      "bounds": {
+        "minLongitude": -73.72,
+        "maxLongitude": -73.7,
+        "minLatitude": 40.74,
+        "maxLatitude": 40.755
+      },
+      "count": 4134,
+      "sizeBytes": 1148681,
+      "file": "29_18.json"
+    },
+    {
+      "id": "14_19",
+      "column": 14,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -74.02,
+        "maxLongitude": -74,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 27,
+      "sizeBytes": 9817,
+      "file": "14_19.json"
+    },
+    {
+      "id": "15_19",
+      "column": 15,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 1668,
+      "sizeBytes": 503701,
+      "file": "15_19.json"
+    },
+    {
+      "id": "16_19",
+      "column": 16,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 1653,
+      "sizeBytes": 487424,
+      "file": "16_19.json"
+    },
+    {
+      "id": "17_19",
+      "column": 17,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 921,
+      "sizeBytes": 296976,
+      "file": "17_19.json"
+    },
+    {
+      "id": "18_19",
+      "column": 18,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 4815,
+      "sizeBytes": 1421750,
+      "file": "18_19.json"
+    },
+    {
+      "id": "19_19",
+      "column": 19,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 6415,
+      "sizeBytes": 1812315,
+      "file": "19_19.json"
+    },
+    {
+      "id": "20_19",
+      "column": 20,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 6204,
+      "sizeBytes": 1678628,
+      "file": "20_19.json"
+    },
+    {
+      "id": "21_19",
+      "column": 21,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 7236,
+      "sizeBytes": 2007645,
+      "file": "21_19.json"
+    },
+    {
+      "id": "22_19",
+      "column": 22,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 535,
+      "sizeBytes": 156090,
+      "file": "22_19.json"
+    },
+    {
+      "id": "23_19",
+      "column": 23,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 2054,
+      "sizeBytes": 622524,
+      "file": "23_19.json"
+    },
+    {
+      "id": "24_19",
+      "column": 24,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 6520,
+      "sizeBytes": 1847607,
+      "file": "24_19.json"
+    },
+    {
+      "id": "25_19",
+      "column": 25,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 7564,
+      "sizeBytes": 2107152,
+      "file": "25_19.json"
+    },
+    {
+      "id": "26_19",
+      "column": 26,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 5606,
+      "sizeBytes": 1584604,
+      "file": "26_19.json"
+    },
+    {
+      "id": "27_19",
+      "column": 27,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 1466,
+      "sizeBytes": 447246,
+      "file": "27_19.json"
+    },
+    {
+      "id": "28_19",
+      "column": 28,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 3016,
+      "sizeBytes": 899676,
+      "file": "28_19.json"
+    },
+    {
+      "id": "29_19",
+      "column": 29,
+      "row": 19,
+      "bounds": {
+        "minLongitude": -73.72,
+        "maxLongitude": -73.7,
+        "minLatitude": 40.754999999999995,
+        "maxLatitude": 40.769999999999996
+      },
+      "count": 267,
+      "sizeBytes": 78889,
+      "file": "29_19.json"
+    },
+    {
+      "id": "15_20",
+      "column": 15,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 555,
+      "sizeBytes": 186418,
+      "file": "15_20.json"
+    },
+    {
+      "id": "16_20",
+      "column": 16,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 1567,
+      "sizeBytes": 500550,
+      "file": "16_20.json"
+    },
+    {
+      "id": "17_20",
+      "column": 17,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 2346,
+      "sizeBytes": 718933,
+      "file": "17_20.json"
+    },
+    {
+      "id": "18_20",
+      "column": 18,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 1876,
+      "sizeBytes": 537071,
+      "file": "18_20.json"
+    },
+    {
+      "id": "19_20",
+      "column": 19,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 6747,
+      "sizeBytes": 1907891,
+      "file": "19_20.json"
+    },
+    {
+      "id": "20_20",
+      "column": 20,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 1183,
+      "sizeBytes": 339292,
+      "file": "20_20.json"
+    },
+    {
+      "id": "21_20",
+      "column": 21,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 35,
+      "sizeBytes": 21198,
+      "file": "21_20.json"
+    },
+    {
+      "id": "22_20",
+      "column": 22,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 2633,
+      "sizeBytes": 745150,
+      "file": "22_20.json"
+    },
+    {
+      "id": "23_20",
+      "column": 23,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 1906,
+      "sizeBytes": 528357,
+      "file": "23_20.json"
+    },
+    {
+      "id": "24_20",
+      "column": 24,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 6566,
+      "sizeBytes": 1799214,
+      "file": "24_20.json"
+    },
+    {
+      "id": "25_20",
+      "column": 25,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 4555,
+      "sizeBytes": 1270470,
+      "file": "25_20.json"
+    },
+    {
+      "id": "26_20",
+      "column": 26,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 1703,
+      "sizeBytes": 515108,
+      "file": "26_20.json"
+    },
+    {
+      "id": "27_20",
+      "column": 27,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.75999999999999,
+        "maxLongitude": -73.74,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 1554,
+      "sizeBytes": 486395,
+      "file": "27_20.json"
+    },
+    {
+      "id": "28_20",
+      "column": 28,
+      "row": 20,
+      "bounds": {
+        "minLongitude": -73.74,
+        "maxLongitude": -73.72,
+        "minLatitude": 40.769999999999996,
+        "maxLatitude": 40.785
+      },
+      "count": 655,
+      "sizeBytes": 188096,
+      "file": "28_20.json"
+    },
+    {
+      "id": "15_21",
+      "column": 15,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -74,
+        "maxLongitude": -73.98,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 89,
+      "sizeBytes": 29545,
+      "file": "15_21.json"
+    },
+    {
+      "id": "16_21",
+      "column": 16,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 1736,
+      "sizeBytes": 580228,
+      "file": "16_21.json"
+    },
+    {
+      "id": "17_21",
+      "column": 17,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 1465,
+      "sizeBytes": 514293,
+      "file": "17_21.json"
+    },
+    {
+      "id": "18_21",
+      "column": 18,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 943,
+      "sizeBytes": 310109,
+      "file": "18_21.json"
+    },
+    {
+      "id": "19_21",
+      "column": 19,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 173,
+      "sizeBytes": 52287,
+      "file": "19_21.json"
+    },
+    {
+      "id": "20_21",
+      "column": 20,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 155,
+      "sizeBytes": 113410,
+      "file": "20_21.json"
+    },
+    {
+      "id": "21_21",
+      "column": 21,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 52,
+      "sizeBytes": 30943,
+      "file": "21_21.json"
+    },
+    {
+      "id": "22_21",
+      "column": 22,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 3159,
+      "sizeBytes": 870983,
+      "file": "22_21.json"
+    },
+    {
+      "id": "23_21",
+      "column": 23,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 2504,
+      "sizeBytes": 736025,
+      "file": "23_21.json"
+    },
+    {
+      "id": "24_21",
+      "column": 24,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 4102,
+      "sizeBytes": 1186765,
+      "file": "24_21.json"
+    },
+    {
+      "id": "25_21",
+      "column": 25,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 812,
+      "sizeBytes": 236196,
+      "file": "25_21.json"
+    },
+    {
+      "id": "26_21",
+      "column": 26,
+      "row": 21,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.785,
+        "maxLatitude": 40.8
+      },
+      "count": 252,
+      "sizeBytes": 79231,
+      "file": "26_21.json"
+    },
+    {
+      "id": "16_22",
+      "column": 16,
+      "row": 22,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.8,
+        "maxLatitude": 40.815
+      },
+      "count": 472,
+      "sizeBytes": 179970,
+      "file": "16_22.json"
+    },
+    {
+      "id": "17_22",
+      "column": 17,
+      "row": 22,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.8,
+        "maxLatitude": 40.815
+      },
+      "count": 3381,
+      "sizeBytes": 1087001,
+      "file": "17_22.json"
+    },
+    {
+      "id": "18_22",
+      "column": 18,
+      "row": 22,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.8,
+        "maxLatitude": 40.815
+      },
+      "count": 1328,
+      "sizeBytes": 430635,
+      "file": "18_22.json"
+    },
+    {
+      "id": "19_22",
+      "column": 19,
+      "row": 22,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.8,
+        "maxLatitude": 40.815
+      },
+      "count": 1726,
+      "sizeBytes": 548258,
+      "file": "19_22.json"
+    },
+    {
+      "id": "20_22",
+      "column": 20,
+      "row": 22,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.8,
+        "maxLatitude": 40.815
+      },
+      "count": 756,
+      "sizeBytes": 229995,
+      "file": "20_22.json"
+    },
+    {
+      "id": "21_22",
+      "column": 21,
+      "row": 22,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.8,
+        "maxLatitude": 40.815
+      },
+      "count": 452,
+      "sizeBytes": 130538,
+      "file": "21_22.json"
+    },
+    {
+      "id": "22_22",
+      "column": 22,
+      "row": 22,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.8,
+        "maxLatitude": 40.815
+      },
+      "count": 1943,
+      "sizeBytes": 540060,
+      "file": "22_22.json"
+    },
+    {
+      "id": "23_22",
+      "column": 23,
+      "row": 22,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.8,
+        "maxLatitude": 40.815
+      },
+      "count": 438,
+      "sizeBytes": 122566,
+      "file": "23_22.json"
+    },
+    {
+      "id": "24_22",
+      "column": 24,
+      "row": 22,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.8,
+        "maxLatitude": 40.815
+      },
+      "count": 883,
+      "sizeBytes": 251410,
+      "file": "24_22.json"
+    },
+    {
+      "id": "25_22",
+      "column": 25,
+      "row": 22,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.8,
+        "maxLatitude": 40.815
+      },
+      "count": 39,
+      "sizeBytes": 16679,
+      "file": "25_22.json"
+    },
+    {
+      "id": "16_23",
+      "column": 16,
+      "row": 23,
+      "bounds": {
+        "minLongitude": -73.98,
+        "maxLongitude": -73.96000000000001,
+        "minLatitude": 40.815,
+        "maxLatitude": 40.83
+      },
+      "count": 9,
+      "sizeBytes": 4864,
+      "file": "16_23.json"
+    },
+    {
+      "id": "17_23",
+      "column": 17,
+      "row": 23,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.815,
+        "maxLatitude": 40.83
+      },
+      "count": 2687,
+      "sizeBytes": 949800,
+      "file": "17_23.json"
+    },
+    {
+      "id": "18_23",
+      "column": 18,
+      "row": 23,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.815,
+        "maxLatitude": 40.83
+      },
+      "count": 814,
+      "sizeBytes": 320269,
+      "file": "18_23.json"
+    },
+    {
+      "id": "19_23",
+      "column": 19,
+      "row": 23,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.815,
+        "maxLatitude": 40.83
+      },
+      "count": 2859,
+      "sizeBytes": 912064,
+      "file": "19_23.json"
+    },
+    {
+      "id": "20_23",
+      "column": 20,
+      "row": 23,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.815,
+        "maxLatitude": 40.83
+      },
+      "count": 2767,
+      "sizeBytes": 869072,
+      "file": "20_23.json"
+    },
+    {
+      "id": "21_23",
+      "column": 21,
+      "row": 23,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.815,
+        "maxLatitude": 40.83
+      },
+      "count": 2739,
+      "sizeBytes": 779872,
+      "file": "21_23.json"
+    },
+    {
+      "id": "22_23",
+      "column": 22,
+      "row": 23,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.815,
+        "maxLatitude": 40.83
+      },
+      "count": 3288,
+      "sizeBytes": 923621,
+      "file": "22_23.json"
+    },
+    {
+      "id": "23_23",
+      "column": 23,
+      "row": 23,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.815,
+        "maxLatitude": 40.83
+      },
+      "count": 2279,
+      "sizeBytes": 638783,
+      "file": "23_23.json"
+    },
+    {
+      "id": "24_23",
+      "column": 24,
+      "row": 23,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.815,
+        "maxLatitude": 40.83
+      },
+      "count": 3329,
+      "sizeBytes": 926936,
+      "file": "24_23.json"
+    },
+    {
+      "id": "25_23",
+      "column": 25,
+      "row": 23,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.815,
+        "maxLatitude": 40.83
+      },
+      "count": 18,
+      "sizeBytes": 4974,
+      "file": "25_23.json"
+    },
+    {
+      "id": "17_24",
+      "column": 17,
+      "row": 24,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.83,
+        "maxLatitude": 40.845
+      },
+      "count": 637,
+      "sizeBytes": 282334,
+      "file": "17_24.json"
+    },
+    {
+      "id": "18_24",
+      "column": 18,
+      "row": 24,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.83,
+        "maxLatitude": 40.845
+      },
+      "count": 1366,
+      "sizeBytes": 526611,
+      "file": "18_24.json"
+    },
+    {
+      "id": "19_24",
+      "column": 19,
+      "row": 24,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.83,
+        "maxLatitude": 40.845
+      },
+      "count": 1983,
+      "sizeBytes": 720756,
+      "file": "19_24.json"
+    },
+    {
+      "id": "20_24",
+      "column": 20,
+      "row": 24,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.83,
+        "maxLatitude": 40.845
+      },
+      "count": 2435,
+      "sizeBytes": 760614,
+      "file": "20_24.json"
+    },
+    {
+      "id": "21_24",
+      "column": 21,
+      "row": 24,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.83,
+        "maxLatitude": 40.845
+      },
+      "count": 3801,
+      "sizeBytes": 1129568,
+      "file": "21_24.json"
+    },
+    {
+      "id": "22_24",
+      "column": 22,
+      "row": 24,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.83,
+        "maxLatitude": 40.845
+      },
+      "count": 3808,
+      "sizeBytes": 1113868,
+      "file": "22_24.json"
+    },
+    {
+      "id": "23_24",
+      "column": 23,
+      "row": 24,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.83,
+        "maxLatitude": 40.845
+      },
+      "count": 5182,
+      "sizeBytes": 1447109,
+      "file": "23_24.json"
+    },
+    {
+      "id": "24_24",
+      "column": 24,
+      "row": 24,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.83,
+        "maxLatitude": 40.845
+      },
+      "count": 1202,
+      "sizeBytes": 341022,
+      "file": "24_24.json"
+    },
+    {
+      "id": "25_24",
+      "column": 25,
+      "row": 24,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.83,
+        "maxLatitude": 40.845
+      },
+      "count": 655,
+      "sizeBytes": 191987,
+      "file": "25_24.json"
+    },
+    {
+      "id": "17_25",
+      "column": 17,
+      "row": 25,
+      "bounds": {
+        "minLongitude": -73.96,
+        "maxLongitude": -73.94,
+        "minLatitude": 40.845,
+        "maxLatitude": 40.86
+      },
+      "count": 40,
+      "sizeBytes": 25812,
+      "file": "17_25.json"
+    },
+    {
+      "id": "18_25",
+      "column": 18,
+      "row": 25,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.845,
+        "maxLatitude": 40.86
+      },
+      "count": 1086,
+      "sizeBytes": 485057,
+      "file": "18_25.json"
+    },
+    {
+      "id": "19_25",
+      "column": 19,
+      "row": 25,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.845,
+        "maxLatitude": 40.86
+      },
+      "count": 2518,
+      "sizeBytes": 915579,
+      "file": "19_25.json"
+    },
+    {
+      "id": "20_25",
+      "column": 20,
+      "row": 25,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.845,
+        "maxLatitude": 40.86
+      },
+      "count": 3291,
+      "sizeBytes": 1058986,
+      "file": "20_25.json"
+    },
+    {
+      "id": "21_25",
+      "column": 21,
+      "row": 25,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.845,
+        "maxLatitude": 40.86
+      },
+      "count": 1809,
+      "sizeBytes": 571651,
+      "file": "21_25.json"
+    },
+    {
+      "id": "22_25",
+      "column": 22,
+      "row": 25,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.845,
+        "maxLatitude": 40.86
+      },
+      "count": 4679,
+      "sizeBytes": 1314173,
+      "file": "22_25.json"
+    },
+    {
+      "id": "23_25",
+      "column": 23,
+      "row": 25,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.845,
+        "maxLatitude": 40.86
+      },
+      "count": 2494,
+      "sizeBytes": 731509,
+      "file": "23_25.json"
+    },
+    {
+      "id": "24_25",
+      "column": 24,
+      "row": 25,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.845,
+        "maxLatitude": 40.86
+      },
+      "count": 380,
+      "sizeBytes": 108833,
+      "file": "24_25.json"
+    },
+    {
+      "id": "25_25",
+      "column": 25,
+      "row": 25,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.845,
+        "maxLatitude": 40.86
+      },
+      "count": 1311,
+      "sizeBytes": 382522,
+      "file": "25_25.json"
+    },
+    {
+      "id": "26_25",
+      "column": 26,
+      "row": 25,
+      "bounds": {
+        "minLongitude": -73.78,
+        "maxLongitude": -73.76,
+        "minLatitude": 40.845,
+        "maxLatitude": 40.86
+      },
+      "count": 18,
+      "sizeBytes": 8243,
+      "file": "26_25.json"
+    },
+    {
+      "id": "18_26",
+      "column": 18,
+      "row": 26,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.86,
+        "maxLatitude": 40.875
+      },
+      "count": 438,
+      "sizeBytes": 208456,
+      "file": "18_26.json"
+    },
+    {
+      "id": "19_26",
+      "column": 19,
+      "row": 26,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.86,
+        "maxLatitude": 40.875
+      },
+      "count": 1337,
+      "sizeBytes": 484311,
+      "file": "19_26.json"
+    },
+    {
+      "id": "20_26",
+      "column": 20,
+      "row": 26,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.86,
+        "maxLatitude": 40.875
+      },
+      "count": 1794,
+      "sizeBytes": 655096,
+      "file": "20_26.json"
+    },
+    {
+      "id": "21_26",
+      "column": 21,
+      "row": 26,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.86,
+        "maxLatitude": 40.875
+      },
+      "count": 2787,
+      "sizeBytes": 856383,
+      "file": "21_26.json"
+    },
+    {
+      "id": "22_26",
+      "column": 22,
+      "row": 26,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.86,
+        "maxLatitude": 40.875
+      },
+      "count": 6883,
+      "sizeBytes": 1933451,
+      "file": "22_26.json"
+    },
+    {
+      "id": "23_26",
+      "column": 23,
+      "row": 26,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.86,
+        "maxLatitude": 40.875
+      },
+      "count": 1801,
+      "sizeBytes": 524136,
+      "file": "23_26.json"
+    },
+    {
+      "id": "24_26",
+      "column": 24,
+      "row": 26,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.86,
+        "maxLatitude": 40.875
+      },
+      "count": 24,
+      "sizeBytes": 7947,
+      "file": "24_26.json"
+    },
+    {
+      "id": "25_26",
+      "column": 25,
+      "row": 26,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.86,
+        "maxLatitude": 40.875
+      },
+      "count": 20,
+      "sizeBytes": 7680,
+      "file": "25_26.json"
+    },
+    {
+      "id": "18_27",
+      "column": 18,
+      "row": 27,
+      "bounds": {
+        "minLongitude": -73.94,
+        "maxLongitude": -73.92,
+        "minLatitude": 40.875,
+        "maxLatitude": 40.89
+      },
+      "count": 27,
+      "sizeBytes": 9510,
+      "file": "18_27.json"
+    },
+    {
+      "id": "19_27",
+      "column": 19,
+      "row": 27,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.875,
+        "maxLatitude": 40.89
+      },
+      "count": 1682,
+      "sizeBytes": 549385,
+      "file": "19_27.json"
+    },
+    {
+      "id": "20_27",
+      "column": 20,
+      "row": 27,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.875,
+        "maxLatitude": 40.89
+      },
+      "count": 866,
+      "sizeBytes": 307207,
+      "file": "20_27.json"
+    },
+    {
+      "id": "21_27",
+      "column": 21,
+      "row": 27,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.875,
+        "maxLatitude": 40.89
+      },
+      "count": 2489,
+      "sizeBytes": 760747,
+      "file": "21_27.json"
+    },
+    {
+      "id": "22_27",
+      "column": 22,
+      "row": 27,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.875,
+        "maxLatitude": 40.89
+      },
+      "count": 6300,
+      "sizeBytes": 1751685,
+      "file": "22_27.json"
+    },
+    {
+      "id": "23_27",
+      "column": 23,
+      "row": 27,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.875,
+        "maxLatitude": 40.89
+      },
+      "count": 2006,
+      "sizeBytes": 583202,
+      "file": "23_27.json"
+    },
+    {
+      "id": "24_27",
+      "column": 24,
+      "row": 27,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.875,
+        "maxLatitude": 40.89
+      },
+      "count": 253,
+      "sizeBytes": 72190,
+      "file": "24_27.json"
+    },
+    {
+      "id": "25_27",
+      "column": 25,
+      "row": 27,
+      "bounds": {
+        "minLongitude": -73.8,
+        "maxLongitude": -73.78,
+        "minLatitude": 40.875,
+        "maxLatitude": 40.89
+      },
+      "count": 33,
+      "sizeBytes": 11792,
+      "file": "25_27.json"
+    },
+    {
+      "id": "19_28",
+      "column": 19,
+      "row": 28,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.89,
+        "maxLatitude": 40.905
+      },
+      "count": 864,
+      "sizeBytes": 320209,
+      "file": "19_28.json"
+    },
+    {
+      "id": "20_28",
+      "column": 20,
+      "row": 28,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.89,
+        "maxLatitude": 40.905
+      },
+      "count": 392,
+      "sizeBytes": 121307,
+      "file": "20_28.json"
+    },
+    {
+      "id": "21_28",
+      "column": 21,
+      "row": 28,
+      "bounds": {
+        "minLongitude": -73.88,
+        "maxLongitude": -73.86,
+        "minLatitude": 40.89,
+        "maxLatitude": 40.905
+      },
+      "count": 1710,
+      "sizeBytes": 504651,
+      "file": "21_28.json"
+    },
+    {
+      "id": "22_28",
+      "column": 22,
+      "row": 28,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.89,
+        "maxLatitude": 40.905
+      },
+      "count": 6809,
+      "sizeBytes": 1919232,
+      "file": "22_28.json"
+    },
+    {
+      "id": "23_28",
+      "column": 23,
+      "row": 28,
+      "bounds": {
+        "minLongitude": -73.84,
+        "maxLongitude": -73.82000000000001,
+        "minLatitude": 40.89,
+        "maxLatitude": 40.905
+      },
+      "count": 928,
+      "sizeBytes": 264843,
+      "file": "23_28.json"
+    },
+    {
+      "id": "24_28",
+      "column": 24,
+      "row": 28,
+      "bounds": {
+        "minLongitude": -73.82,
+        "maxLongitude": -73.8,
+        "minLatitude": 40.89,
+        "maxLatitude": 40.905
+      },
+      "count": 1,
+      "sizeBytes": 265,
+      "file": "24_28.json"
+    },
+    {
+      "id": "19_29",
+      "column": 19,
+      "row": 29,
+      "bounds": {
+        "minLongitude": -73.92,
+        "maxLongitude": -73.9,
+        "minLatitude": 40.905,
+        "maxLatitude": 40.92
+      },
+      "count": 620,
+      "sizeBytes": 188798,
+      "file": "19_29.json"
+    },
+    {
+      "id": "20_29",
+      "column": 20,
+      "row": 29,
+      "bounds": {
+        "minLongitude": -73.89999999999999,
+        "maxLongitude": -73.88,
+        "minLatitude": 40.905,
+        "maxLatitude": 40.92
+      },
+      "count": 428,
+      "sizeBytes": 126032,
+      "file": "20_29.json"
+    },
+    {
+      "id": "22_29",
+      "column": 22,
+      "row": 29,
+      "bounds": {
+        "minLongitude": -73.86,
+        "maxLongitude": -73.84,
+        "minLatitude": 40.905,
+        "maxLatitude": 40.92
+      },
+      "count": 318,
+      "sizeBytes": 90619,
+      "file": "22_29.json"
+    }
+  ]
+}
